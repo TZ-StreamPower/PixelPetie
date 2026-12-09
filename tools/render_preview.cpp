@@ -109,18 +109,18 @@ bool writeDecorSheet(const char* path) {
   using namespace scenes;
   const int scale = 3, pad = 6, rowH = 30 * scale;
   const int kinds = static_cast<int>(DecorKind::Count);
-  ImageCanvas img(1000, pad + kinds * (rowH + pad), Rgb{36, 34, 46});
+  ImageCanvas img(1500, pad + kinds * (rowH + pad), Rgb{36, 34, 46});
   for (int k = 0; k < kinds; ++k) {
     int x = pad;
     const int y = pad + k * (rowH + pad);
-    img.fillRect(0, y - 2, 1000, rowH + 4, Rgb{58, 55, 72});
+    img.fillRect(0, y - 2, 1500, rowH + 4, Rgb{58, 55, 72});
     for (int i = 0; i < static_cast<int>(DecorId::Count); ++i) {
       if (static_cast<int>(kDecor[i].kind) != k) continue;
       int w, h;
       decorSize(static_cast<DecorId>(i), w, h);
-      const int s = (h * scale > rowH || w * scale > 260) ? (w > 40 ? 1 : 2) : scale;
+      const int s = (h * scale > rowH || w * scale > 150) ? (w > 40 ? 1 : 2) : scale;
       img.fillRect(x, y, w * s + 8, rowH, Rgb{238, 232, 220});
-      drawDecorIcon(img, static_cast<DecorId>(i), x + 4, y + (rowH - h * s) / 2, s, kDecor[i].price > 0 && i % 5 == 4);
+      drawDecorIcon(img, static_cast<DecorId>(i), x + 4, y + (rowH - h * s) / 2, s, false);
       x += w * s + 8 + pad;
     }
   }
@@ -129,11 +129,51 @@ bool writeDecorSheet(const char* path) {
 
 }  // namespace
 
+// Every scene with its default decor, each with a different species and expression.
+bool writeWorldSheet(const char* path) {
+  using scenes::LightingId;
+  static uint8_t defaults[kDecorSlots];
+  for (int i = 0; i < kDecorSlots; ++i) defaults[i] = scenes::kSlots[i].defaultDecor;
+  const int n = static_cast<int>(scenes::SceneId::Count);
+  const int scale = 3, pad = 8, cols = 5;
+  const int tw = scenes::kWidth * scale, th = scenes::kHeight * scale;
+  const int rows = (n + cols - 1) / cols;
+  ImageCanvas img(pad + cols * (tw + pad), pad + rows * (th + pad), Rgb{36, 34, 46});
+  const sprites::FrameId faces[] = {sprites::FrameId::Happy, sprites::FrameId::Laugh, sprites::FrameId::Smug,
+                                    sprites::FrameId::Wave,  sprites::FrameId::Shy,   sprites::FrameId::Love,
+                                    sprites::FrameId::Shock, sprites::FrameId::Pat,   sprites::FrameId::IdleOpen};
+  for (int i = 0; i < n; ++i) {
+    const auto& sc = scenes::kScenes[i];
+    const char* id = sc.id;
+    const bool night = !std::strcmp(id, "cyber_street") || !std::strcmp(id, "night_market") ||
+                       !std::strcmp(id, "campsite") || !std::strcmp(id, "convenience_store");
+    const bool dusk = !std::strcmp(id, "rooftop") || !std::strcmp(id, "wheat_field");
+    SceneView v{static_cast<scenes::SceneId>(i), night ? LightingId::Night : (dusk ? LightingId::Dusk : LightingId::Day),
+                Weather::Clear, defaults};
+    if (!std::strcmp(id, "convenience_store")) v.weather = Weather::Rain;
+    if (!std::strcmp(id, "snow_mountain")) v.weather = Weather::Snow;
+    Outfit o;
+    const auto& sp = sprites::kSpecies[i % sprites::kSpeciesCount];
+    o.skin = static_cast<sprites::SkinId>(static_cast<int>(sp.firstSkin) + (i / sprites::kSpeciesCount) % sp.skinCount);
+    const int x = pad + (i % cols) * (tw + pad);
+    const int y = pad + (i / cols) * (th + pad);
+    drawSceneLayer(img, v, scenes::Layer::Back, x, y, scale);
+    drawSceneEffects(img, v, 1000 + i * 77, x, y, scale);
+    drawPetInScene(img, v, faces[i % 9], o, x, y, scale);
+    drawSceneLayer(img, v, scenes::Layer::Front, x, y, scale);
+  }
+  return img.writePng(path);
+}
+
 int main(int argc, char** argv) {
   const char* out = argc > 1 ? argv[1] : "scenes_preview.png";
   if (argc > 2) {
     if (!writeDecorSheet(argv[2])) return 1;
     std::printf("wrote %s\n", argv[2]);
+  }
+  if (argc > 3) {
+    if (!writeWorldSheet(argv[3])) return 1;
+    std::printf("wrote %s\n", argv[3]);
   }
   using scenes::LightingId;
   using scenes::SceneId;

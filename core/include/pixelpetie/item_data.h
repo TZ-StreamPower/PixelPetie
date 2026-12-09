@@ -22,6 +22,13 @@ enum class FoodId : uint8_t {
   Dango,
   Honey,
   Cake,
+  DriedFish,
+  BoneBiscuit,
+  Cheese,
+  BubbleTea,
+  SpicyStrip,
+  Dumpling,
+  Crayfish,
   Count
 };
 
@@ -45,6 +52,9 @@ enum class BadgeId : uint8_t {
   Decorator,
   PetLover,
   PiggyBank,
+  Shapeshifter,
+  MemeLord,
+  Globetrotter,
   Count
 };
 

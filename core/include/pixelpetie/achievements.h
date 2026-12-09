@@ -28,6 +28,9 @@ enum class AchievementId : uint8_t {
   Decorator,       // 小小设计师: redecorate 10 times
   PetLover,        // 摸摸头: pet 100 times
   PiggyBank,       // 小金库: hold 500 coins
+  Shapeshifter,    // 百变星君: wear 5 different species
+  MemeLord,        // 表情包大师: see 15 different expressions
+  Globetrotter,    // 环游世界: visit 10 scenes
   Count
 };
 

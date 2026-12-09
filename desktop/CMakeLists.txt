@@ -26,6 +26,11 @@ else()
 endif()
 
 add_executable(pixelpetie WIN32 MACOSX_BUNDLE ${PIXELPETIE_DESKTOP_SOURCES})
+# Test builds start new pets in sandbox mode (unlimited coins, everything unlocked).
+option(PIXELPETIE_SANDBOX "Desktop app: new pets start in sandbox/test mode" ON)
+if(PIXELPETIE_SANDBOX)
+  target_compile_definitions(pixelpetie PRIVATE PIXELPETIE_SANDBOX=1)
+endif()
 target_link_libraries(pixelpetie PRIVATE pixelpetie_core SDL3::SDL3-static)
 if(APPLE)
   target_link_libraries(pixelpetie PRIVATE "-framework ApplicationServices")

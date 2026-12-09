@@ -11,6 +11,21 @@ constexpr uint16_t kMaxLevel = 100;
 constexpr int kFoodCount = static_cast<int>(items::FoodId::Count);
 constexpr int kOutfitSlots = static_cast<int>(sprites::Slot::Count);
 constexpr int kDecorSlots = static_cast<int>(scenes::SlotId::Count);
+constexpr int kSkinBytes = (static_cast<int>(sprites::SkinId::Count) + 7) / 8;
+constexpr int kAccessoryBytes = (static_cast<int>(sprites::OverlayId::Count) + 7) / 8;
+constexpr int kDecorBytes = (static_cast<int>(scenes::DecorId::Count) + 7) / 8;
+constexpr int kSceneBytes = (static_cast<int>(scenes::SceneId::Count) + 7) / 8;
+constexpr int kSpeciesBytes = (static_cast<int>(sprites::SpeciesId::Count) + 7) / 8;
+constexpr int kFrameBytes = (static_cast<int>(sprites::FrameId::Count) + 7) / 8;
+
+inline bool testBit(const uint8_t* bits, int i) { return (bits[i >> 3] >> (i & 7)) & 1u; }
+inline void setBit(uint8_t* bits, int i) { bits[i >> 3] = static_cast<uint8_t>(bits[i >> 3] | (1u << (i & 7))); }
+inline int countBits(const uint8_t* bits, int bytes) {
+  int n = 0;
+  for (int i = 0; i < bytes; ++i)
+    for (uint8_t v = bits[i]; v; v = static_cast<uint8_t>(v & (v - 1))) ++n;
+  return n;
+}
 
 // What Petie is wearing.
 struct Outfit {
@@ -23,7 +38,7 @@ enum class FocusPhase : uint8_t { Idle, Focus, ShortBreak, LongBreak };
 // Everything that is persisted. Plain data so it serialises trivially on every
 // target (text file on desktop, NVS on ESP32, iCloud / Steam Cloud later).
 struct PetState {
-  uint16_t saveVersion = 2;
+  uint16_t saveVersion = 3;
   char name[24] = "Petie";
 
   // Progression & economy
@@ -61,13 +76,22 @@ struct PetState {
 
   // Wardrobe
   Outfit outfit{};
-  uint32_t ownedSkins = 0;        // bit per SkinId
-  uint32_t ownedAccessories = 0;  // bit per OverlayId
+  uint8_t ownedSkins[kSkinBytes] = {};             // bit per SkinId
+  uint8_t ownedAccessories[kAccessoryBytes] = {};  // bit per OverlayId
 
   // Home
   uint8_t homeScene = 0;  // scenes::SceneId
   uint8_t decor[kDecorSlots] = {};  // per scenes::SlotId: DecorId or kNoDecor (filled on hatch)
-  uint32_t ownedDecorLo = 0, ownedDecorHi = 0;  // bit per DecorId
+  uint8_t ownedDecor[kDecorBytes] = {};  // bit per DecorId
+
+  // Collections (achievements): which species were worn, expressions seen, scenes visited.
+  uint8_t speciesTried[kSpeciesBytes] = {};
+  uint8_t expressionsSeen[kFrameBytes] = {};
+  uint8_t scenesVisited[kSceneBytes] = {};
+
+  // Test mode: unlimited coins, everything unlocked and owned, food never runs out.
+  uint8_t sandbox = 0;
+  uint8_t sandboxDecided = 0;  // the build's default has been applied once
 
   uint32_t achievements = 0;  // bit per AchievementId
 
@@ -94,15 +118,18 @@ inline uint32_t ageDays(const PetState& s, uint32_t nowUnix) {
   return nowUnix > s.bornAt ? (nowUnix - s.bornAt) / 86400u : 0u;
 }
 
+// Ownership. In sandbox (test) mode everything counts as owned.
 inline bool ownsDecor(const PetState& s, scenes::DecorId id) {
-  const auto i = static_cast<uint32_t>(id);
-  return i < 32 ? (s.ownedDecorLo >> i) & 1u : (s.ownedDecorHi >> (i - 32)) & 1u;
+  return id < scenes::DecorId::Count && (s.sandbox || testBit(s.ownedDecor, static_cast<int>(id)));
 }
 inline bool ownsSkin(const PetState& s, sprites::SkinId id) {
-  return (s.ownedSkins >> static_cast<uint32_t>(id)) & 1u;
+  return id < sprites::SkinId::Count && (s.sandbox || testBit(s.ownedSkins, static_cast<int>(id)));
 }
 inline bool ownsAccessory(const PetState& s, sprites::OverlayId id) {
-  return (s.ownedAccessories >> static_cast<uint32_t>(id)) & 1u;
+  return id < sprites::OverlayId::Count && (s.sandbox || testBit(s.ownedAccessories, static_cast<int>(id)));
+}
+inline sprites::SpeciesId speciesOf(sprites::SkinId skin) {
+  return sprites::kSkins[static_cast<int>(skin)].species;
 }
 
 }  // namespace pixelpetie

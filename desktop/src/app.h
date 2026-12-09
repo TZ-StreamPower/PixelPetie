@@ -16,6 +16,9 @@ class App {
   void startFocus(uint32_t minutes);
   void cycleSkin();
   void cycleAccessory();
+  void cycleSpecies();
+  void nextExpression();
+  void toggleSandbox();
   void requestQuit() { running_ = false; }
 
  private:

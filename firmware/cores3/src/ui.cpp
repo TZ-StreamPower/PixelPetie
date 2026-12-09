@@ -33,22 +33,28 @@ constexpr uint16_t kLine = c565(226, 218, 204);
 constexpr uint16_t kTransparent = 0xF81F;  // colour key for the front scene layer
 
 const char* const kTabLabels[kPageCount] = {"家", "喂食", "专注", "装扮", "成就"};
-const char* const kDressCats[] = {"皮肤", "头部", "脸部", "颈部", "背部", "家居"};
-constexpr int kDressCatCount = 6;
+const char* const kDressCats[] = {"形象", "皮肤", "头部", "脸部", "颈部", "背部", "家居"};
+constexpr int kDressCatCount = 7;
+constexpr int kCatSpecies = 0, kCatSkin = 1, kCatSlot0 = 2, kCatDecor = 6;
+constexpr int kPickerCols = 3, kPickerRows = 3, kPickerPer = kPickerCols * kPickerRows;
+constexpr int kEmoteCols = 9;
 
 bool inRect(int x, int y, int rx, int ry, int rw, int rh) {
   return x >= rx && x < rx + rw && y >= ry && y < ry + rh;
 }
 
-String coinsText(uint32_t coins) { return String(coins); }
+String coinsText(const PetState& s) { return s.sandbox ? String("无限") : String(s.coins); }
 
 // Items listed in the dress grid for a category.
 int dressItems(const PetState& s, int cat, int decorKind, int* out, int max) {
   int n = 0;
-  if (cat == 0) {
-    for (int i = 0; i < static_cast<int>(sprites::SkinId::Count) && n < max; ++i) out[n++] = i;
-  } else if (cat <= 4) {
-    const auto slot = static_cast<sprites::Slot>(cat - 1);
+  if (cat == kCatSpecies) {
+    for (int i = 0; i < sprites::kSpeciesCount && n < max; ++i) out[n++] = i;
+  } else if (cat == kCatSkin) {
+    const sprites::Species& sp = sprites::kSpecies[static_cast<int>(speciesOf(s.outfit.skin))];
+    for (int i = 0; i < sp.skinCount && n < max; ++i) out[n++] = static_cast<int>(sp.firstSkin) + i;
+  } else if (cat < kCatDecor) {
+    const auto slot = static_cast<sprites::Slot>(cat - kCatSlot0);
     for (int i = 1; i < static_cast<int>(sprites::OverlayId::Count) && n < max; ++i)
       if (sprites::kOverlays[i].slot == slot) out[n++] = i;
   } else {
@@ -72,6 +78,10 @@ bool Ui::begin(int width, int height) {
   }
   cacheOk_ = bg_.createSprite(w_, kSceneH) != nullptr && fg_.createSprite(w_, kSceneH) != nullptr;
   if (!cacheOk_) Serial.println("[ui] scene cache allocation failed, drawing directly");
+  thumbs_.setColorDepth(16);
+  thumbs_.setPsram(true);
+  thumbsOk_ = thumbs_.createSprite(w_, h_ - kTabH - kHeaderH) != nullptr;
+  if (!thumbsOk_) Serial.println("[ui] thumbnail cache allocation failed");
   return cacheOk_;
 }
 
@@ -139,7 +149,7 @@ void Ui::drawHeader(const Context& ctx, const char* title, int pages) {
   c_.setTextColor(kInk);
   c_.drawString(title, 8, kHeaderH / 2 + 1);
   // coins pill
-  const String coins = coinsText(ctx.engine.state().coins);
+  const String coins = coinsText(ctx.engine.state());
   const int cw = c_.textWidth(coins.c_str()) + 26;
   c_.fillRoundRect(w_ - cw - 4, 3, cw, 18, 9, kCard);
   M5CanvasAdapter a(c_);
@@ -233,6 +243,14 @@ void Ui::rebuildSceneCache(const Context& ctx) {
 
 // ---- Home ---------------------------------------------------------------------
 void Ui::drawHome(const Context& ctx) {
+  if (homeMode_ == HomeMode::ScenePicker) {
+    drawScenePicker(ctx);
+    return;
+  }
+  if (homeMode_ == HomeMode::Emotes) {
+    drawEmotes(ctx);
+    return;
+  }
   const PetState& s = ctx.engine.state();
   SceneView v = ctx.view;
   v.decor = s.decor;
@@ -265,11 +283,12 @@ void Ui::drawHome(const Context& ctx) {
   c_.drawString(String(s.name) + "  Lv." + s.level, 10, 6);
   drawBar(10, 24, 124, 5, float(s.xp) / float(xpToNextLevel(s.level)), kAccent);
 
-  // scene / lighting buttons + coins
-  drawButton(w_ - 64, 4, 60, 20, s.homeScene == 0 ? "去户外" : "回室内", false);
+  // scene / lighting / emote buttons + coins
+  drawButton(w_ - 64, 4, 60, 20, "换场景", false);
   drawButton(w_ - 64, 28, 60, 20,
              lightingOverride_ < 0 ? "自动光" : scenes::kLightings[lightingOverride_].nameZh, false);
-  const String coins = coinsText(s.coins);
+  drawButton(w_ - 64, 52, 60, 20, "表情", false);
+  const String coins = coinsText(s);
   const int cw = c_.textWidth(coins.c_str()) + 26;
   c_.fillRoundRect(w_ - 70 - cw, 4, cw, 20, 10, kCard);
   drawBadge(a, items::BadgeId::PiggyBank, w_ - 70 - cw + 5, 8, 1);
@@ -302,17 +321,35 @@ void Ui::drawHome(const Context& ctx) {
 }
 
 void Ui::touchHome(Context& ctx, const m5::touch_detail_t& t) {
+  if (homeMode_ == HomeMode::ScenePicker) {
+    touchScenePicker(ctx, t);
+    return;
+  }
+  if (homeMode_ == HomeMode::Emotes) {
+    touchEmotes(ctx, t);
+    return;
+  }
   if (t.wasClicked()) {
     if (inRect(t.x, t.y, w_ - 64, 4, 60, 20)) {
-      const uint8_t next = (ctx.engine.state().homeScene + 1) % static_cast<uint8_t>(scenes::SceneId::Count);
-      ctx.engine.setHomeScene(next);
-      toast(scenes::kScenes[next].nameZh);
+      homeMode_ = HomeMode::ScenePicker;
+      pickerPage_ = ctx.engine.state().homeScene / kPickerPer;
+      thumbsPage_ = -1;
       return;
     }
     if (inRect(t.x, t.y, w_ - 64, 28, 60, 20)) {
       cycleLightingOverride();
       return;
     }
+    if (inRect(t.x, t.y, w_ - 64, 52, 60, 20)) {
+      homeMode_ = HomeMode::Emotes;
+      return;
+    }
+  }
+  // Long-press the coin pill: toggle the unlimited-coins test mode.
+  if (t.wasHold() && inRect(t.x, t.y, w_ - 150, 0, 86, 28)) {
+    ctx.engine.setSandbox(!ctx.engine.sandbox());
+    toast(ctx.engine.sandbox() ? "测试模式：无限金币，全部解锁" : "测试模式已关闭");
+    return;
   }
   SceneView v = ctx.view;
   const Rect r = petRectInScene(v, 0, 0, kScale);
@@ -324,6 +361,146 @@ void Ui::touchHome(Context& ctx, const m5::touch_detail_t& t) {
     ctx.engine.onInput({InputKind::Touch, side}, ctx.now);
   } else if (t.isPressed() && millis() - pressStartMs_ > 450) {
     ctx.engine.onPat(ctx.now);  // holding a finger on Petie = patting
+  }
+}
+
+// ---- Scene picker (home overlay) --------------------------------------------------
+namespace {
+constexpr int kSceneCount = static_cast<int>(scenes::SceneId::Count);
+int pickerPages() { return (kSceneCount + kPickerPer - 1) / kPickerPer; }
+// Cell geometry inside the area below the header.
+void pickerCell(int w, int k, int& x, int& y, int& cw, int& ch) {
+  cw = (w - 8 - (kPickerCols - 1) * 4) / kPickerCols;
+  ch = 57;
+  x = 4 + (k % kPickerCols) * (cw + 4);
+  y = kHeaderH + 2 + (k / kPickerCols) * (ch + 1);
+}
+}  // namespace
+
+void Ui::rebuildThumbs(const Context& ctx) {
+  thumbs_.fillScreen(kBg);
+  M5CanvasAdapter a(thumbs_);
+  for (int k = 0; k < kPickerPer; ++k) {
+    const int i = pickerPage_ * kPickerPer + k;
+    if (i >= kSceneCount) break;
+    int x, y, cw, ch;
+    pickerCell(w_, k, x, y, cw, ch);
+    y -= kHeaderH;
+    SceneView v = ctx.view;
+    v.scene = static_cast<scenes::SceneId>(i);
+    v.weather = Weather::Clear;
+    v.decor = ctx.engine.state().decor;
+    const int tx = x + (cw - scenes::kWidth) / 2;
+    drawSceneLayer(a, v, scenes::Layer::Back, tx, y + 1, 1);
+    drawSceneLayer(a, v, scenes::Layer::Front, tx, y + 1, 1);
+  }
+  thumbsPage_ = pickerPage_;
+}
+
+void Ui::drawScenePicker(const Context& ctx) {
+  const int pages = pickerPages();
+  pageIndex_ = pickerPage_;
+  drawHeader(ctx, "选择场景", pages);
+  drawButton(w_ - 64 - 112, 3, 40, 18, "返回", true);
+  if (thumbsOk_ && thumbsPage_ != pickerPage_) rebuildThumbs(ctx);
+  if (thumbsOk_) thumbs_.pushSprite(0, kHeaderH);
+  const uint8_t cur = ctx.engine.state().homeScene;
+  M5CanvasAdapter a(c_);
+  for (int k = 0; k < kPickerPer; ++k) {
+    const int i = pickerPage_ * kPickerPer + k;
+    if (i >= kSceneCount) break;
+    int x, y, cw, ch;
+    pickerCell(w_, k, x, y, cw, ch);
+    const scenes::Scene& sc = scenes::kScenes[i];
+    if (!thumbsOk_) {
+      SceneView v = ctx.view;
+      v.scene = static_cast<scenes::SceneId>(i);
+      v.decor = ctx.engine.state().decor;
+      drawSceneLayer(a, v, scenes::Layer::Back, x + (cw - scenes::kWidth) / 2, y + 1, 1);
+    }
+    const bool visited = testBit(ctx.engine.state().scenesVisited, i);
+    c_.drawRoundRect(x, y, cw, ch, 6, i == cur ? kAccent : kLine);
+    if (i == cur) c_.drawRoundRect(x + 1, y + 1, cw - 2, ch - 2, 5, kAccent);
+    c_.setTextDatum(bottom_center);
+    c_.setTextColor(i == cur ? kAccentDark : kInk);
+    c_.drawString(String(sc.nameZh) + (visited ? "" : " ·新"), x + cw / 2, y + ch);
+  }
+}
+
+void Ui::touchScenePicker(Context& ctx, const m5::touch_detail_t& t) {
+  if (!t.wasClicked()) return;
+  const int pages = pickerPages();
+  pageIndex_ = pickerPage_;
+  if (headerArrowHit(t.x, t.y, pages)) {
+    pickerPage_ = pageIndex_;
+    return;
+  }
+  if (inRect(t.x, t.y, w_ - 64 - 116, 0, 48, kHeaderH + 2)) {
+    homeMode_ = HomeMode::Scene;
+    pageIndex_ = 0;
+    return;
+  }
+  for (int k = 0; k < kPickerPer; ++k) {
+    const int i = pickerPage_ * kPickerPer + k;
+    if (i >= kSceneCount) break;
+    int x, y, cw, ch;
+    pickerCell(w_, k, x, y, cw, ch);
+    if (!inRect(t.x, t.y, x, y, cw, ch)) continue;
+    ctx.engine.setHomeScene(static_cast<uint8_t>(i));
+    toast(String("来到 ") + scenes::kScenes[i].nameZh);
+    homeMode_ = HomeMode::Scene;
+    pageIndex_ = 0;
+    return;
+  }
+}
+
+// ---- Emote panel (home overlay) ---------------------------------------------------
+namespace {
+void emoteCell(int w, int k, int& x, int& y, int& cell) {
+  const int gx = 108, cols = 6;
+  cell = (w - gx - 4) / cols;
+  x = gx + (k % cols) * cell;
+  y = kHeaderH + 2 + (k / cols) * cell;
+}
+}  // namespace
+
+void Ui::drawEmotes(const Context& ctx) {
+  drawHeader(ctx, "表情", 1);
+  drawButton(w_ - 64 - 112, 3, 40, 18, "返回", true);
+  const PetEngine& e = ctx.engine;
+  drawPetCard(ctx, 4, kHeaderH + 2, 100, h_ - kTabH - kHeaderH - 6);
+  M5CanvasAdapter a(c_);
+  Outfit bare;
+  bare.skin = e.state().outfit.skin;
+  for (int k = 0; k < sprites::kFrameCount; ++k) {
+    int x, y, cell;
+    emoteCell(w_, k, x, y, cell);
+    const bool seen = testBit(e.state().expressionsSeen, k);
+    c_.fillRoundRect(x + 1, y + 1, cell - 2, cell - 2, 6, k == emoteSelected_ ? kCardSel : kCard);
+    drawPet(a, static_cast<sprites::FrameId>(k), bare, x + (cell - 32) / 2, y + (cell - 32) / 2 + 2, 2, kNoTint, 3);
+    if (!seen) c_.fillCircle(x + cell - 6, y + 6, 2, kPink);  // not seen yet
+  }
+  if (emoteSelected_ >= 0) {
+    c_.setTextDatum(bottom_center);
+    c_.setTextColor(kAccentDark);
+    c_.fillRect(8, h_ - kTabH - 22, 92, 16, kCard);
+    c_.drawString(sprites::kFrameNamesZh[emoteSelected_], 54, h_ - kTabH - 7);
+  }
+}
+
+void Ui::touchEmotes(Context& ctx, const m5::touch_detail_t& t) {
+  if (!t.wasClicked()) return;
+  if (inRect(t.x, t.y, w_ - 64 - 116, 0, 48, kHeaderH + 2)) {
+    homeMode_ = HomeMode::Scene;
+    return;
+  }
+  for (int k = 0; k < sprites::kFrameCount; ++k) {
+    int x, y, cell;
+    emoteCell(w_, k, x, y, cell);
+    if (!inRect(t.x, t.y, x, y, cell, cell)) continue;
+    emoteSelected_ = k;
+    ctx.engine.playExpression(static_cast<sprites::FrameId>(k), ctx.now, 2200);
+    return;
   }
 }
 
@@ -357,15 +534,16 @@ void Ui::drawFeed(const Context& ctx) {
       c_.drawString(String("Lv.") + f.level + " 解锁", x + 6, y + ch - 4);
       continue;
     }
-    c_.setTextColor(s.food[i] ? kAccentDark : kSub);
-    c_.drawString(String("x") + s.food[i], x + 6, y + ch - 4);
+    c_.setTextColor(s.food[i] || s.sandbox ? kAccentDark : kSub);
+    c_.drawString(s.sandbox ? String("x无限") : String("x") + s.food[i], x + 6, y + ch - 4);
+    if (id == ctx.engine.favoriteFood()) c_.fillCircle(x + cw - 8, y + 8, 3, kPink);  // favourite
     c_.setTextDatum(bottom_right);
     c_.setTextColor(kCoin);
     c_.drawString(String(f.price) + "金", x + cw - 6, y + ch - 4);
   }
   c_.setTextDatum(bottom_center);
   c_.setTextColor(kSub);
-  c_.drawString("单击喂食 · 长按购买", 56, h_ - kTabH - 6);
+  c_.drawString("单击喂 · 长按买", 56, h_ - kTabH - 6);
 }
 
 void Ui::touchFeed(Context& ctx, const m5::touch_detail_t& t) {
@@ -382,7 +560,7 @@ void Ui::touchFeed(Context& ctx, const m5::touch_detail_t& t) {
     if (!inRect(t.x, t.y, x, y, cw, ch)) continue;
     const auto id = static_cast<items::FoodId>(i);
     const items::Food& f = items::kFoods[i];
-    const bool buy = t.wasHold() || ctx.engine.state().food[i] == 0;
+    const bool buy = t.wasHold() || (ctx.engine.state().food[i] == 0 && !ctx.engine.sandbox());
     if (buy) {
       switch (ctx.engine.buyFood(id)) {
         case ShopResult::Ok: toast(String("买了 ") + f.nameZh + " -" + f.price + "金"); break;
@@ -393,7 +571,9 @@ void Ui::touchFeed(Context& ctx, const m5::touch_detail_t& t) {
       return;
     }
     switch (ctx.engine.feed(ctx.now, id)) {
-      case FeedResult::Ok: toast(String(f.nameZh) + " 好吃！"); break;
+      case FeedResult::Ok:
+        toast(id == ctx.engine.favoriteFood() ? String("最爱的") + f.nameZh + "！幸福感爆棚" : String(f.nameZh) + " 好吃！");
+        break;
       case FeedResult::Full: toast("吃饱啦"); break;
       case FeedResult::Cooldown: toast("慢点吃，等一会儿"); break;
       case FeedResult::NoFood: toast("没有了，长按购买"); break;
@@ -535,12 +715,14 @@ void Ui::drawDress(const Context& ctx) {
 
   const int top = kHeaderH + 26, bottom = h_ - kTabH - 4;
   M5CanvasAdapter a(c_);
-  if (dressCategory_ < 5) {
+  if (dressCategory_ < kCatDecor) {
     c_.fillRoundRect(4, top, 96, bottom - top, 12, kCard);
     drawPet(a, e.frame(ctx.now), s.outfit, 4 + (96 - 80) / 2, top + 6, 5);
     c_.setTextDatum(bottom_center);
+    c_.setTextColor(kInk);
+    c_.drawString(sprites::kSpecies[static_cast<int>(e.species())].nameZh, 52, bottom - 20);
     c_.setTextColor(kSub);
-    c_.drawString("点选穿戴/购买", 52, bottom - 4);
+    c_.drawString(dressCategory_ == kCatSpecies ? "点选切换形象" : "点选穿戴/购买", 52, bottom - 4);
   } else {
     // slot list for the current home scene
     for (int i = 0; i < sc.slotCount && i < 7; ++i) {
@@ -559,7 +741,18 @@ void Ui::drawDress(const Context& ctx) {
     const char* name = "";
     uint16_t price = 0;
     uint8_t level = 0;
-    if (dressCategory_ == 0) {
+    if (dressCategory_ == kCatSpecies) {
+      const sprites::Species& sp = sprites::kSpecies[id];
+      const auto first = sp.firstSkin;
+      unlocked = e.skinUnlocked(first);
+      owned = false;
+      for (int k2 = 0; k2 < sp.skinCount; ++k2)
+        owned |= ownsSkin(s, static_cast<sprites::SkinId>(static_cast<int>(first) + k2));
+      worn = static_cast<int>(e.species()) == id;
+      name = sp.nameZh;
+      price = sprites::kSkins[static_cast<int>(first)].price;
+      level = sprites::kSkins[static_cast<int>(first)].level;
+    } else if (dressCategory_ == kCatSkin) {
       const auto sk = static_cast<sprites::SkinId>(id);
       unlocked = e.skinUnlocked(sk);
       owned = ownsSkin(s, sk);
@@ -567,11 +760,11 @@ void Ui::drawDress(const Context& ctx) {
       name = sprites::kSkins[id].nameZh;
       price = sprites::kSkins[id].price;
       level = sprites::kSkins[id].level;
-    } else if (dressCategory_ <= 4) {
+    } else if (dressCategory_ < kCatDecor) {
       const auto ov = static_cast<sprites::OverlayId>(id);
       unlocked = e.accessoryUnlocked(ov);
       owned = ownsAccessory(s, ov);
-      worn = s.outfit.slots[dressCategory_ - 1] == ov;
+      worn = s.outfit.slots[dressCategory_ - kCatSlot0] == ov;
       name = sprites::kOverlays[id].nameZh;
       price = sprites::kOverlays[id].price;
       level = sprites::kOverlays[id].level;
@@ -592,12 +785,12 @@ void Ui::drawDress(const Context& ctx) {
     // icon area: cw x 44
     const int ix = x + 2, iy = y + 2, iw = cw - 4, ih = 42;
     c_.setClipRect(ix, iy, iw, ih);
-    if (dressCategory_ == 0) {
+    if (dressCategory_ == kCatSpecies || dressCategory_ == kCatSkin) {
       Outfit o;
-      o.skin = static_cast<sprites::SkinId>(id);
+      o.skin = dressCategory_ == kCatSkin ? static_cast<sprites::SkinId>(id) : sprites::kSpecies[id].firstSkin;
       drawPet(a, sprites::FrameId::IdleOpen, o, ix + (iw - 32) / 2, iy + 4, 2, kNoTint, 3);
       if (!unlocked) c_.fillRect(ix, iy, iw, ih, kBarBg);
-    } else if (dressCategory_ <= 4) {
+    } else if (dressCategory_ < kCatDecor) {
       drawAccessoryIcon(a, static_cast<sprites::OverlayId>(id), ix + (iw - 32) / 2, iy + 4, 2, !unlocked);
     } else if (id >= 0) {
       int w, h;
@@ -609,7 +802,7 @@ void Ui::drawDress(const Context& ctx) {
                     sc2, !unlocked);
     }
     c_.clearClipRect();
-    if (dressCategory_ == 0 && !unlocked) {
+    if (dressCategory_ <= kCatSkin && !unlocked) {
       c_.setTextDatum(middle_center);
       c_.setTextColor(kSub);
       c_.drawString("?", x + cw / 2, iy + ih / 2);
@@ -620,8 +813,9 @@ void Ui::drawDress(const Context& ctx) {
     c_.setTextDatum(bottom_center);
     String status;
     uint16_t color = kSub;
-    if (id < 0 && dressCategory_ == 5) status = worn ? "当前" : "清空";
-    else if (worn) status = dressCategory_ == 5 ? "已摆放" : "穿戴中", color = kAccentDark;
+    if (id < 0 && dressCategory_ == kCatDecor) status = worn ? "当前" : "清空";
+    else if (worn) status = dressCategory_ == kCatDecor ? "已摆放" : (dressCategory_ == kCatSpecies ? "当前" : "穿戴中"),
+                   color = kAccentDark;
     else if (owned) status = "已拥有", color = kAccentDark;
     else if (!unlocked) status = String("Lv.") + level;
     else status = String(price) + "金", color = kCoin;
@@ -649,7 +843,7 @@ void Ui::touchDress(Context& ctx, const m5::touch_detail_t& t) {
       return;
     }
   const int top = kHeaderH + 26, bottom = h_ - kTabH - 4;
-  if (dressCategory_ == 5) {
+  if (dressCategory_ == kCatDecor) {
     for (int i = 0; i < sc.slotCount && i < 7; ++i)
       if (inRect(t.x, t.y, 4, top + i * 21, 96, 19)) {
         decorSlot_ = i;
@@ -671,11 +865,18 @@ void Ui::touchDress(Context& ctx, const m5::touch_detail_t& t) {
       else if (r == ShopResult::Ok) toast(String("获得 ") + name + "！");
       return r == ShopResult::Ok || r == ShopResult::AlreadyOwned;
     };
-    if (dressCategory_ == 0) {
+    if (dressCategory_ == kCatSpecies) {
+      const auto sp = static_cast<sprites::SpeciesId>(id);
+      const sprites::Species& info = sprites::kSpecies[id];
+      const auto& first = sprites::kSkins[static_cast<int>(info.firstSkin)];
+      if (e.equipSpecies(sp) ||
+          (shopToast(e.buySkin(info.firstSkin), first.nameZh, first.level, first.price) && e.equipSpecies(sp)))
+        toast(String(info.nameZh) + "：" + info.blurbZh, 3500);
+    } else if (dressCategory_ == kCatSkin) {
       const auto sk = static_cast<sprites::SkinId>(id);
       const auto& info = sprites::kSkins[id];
       if (ownsSkin(s, sk) || shopToast(e.buySkin(sk), info.nameZh, info.level, info.price)) e.equipSkin(sk);
-    } else if (dressCategory_ <= 4) {
+    } else if (dressCategory_ < kCatDecor) {
       const auto ov = static_cast<sprites::OverlayId>(id);
       const auto& info = sprites::kOverlays[id];
       if (ownsAccessory(s, ov) || shopToast(e.buyAccessory(ov), info.nameZh, info.level, info.price))
@@ -747,9 +948,10 @@ void Ui::handleTouch(Context& ctx, const m5::touch_detail_t& t) {
   if (t.y >= h_ - kTabH) {  // tab bar
     if (t.wasClicked()) {
       const int tab = t.x / (w_ / kPageCount);
-      if (tab >= 0 && tab < kPageCount && static_cast<int>(page_) != tab) {
+      if (tab >= 0 && tab < kPageCount && (static_cast<int>(page_) != tab || homeMode_ != HomeMode::Scene)) {
         page_ = static_cast<Page>(tab);
         pageIndex_ = 0;
+        homeMode_ = HomeMode::Scene;
       }
     }
     return;

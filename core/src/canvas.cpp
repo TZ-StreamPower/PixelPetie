@@ -46,7 +46,7 @@ void drawPet(Canvas& canvas, sprites::FrameId frame, const Outfit& outfit, int x
   };
   for (OverlayId id : outfit.slots)
     if (id < OverlayId::Count && kOverlays[static_cast<int>(id)].behind) layer(id);
-  drawIndexed(canvas, kFrames[static_cast<int>(frame)], kWidth, kHeight, palette, x, y, scale, tint, false, rows);
+  drawIndexed(canvas, framePixels(outfit.skin, frame), kWidth, kHeight, palette, x, y, scale, tint, false, rows);
   // Front layers, bottom-up: back items (not behind), neck, face, head.
   const Slot order[] = {Slot::Back, Slot::Neck, Slot::Face, Slot::Head};
   for (Slot s : order) {

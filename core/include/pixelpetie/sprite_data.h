@@ -8,7 +8,7 @@ namespace sprites {
 
 constexpr int kWidth = 16;
 constexpr int kHeight = 16;
-constexpr int kPaletteSize = 26;  // index 0 = transparent
+constexpr int kPaletteSize = 37;  // index 0 = transparent
 
 enum class FrameId : uint8_t {
   IdleOpen,
@@ -27,6 +27,37 @@ enum class FrameId : uint8_t {
   LookRight,
   Celebrate,
   Pat,
+  Sad,
+  Cry,
+  Angry,
+  Shock,
+  Smug,
+  Dizzy,
+  Laugh,
+  Shy,
+  Speechless,
+  Sweat,
+  Wave,
+  Count
+};
+
+enum class SpeciesId : uint8_t {
+  Mochi,
+  Daifuku,
+  Sakuramochi,
+  Cat,
+  Dog,
+  Mouse,
+  Bunny,
+  Frog,
+  Penguin,
+  Duck,
+  Ghost,
+  OfficeCat,
+  LazyBear,
+  RageFace,
+  Jinx,
+  SillyBean,
   Count
 };
 
@@ -47,6 +78,32 @@ enum class OverlayId : uint8_t {
   Wings,
   Cape,
   Balloon,
+  HardHat,
+  ChefHat,
+  WizardHat,
+  Halo,
+  FlowerCrown,
+  FrogHat,
+  BunnyBand,
+  AhogeAntenna,
+  CowboyHat,
+  Headband,
+  FaceMask,
+  HeartGlasses,
+  Monocle,
+  Mustache,
+  VrGoggles,
+  PixelShades,
+  WorkBadge,
+  Scarf,
+  PearlNecklace,
+  Bib,
+  Backpack,
+  SaltedFish,
+  LeafUmbrella,
+  DevilWings,
+  Jetpack,
+  Guitar,
   Count
 };
 
@@ -60,6 +117,68 @@ enum class SkinId : uint8_t {
   Mint,
   Cocoa,
   Starry,
+  Strawberry,
+  Sesame,
+  Pumpkin,
+  Blueberry,
+  Caramel,
+  Snowball,
+  Lava,
+  Jelly,
+  Daifuku,
+  MangoDaifuku,
+  GrapeDaifuku,
+  Sakuramochi,
+  Kashiwa,
+  OrangeCat,
+  TuxedoCat,
+  BlackCat,
+  CalicoCat,
+  SiameseCat,
+  TabbyCat,
+  BlueCat,
+  Shiba,
+  Husky,
+  Samoyed,
+  Dalmatian,
+  ChocoLab,
+  Corgi,
+  Hamster,
+  WhiteMouse,
+  GreyMouse,
+  SilverHamster,
+  WhiteBunny,
+  BrownBunny,
+  GreyBunny,
+  SakuraBunny,
+  GreenFrog,
+  PinkFrog,
+  GoldenFrog,
+  Penguin,
+  Emperor,
+  Rockhopper,
+  RubberDuck,
+  WhiteDuck,
+  Mallard,
+  Ghost,
+  GlowGhost,
+  PumpkinGhost,
+  OfficeCat,
+  FridayCat,
+  BossCat,
+  BrownBear,
+  Panda,
+  PolarBear,
+  HoneyBear,
+  RageWhite,
+  RageRed,
+  RageGreen,
+  Jinx,
+  JinxTan,
+  Edamame,
+  RedBean,
+  Soybean,
+  CoffeeBean,
   Count
 };
 
@@ -71,9 +190,18 @@ enum class Slot : uint8_t {
   Count
 };
 
+struct Species {
+  const char* id;
+  const char* nameZh;
+  const char* blurbZh;  // one-line personality
+  SkinId firstSkin;
+  uint8_t skinCount;
+};
+
 struct Skin {
   const char* id;
   const char* nameZh;
+  SpeciesId species;
   uint8_t level;   // unlock level
   uint16_t price;  // coins, 0 = owned from the start
   Rgb palette[kPaletteSize];
@@ -89,12 +217,23 @@ struct Overlay {
   const uint8_t* pixels;
 };
 
-// Row-major palette indices, kWidth * kHeight bytes per frame.
-extern const uint8_t kFrames[static_cast<int>(FrameId::Count)][kWidth * kHeight];
-extern const char* const kFrameNames[static_cast<int>(FrameId::Count)];
+constexpr int kFrameCount = static_cast<int>(FrameId::Count);
+constexpr int kSpeciesCount = static_cast<int>(SpeciesId::Count);
+constexpr int kSkinCount = static_cast<int>(SkinId::Count);
+constexpr int kOverlayCount = static_cast<int>(OverlayId::Count);
+
+// Row-major palette indices, kWidth * kHeight bytes per frame, per species.
+extern const uint8_t kFrames[kSpeciesCount][kFrameCount][kWidth * kHeight];
+extern const char* const kFrameNames[kFrameCount];
+extern const char* const kFrameNamesZh[kFrameCount];
+extern const Species kSpecies[kSpeciesCount];
 // Index 0 (None) has pixels == nullptr.
-extern const Overlay kOverlays[static_cast<int>(OverlayId::Count)];
-extern const Skin kSkins[static_cast<int>(SkinId::Count)];
+extern const Overlay kOverlays[kOverlayCount];
+extern const Skin kSkins[kSkinCount];
+
+inline const uint8_t* framePixels(SkinId skin, FrameId frame) {
+  return kFrames[static_cast<int>(kSkins[static_cast<int>(skin)].species)][static_cast<int>(frame)];
+}
 
 }  // namespace sprites
 }  // namespace pixelpetie

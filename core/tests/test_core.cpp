@@ -124,7 +124,8 @@ static void test_hunger_decay_offline() {
   e2.load(saved, {T0 + 15 * 60 * 30, 0});
   CHECK(e2.state().satiety == 0);
   CHECK(e2.state().weightGrams == 3000 - 20 * 20);
-  CHECK(e2.frame({T0 + 15 * 60 * 30, 1000}) == FrameId::Sleep);  // idle for hours
+  CHECK(e2.frame({T0 + 15 * 60 * 30, 1000}) == FrameId::Wave);   // welcome back
+  CHECK(e2.frame({T0 + 15 * 60 * 30, 5000}) == FrameId::Sleep);  // then back to sleep: idle for hours
 }
 
 static void test_animation() {
@@ -275,10 +276,92 @@ static void test_scenes() {
         sv.decor = empty;
         drawSceneLayer(bare, sv, scenes::Layer::Back, 0, 0, 4);
         drawSceneEffects(fx, sv, 1234, 0, 0, 4);
-        CHECK(full.calls > bare.calls);
+        bool hasBackDefault = false;
+        const scenes::Scene& sc = scenes::kScenes[s];
+        for (int i = sc.firstSlot; i < sc.firstSlot + sc.slotCount; ++i)
+          hasBackDefault |= scenes::kSlots[i].layer == scenes::Layer::Back && scenes::kSlots[i].defaultDecor != scenes::kNoDecor;
+        CHECK(hasBackDefault ? full.calls > bare.calls : full.calls >= bare.calls);
         const Rect r = petRectInScene(sv, 0, 0, 4);
         CHECK(r.x >= 0 && r.y >= 0 && r.x + r.w <= scenes::kWidth * 4 && r.y + r.h <= scenes::kHeight * 4);
       }
+}
+
+static void test_species_and_sandbox() {
+  using sprites::SkinId;
+  using sprites::SpeciesId;
+  PetEngine e;
+  e.hatch({T0, 0});
+  CHECK(!e.sandbox());
+  CHECK(e.species() == SpeciesId::Mochi);
+  CHECK(e.equipSpecies(SpeciesId::Cat));  // orange cat is free at level 1
+  CHECK(e.state().outfit.skin == SkinId::OrangeCat);
+  CHECK(!e.equipSpecies(SpeciesId::Ghost));  // first ghost skin needs level 2
+  CHECK(e.buySkin(SkinId::BossCat) == ShopResult::Locked);
+  // Every species has the full expression set with distinct pixels per frame.
+  for (int sp = 0; sp < sprites::kSpeciesCount; ++sp)
+    CHECK(std::memcmp(sprites::kFrames[sp][0], sprites::kFrames[sp][static_cast<int>(FrameId::Angry)],
+                      sprites::kWidth * sprites::kHeight) != 0);
+
+  e.setSandbox(true);
+  CHECK(ownsSkin(e.state(), SkinId::BossCat) && ownsDecor(e.state(), scenes::DecorId::Aquarium));
+  CHECK(e.equipSpecies(SpeciesId::Ghost));
+  const uint32_t coins = e.state().coins;
+  e.update({T0 + 100, 0});
+  CHECK(e.feed({T0 + 100, 0}, FoodId::Crayfish) == FeedResult::Ok);  // locked & not in bag, fine in sandbox
+  CHECK(e.feed({T0 + 101, 0}, FoodId::Apple) == FeedResult::Ok);     // no cooldown either
+  CHECK(e.state().coins >= coins);
+  e.setSandbox(false);
+  CHECK(!ownsSkin(e.state(), SkinId::BossCat));
+}
+
+static void test_reactions() {
+  PetEngine e;
+  e.hatch({T0, 0});
+  e.update({T0, 5000});
+  // Tap frenzy escalates to dizzy, then angry.
+  for (int i = 0; i < 12; ++i) e.onInput({InputKind::Touch}, {T0 + 1, uint32_t(10000 + i * 100)});
+  CHECK(e.frame({T0 + 1, 11200}) == FrameId::Dizzy);
+  for (int i = 12; i < 18; ++i) e.onInput({InputKind::Touch}, {T0 + 1, uint32_t(10000 + i * 100)});
+  CHECK(e.frame({T0 + 1, 11800}) == FrameId::Angry);
+  // Poking a sleeping pet startles it.
+  e.onInput({InputKind::Touch}, {T0 + 3600, 50000});
+  CHECK(e.frame({T0 + 3600, 50100}) == FrameId::Shock);
+  // Feeding when full -> speechless; giving up focus -> sad.
+  PetState full = e.state();
+  full.satiety = 100;
+  full.lastUpdateUnix = T0 + 3600;
+  PetEngine f;
+  f.load(full, {T0 + 3600, 60000});
+  CHECK(f.feed({T0 + 3600, 61000}, FoodId::RiceBall) == FeedResult::Full);
+  CHECK(f.frame({T0 + 3600, 61100}) == FrameId::Speechless);
+  f.focusStart({T0 + 3600, 62000});
+  f.focusStop({T0 + 3700, 63000});
+  CHECK(f.frame({T0 + 3700, 63100}) == FrameId::Sad);
+  CHECK(testBit(f.state().expressionsSeen, static_cast<int>(FrameId::Dizzy)));
+  // Visiting a new scene counts toward the travel achievement.
+  f.setHomeScene(2);
+  CHECK(testBit(f.state().scenesVisited, 2));
+}
+
+static void test_save_v2_migration() {
+  // v0.2 stored ownership as 32-bit masks and had fewer decor slots.
+  const char* v2 =
+      "name=Old\nsaveVersion=2\nlevel=9\nskin=5\nownedSkins=63\nownedAccessories=7\n"
+      "ownedDecorLo=4294967295\nownedDecorHi=3\ndecor=0,1,2\n";
+  PetState s;
+  CHECK(decodeSave(v2, s));
+  CHECK(s.saveVersion == 3);
+  CHECK(testBit(s.ownedSkins, 5) && !testBit(s.ownedSkins, 6));
+  CHECK(testBit(s.ownedAccessories, 2) && !testBit(s.ownedAccessories, 3));
+  CHECK(testBit(s.ownedDecor, 33) && !testBit(s.ownedDecor, 34));
+  CHECK(s.decor[1] == 1);
+  CHECK(s.decor[kDecorSlots - 1] == scenes::kSlots[kDecorSlots - 1].defaultDecor);  // new slot -> default
+  CHECK(!s.sandboxDecided);
+  Rules r;
+  r.sandboxDefault = true;
+  PetEngine e(r);
+  e.load(s, {T0, 0});
+  CHECK(e.sandbox());  // a test build turns sandbox on once
 }
 
 int main() {
@@ -295,6 +378,9 @@ int main() {
   test_save_roundtrip();
   test_drawing();
   test_scenes();
+  test_species_and_sandbox();
+  test_reactions();
+  test_save_v2_migration();
   if (g_failures == 0) std::printf("all core tests passed\n");
   return g_failures == 0 ? 0 : 1;
 }

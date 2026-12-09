@@ -47,6 +47,9 @@ int32_t localUtcOffsetSeconds() {
 bool App::init() {
   Rules rules;
   rules.utcOffsetSeconds = localUtcOffsetSeconds();
+#if defined(PIXELPETIE_SANDBOX) && PIXELPETIE_SANDBOX
+  rules.sandboxDefault = true;  // test build: unlimited coins, everything unlocked
+#endif
   engine_ = PetEngine(rules);
   if (!SDL_Init(SDL_INIT_VIDEO)) {
     SDL_Log("SDL_Init failed: %s", SDL_GetError());
@@ -81,7 +84,7 @@ void App::createTray() {
   SDL_Surface* icon = SDL_CreateSurface(sprites::kWidth, sprites::kHeight, SDL_PIXELFORMAT_RGBA32);
   if (icon) {
     const auto& pal = sprites::kSkins[static_cast<int>(engine_.state().outfit.skin)].palette;
-    const uint8_t* px = sprites::kFrames[static_cast<int>(sprites::FrameId::IdleOpen)];
+    const uint8_t* px = sprites::framePixels(engine_.state().outfit.skin, sprites::FrameId::IdleOpen);
     for (int y = 0; y < sprites::kHeight; ++y)
       for (int x = 0; x < sprites::kWidth; ++x) {
         const uint8_t i = px[y * sprites::kWidth + x];
@@ -99,11 +102,17 @@ void App::createTray() {
   struct Focus { void operator()(App* a) const { a->startFocus(25); } };
   struct Skin { void operator()(App* a) const { a->cycleSkin(); } };
   struct Acc { void operator()(App* a) const { a->cycleAccessory(); } };
+  struct Species { void operator()(App* a) const { a->cycleSpecies(); } };
+  struct Expr { void operator()(App* a) const { a->nextExpression(); } };
+  struct Sandbox { void operator()(App* a) const { a->toggleSandbox(); } };
   struct Quit { void operator()(App* a) const { a->requestQuit(); } };
   addTrayButton(menu, "Feed (F)", this, Feed{});
   addTrayButton(menu, "Focus 25 min (P)", this, Focus{});
   addTrayButton(menu, "Next skin (S)", this, Skin{});
   addTrayButton(menu, "Next hat (A)", this, Acc{});
+  addTrayButton(menu, "Next character (C)", this, Species{});
+  addTrayButton(menu, "Next expression (E)", this, Expr{});
+  addTrayButton(menu, "Toggle unlimited coins (U)", this, Sandbox{});
   addTrayButton(menu, "Quit (Esc)", this, Quit{});
 }
 
@@ -150,6 +159,9 @@ void App::handleEvent(const SDL_Event& e) {
         case SDLK_P: startFocus(25); break;
         case SDLK_S: cycleSkin(); break;
         case SDLK_A: cycleAccessory(); break;
+        case SDLK_C: cycleSpecies(); break;
+        case SDLK_E: nextExpression(); break;
+        case SDLK_U: toggleSandbox(); break;
         case SDLK_H: showHud_ = !showHud_; break;
         default: break;
       }
@@ -256,6 +268,30 @@ void App::cycleSkin() {
   const int cur = static_cast<int>(engine_.state().outfit.skin);
   for (int i = 1; i <= n; ++i)
     if (engine_.equipSkin(static_cast<sprites::SkinId>((cur + i) % n))) break;
+}
+
+void App::cycleSpecies() {
+  const int n = sprites::kSpeciesCount;
+  const int cur = static_cast<int>(engine_.species());
+  for (int i = 1; i <= n; ++i) {
+    const auto sp = static_cast<sprites::SpeciesId>((cur + i) % n);
+    if (engine_.equipSpecies(sp)) {
+      toast(sprites::kSpecies[static_cast<int>(sp)].id);
+      return;
+    }
+  }
+}
+
+void App::nextExpression() {
+  static int next = 0;
+  next = (next + 1) % sprites::kFrameCount;
+  engine_.playExpression(static_cast<sprites::FrameId>(next), now());
+  toast(sprites::kFrameNames[next]);
+}
+
+void App::toggleSandbox() {
+  engine_.setSandbox(!engine_.sandbox());
+  toast(engine_.sandbox() ? "Sandbox ON: unlimited coins" : "Sandbox OFF");
 }
 
 void App::cycleAccessory() {

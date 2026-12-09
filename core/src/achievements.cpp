@@ -24,6 +24,9 @@ const AchievementInfo kAchievements[] = {
     {AchievementId::Decorator, "ACH_DECORATOR", "小小设计师", "布置家居 10 次", 40, B::Decorator},
     {AchievementId::PetLover, "ACH_PET_LOVER", "摸摸头", "摸摸 Petie 100 次", 30, B::PetLover},
     {AchievementId::PiggyBank, "ACH_PIGGY_BANK", "小金库", "同时持有 500 金币", 50, B::PiggyBank},
+    {AchievementId::Shapeshifter, "ACH_SHAPESHIFTER", "百变星君", "换上 5 种不同的物种形象", 60, B::Shapeshifter},
+    {AchievementId::MemeLord, "ACH_MEME_LORD", "表情包大师", "见过 15 种不同的表情", 60, B::MemeLord},
+    {AchievementId::Globetrotter, "ACH_GLOBETROTTER", "环游世界", "去过 10 个不同的场景", 80, B::Globetrotter},
 };
 static_assert(sizeof(kAchievements) / sizeof(kAchievements[0]) == static_cast<int>(AchievementId::Count),
               "every AchievementId needs an entry");
@@ -60,12 +63,16 @@ Progress achievementProgress(const PetState& s, AchievementId id, uint32_t nowUn
     case AchievementId::OneWeek: return cap(ageDays(s, nowUnix), 7);
     case AchievementId::OneMonth: return cap(ageDays(s, nowUnix), 30);
     case AchievementId::Fashionista: {
-      const uint32_t owned = static_cast<uint32_t>(popcount(s.ownedAccessories & ~1u));  // bit 0 = None
-      return cap(owned, 6);
+      // Real purchases only (sandbox ownership doesn't count); bit 0 = None.
+      const int owned = countBits(s.ownedAccessories, kAccessoryBytes) - (testBit(s.ownedAccessories, 0) ? 1 : 0);
+      return cap(static_cast<uint32_t>(owned), 6);
     }
     case AchievementId::Decorator: return cap(s.decorChanges, 10);
     case AchievementId::PetLover: return cap(s.totalPets, 100);
-    case AchievementId::PiggyBank: return cap(s.coins, 500);
+    case AchievementId::PiggyBank: return cap(s.sandbox ? 0 : s.coins, 500);
+    case AchievementId::Shapeshifter: return cap(static_cast<uint32_t>(countBits(s.speciesTried, kSpeciesBytes)), 5);
+    case AchievementId::MemeLord: return cap(static_cast<uint32_t>(countBits(s.expressionsSeen, kFrameBytes)), 15);
+    case AchievementId::Globetrotter: return cap(static_cast<uint32_t>(countBits(s.scenesVisited, kSceneBytes)), 10);
     default: return Progress{0, 1};
   }
 }

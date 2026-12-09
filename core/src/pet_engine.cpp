@@ -19,16 +19,38 @@ uint32_t hash32(uint32_t x) {
   x ^= x >> 16;
   return x;
 }
-void setDecorBit(PetState& s, uint32_t i) {
-  if (i < 32) s.ownedDecorLo |= 1u << i;
-  else s.ownedDecorHi |= 1u << (i - 32);
+// Favourite food per species (same order as sprites::SpeciesId).
+items::FoodId favoriteOf(sprites::SpeciesId sp) {
+  using F = items::FoodId;
+  using S = sprites::SpeciesId;
+  switch (sp) {
+    case S::Mochi: return F::Dango;
+    case S::Daifuku: return F::Cake;
+    case S::Sakuramochi: return F::Dango;
+    case S::Cat: return F::DriedFish;
+    case S::Dog: return F::BoneBiscuit;
+    case S::Mouse: return F::Cheese;
+    case S::Bunny: return F::Carrot;
+    case S::Frog: return F::Honey;
+    case S::Penguin: return F::DriedFish;
+    case S::Duck: return F::RiceBall;
+    case S::Ghost: return F::Milk;
+    case S::OfficeCat: return F::BubbleTea;
+    case S::LazyBear: return F::Honey;
+    case S::RageFace: return F::SpicyStrip;
+    case S::Jinx: return F::Dumpling;
+    case S::SillyBean: return F::Crayfish;
+    default: return F::RiceBall;
+  }
 }
 }  // namespace
 
 void applyStarterDefaults(PetState& s) {
   for (int i = 0; i < kDecorSlots; ++i) s.decor[i] = scenes::kSlots[i].defaultDecor;
-  s.ownedSkins |= 1u << static_cast<int>(sprites::SkinId::Mochi);
-  s.ownedAccessories |= 1u;  // "None"
+  setBit(s.ownedSkins, static_cast<int>(sprites::SkinId::Mochi));
+  setBit(s.ownedAccessories, 0);  // "None"
+  setBit(s.speciesTried, static_cast<int>(sprites::SpeciesId::Mochi));
+  setBit(s.scenesVisited, 0);
 }
 
 // ---------------------------------------------------------------- lifecycle
@@ -40,8 +62,11 @@ void PetEngine::hatch(const Now& now, const char* name) {
   s_.lastUpdateUnix = now.sec;
   s_.lastInteractionUnix = now.sec;
   applyStarterDefaults(s_);
+  s_.sandbox = rules_.sandboxDefault ? 1 : 0;
+  s_.sandboxDecided = 1;
   grantFreeItems();
   unlock(AchievementId::HelloPetie);
+  greetPending_ = true;
   dirty_ = true;
 }
 
@@ -49,6 +74,13 @@ void PetEngine::load(const PetState& state, const Now& now) {
   s_ = state;
   if (s_.level < 1) s_.level = 1;
   if (s_.lastUpdateUnix == 0 || s_.lastUpdateUnix > now.sec) s_.lastUpdateUnix = now.sec;
+  if (!s_.sandboxDecided) {  // first boot of a build with a sandbox default
+    s_.sandbox = rules_.sandboxDefault ? 1 : 0;
+    s_.sandboxDecided = 1;
+    dirty_ = true;
+  }
+  // Coming back after a while: say hello.
+  greetPending_ = now.sec >= s_.lastInteractionUnix + 3600u;
   applyElapsed(now.sec);
   grantFreeItems();
   // A focus phase that ended while we were off still counts.
@@ -57,12 +89,11 @@ void PetEngine::load(const PetState& state, const Now& now) {
 
 void PetEngine::grantFreeItems() {
   for (int i = 0; i < static_cast<int>(sprites::SkinId::Count); ++i)
-    if (sprites::kSkins[i].price == 0 && s_.level >= sprites::kSkins[i].level) s_.ownedSkins |= 1u << i;
+    if (sprites::kSkins[i].price == 0 && s_.level >= sprites::kSkins[i].level) setBit(s_.ownedSkins, i);
   for (int i = 1; i < static_cast<int>(sprites::OverlayId::Count); ++i)
-    if (sprites::kOverlays[i].price == 0 && s_.level >= sprites::kOverlays[i].level)
-      s_.ownedAccessories |= 1u << i;
+    if (sprites::kOverlays[i].price == 0 && s_.level >= sprites::kOverlays[i].level) setBit(s_.ownedAccessories, i);
   for (int i = 0; i < static_cast<int>(scenes::DecorId::Count); ++i)
-    if (scenes::kDecor[i].price == 0 && s_.level >= scenes::kDecor[i].level) setDecorBit(s_, i);
+    if (scenes::kDecor[i].price == 0 && s_.level >= scenes::kDecor[i].level) setBit(s_.ownedDecor, i);
 }
 
 uint32_t PetEngine::dayIndex(uint32_t unixSec) const {
@@ -92,7 +123,16 @@ void PetEngine::applyElapsed(uint32_t nowUnix) {
 }
 
 void PetEngine::update(const Now& now) {
+  clockMs_ = now.ms;
   applyElapsed(now.sec);
+  if (greetPending_) {
+    greetPending_ = false;
+    react(FrameId::Wave, 1800, now);
+  }
+  if (celebrateAfterEat_ && now.ms >= reactionUntilMs_) {
+    celebrateAfterEat_ = false;
+    react(FrameId::Love, 1400, now);
+  }
   if (focusPhase() != FocusPhase::Idle && !focusPaused() &&
       now.sec >= s_.phaseStartUnix + s_.phaseDurationSec)
     completePhase(now);
@@ -105,11 +145,45 @@ void PetEngine::update(const Now& now) {
 
 // ---------------------------------------------------------------- interaction
 void PetEngine::react(FrameId f, uint32_t durationMs, const Now& now) {
+  clockMs_ = now.ms;
+  react(f, durationMs);
+}
+
+void PetEngine::react(FrameId f, uint32_t durationMs) {
   reaction_ = f;
-  reactionUntilMs_ = now.ms + durationMs;
+  reactionUntilMs_ = clockMs_ + durationMs;
+  const int bit = static_cast<int>(f);
+  if (!testBit(s_.expressionsSeen, bit)) {
+    setBit(s_.expressionsSeen, bit);
+    dirty_ = true;
+  }
+}
+
+void PetEngine::reactShop(ShopResult r) {
+  switch (r) {
+    case ShopResult::Ok: react(FrameId::Smug, 1400); break;
+    case ShopResult::NotEnoughCoins: react(FrameId::Sad, 1400); break;
+    case ShopResult::Locked: react(FrameId::Speechless, 1400); break;
+    default: break;
+  }
+}
+
+void PetEngine::playExpression(FrameId f, const Now& now, uint32_t durationMs) {
+  if (f >= FrameId::Count) return;
+  s_.lastInteractionUnix = now.sec;
+  react(f, durationMs, now);
+}
+
+void PetEngine::setSandbox(bool on) {
+  s_.sandbox = on ? 1 : 0;
+  s_.sandboxDecided = 1;
+  dirty_ = true;
 }
 
 void PetEngine::onInput(const InputEvent& ev, const Now& now) {
+  clockMs_ = now.ms;
+  const bool wasAsleep = focusPhase() == FocusPhase::Idle &&
+                         now.sec >= s_.lastInteractionUnix + rules_.sleepAfterIdleSeconds;
   s_.lastInteractionUnix = now.sec;
   dirty_ = true;
 
@@ -117,17 +191,42 @@ void PetEngine::onInput(const InputEvent& ev, const Now& now) {
     s_.totalPets++;
     s_.mood = clampAdd(s_.mood, 1);
     addXp(rules_.touchXp);
-    if (now.ms - tapWindowStartMs_ > 1500) {
+    if (wasAsleep) {  // poked awake
+      tapsInWindow_ = 0;
+      react(FrameId::Shock, 900, now);
+      return;
+    }
+    // Taps close together escalate: happy -> love -> dizzy -> angry.
+    if (now.ms - tapWindowStartMs_ > 1500 || tapsInWindow_ == 0) {
       tapWindowStartMs_ = now.ms;
       tapsInWindow_ = 0;
+    } else {
+      tapWindowStartMs_ = now.ms;  // window slides while tapping continues
     }
-    if (++tapsInWindow_ >= 5) {
+    const uint8_t n = ++tapsInWindow_;
+    if (n >= 16) {
+      react(FrameId::Angry, 1500, now);
+    } else if (n >= 10) {
+      react(FrameId::Dizzy, 1300, now);
+    } else if (n >= 5) {
       react(FrameId::Love, 1600, now);
       s_.mood = clampAdd(s_.mood, 3);
     } else {
-      react(FrameId::Happy, 700, now);
+      static constexpr FrameId kSingle[] = {FrameId::Happy, FrameId::Laugh, FrameId::Happy, FrameId::Shy};
+      const FrameId f = s_.mood < 30 ? FrameId::Sad : kSingle[(s_.totalPets + n) % 4];
+      react(f, 800, now);
     }
     return;
+  }
+
+  // Typing burst: more than 12 inputs in a second makes Petie sweat.
+  if (now.ms - burstStartMs_ > 1000) {
+    burstStartMs_ = now.ms;
+    burstInputs_ = 0;
+  }
+  if (++burstInputs_ > 12 && now.ms >= burstCooldownUntilMs_) {
+    burstCooldownUntilMs_ = now.ms + 8000;
+    react(FrameId::Sweat, 700, now);
   }
 
   s_.totalInputs++;
@@ -158,7 +257,8 @@ void PetEngine::onPat(const Now& now) {
   if (now.ms - lastPatMs_ < 200) patAccumMs_ += now.ms - lastPatMs_;
   lastPatMs_ = now.ms;
   s_.lastInteractionUnix = now.sec;
-  react(FrameId::Pat, 400, now);
+  // Long, continuous patting turns into shyness for a moment.
+  react(patAccumMs_ > 1400 ? FrameId::Shy : FrameId::Pat, 400, now);
   if (patAccumMs_ >= 2000) {  // every 2 s of patting
     patAccumMs_ = 0;
     s_.mood = clampAdd(s_.mood, 2);
@@ -169,7 +269,7 @@ void PetEngine::onPat(const Now& now) {
 
 // ---------------------------------------------------------------- food & shop
 bool PetEngine::foodUnlocked(items::FoodId f) const {
-  return f < items::FoodId::Count && s_.level >= items::kFoods[static_cast<int>(f)].level;
+  return f < items::FoodId::Count && (sandbox() || s_.level >= items::kFoods[static_cast<int>(f)].level);
 }
 
 items::FoodId PetEngine::firstOwnedFood() const {
@@ -178,14 +278,27 @@ items::FoodId PetEngine::firstOwnedFood() const {
   return items::FoodId::Count;
 }
 
+items::FoodId PetEngine::favoriteFood() const { return favoriteOf(species()); }
+
 FeedResult PetEngine::feed(const Now& now, items::FoodId f) {
-  if (f >= items::FoodId::Count || s_.food[static_cast<int>(f)] == 0) return FeedResult::NoFood;
-  if (s_.lastFedUnix != 0 && now.sec < s_.lastFedUnix + rules_.feedCooldownSeconds) return FeedResult::Cooldown;
-  if (s_.satiety >= 100) return FeedResult::Full;
+  clockMs_ = now.ms;
+  if (f >= items::FoodId::Count || (!sandbox() && s_.food[static_cast<int>(f)] == 0)) {
+    react(FrameId::Sad, 1000, now);
+    return FeedResult::NoFood;
+  }
+  if (s_.lastFedUnix != 0 && now.sec < s_.lastFedUnix + rules_.feedCooldownSeconds && !sandbox()) {
+    react(FrameId::Sweat, 1000, now);
+    return FeedResult::Cooldown;
+  }
+  if (s_.satiety >= 100) {
+    react(FrameId::Speechless, 1200, now);
+    return FeedResult::Full;
+  }
   const items::Food& food = items::kFoods[static_cast<int>(f)];
-  s_.food[static_cast<int>(f)]--;
+  const bool favourite = f == favoriteFood();
+  if (!sandbox()) s_.food[static_cast<int>(f)]--;
   s_.satiety = clampAdd(s_.satiety, food.satiety);
-  s_.mood = clampAdd(s_.mood, food.mood);
+  s_.mood = clampAdd(s_.mood, food.mood + (favourite ? 10 : 0));
   s_.weightGrams += food.weightGrams;
   if (s_.weightGrams > rules_.maxWeightGrams) s_.weightGrams = rules_.maxWeightGrams;
   s_.lastFedUnix = now.sec;
@@ -194,6 +307,7 @@ FeedResult PetEngine::feed(const Now& now, items::FoodId f) {
   s_.foodsTasted |= 1u << static_cast<int>(f);
   eatingFood_ = static_cast<int>(f);
   react(FrameId::Eat, rules_.eatMs, now);
+  if (favourite) celebrateAfterEat_ = true;
   push(GameEventKind::Fed, static_cast<uint32_t>(f));
   addXp(food.xp);
   unlock(AchievementId::FirstBite);
@@ -202,9 +316,9 @@ FeedResult PetEngine::feed(const Now& now, items::FoodId f) {
 }
 
 ShopResult PetEngine::buyFood(items::FoodId f, uint8_t count) {
-  if (!foodUnlocked(f)) return ShopResult::Locked;
-  const uint32_t cost = static_cast<uint32_t>(items::kFoods[static_cast<int>(f)].price) * count;
-  if (s_.coins < cost) return ShopResult::NotEnoughCoins;
+  if (!foodUnlocked(f)) return reactShop(ShopResult::Locked), ShopResult::Locked;
+  const uint32_t cost = sandbox() ? 0 : static_cast<uint32_t>(items::kFoods[static_cast<int>(f)].price) * count;
+  if (s_.coins < cost) return reactShop(ShopResult::NotEnoughCoins), ShopResult::NotEnoughCoins;
   uint8_t& slot = s_.food[static_cast<int>(f)];
   slot = static_cast<uint8_t>(slot + count > 99 ? 99 : slot + count);
   s_.coins -= cost;
@@ -214,45 +328,66 @@ ShopResult PetEngine::buyFood(items::FoodId f, uint8_t count) {
 
 // ---------------------------------------------------------------- wardrobe
 bool PetEngine::skinUnlocked(sprites::SkinId k) const {
-  return k < sprites::SkinId::Count && s_.level >= sprites::kSkins[static_cast<int>(k)].level;
+  return k < sprites::SkinId::Count && (sandbox() || s_.level >= sprites::kSkins[static_cast<int>(k)].level);
 }
 bool PetEngine::accessoryUnlocked(sprites::OverlayId a) const {
-  return a < sprites::OverlayId::Count && s_.level >= sprites::kOverlays[static_cast<int>(a)].level;
+  return a < sprites::OverlayId::Count && (sandbox() || s_.level >= sprites::kOverlays[static_cast<int>(a)].level);
 }
 
 ShopResult PetEngine::buySkin(sprites::SkinId k) {
-  if (!skinUnlocked(k)) return ShopResult::Locked;
-  if (ownsSkin(s_, k)) return ShopResult::AlreadyOwned;
-  const uint32_t price = sprites::kSkins[static_cast<int>(k)].price;
-  if (s_.coins < price) return ShopResult::NotEnoughCoins;
-  s_.coins -= price;
-  s_.ownedSkins |= 1u << static_cast<int>(k);
-  dirty_ = true;
-  return ShopResult::Ok;
+  ShopResult r = ShopResult::Ok;
+  if (!skinUnlocked(k)) r = ShopResult::Locked;
+  else if (ownsSkin(s_, k)) return ShopResult::AlreadyOwned;
+  else if (s_.coins < sprites::kSkins[static_cast<int>(k)].price) r = ShopResult::NotEnoughCoins;
+  if (r == ShopResult::Ok) {
+    s_.coins -= sprites::kSkins[static_cast<int>(k)].price;
+    setBit(s_.ownedSkins, static_cast<int>(k));
+    dirty_ = true;
+  }
+  reactShop(r);
+  return r;
 }
 
 ShopResult PetEngine::buyAccessory(sprites::OverlayId a) {
-  if (!accessoryUnlocked(a)) return ShopResult::Locked;
-  if (ownsAccessory(s_, a)) return ShopResult::AlreadyOwned;
-  const uint32_t price = sprites::kOverlays[static_cast<int>(a)].price;
-  if (s_.coins < price) return ShopResult::NotEnoughCoins;
-  s_.coins -= price;
-  s_.ownedAccessories |= 1u << static_cast<int>(a);
-  dirty_ = true;
-  return ShopResult::Ok;
+  ShopResult r = ShopResult::Ok;
+  if (!accessoryUnlocked(a)) r = ShopResult::Locked;
+  else if (ownsAccessory(s_, a)) return ShopResult::AlreadyOwned;
+  else if (s_.coins < sprites::kOverlays[static_cast<int>(a)].price) r = ShopResult::NotEnoughCoins;
+  if (r == ShopResult::Ok) {
+    s_.coins -= sprites::kOverlays[static_cast<int>(a)].price;
+    setBit(s_.ownedAccessories, static_cast<int>(a));
+    dirty_ = true;
+  }
+  reactShop(r);
+  return r;
 }
 
 bool PetEngine::equipSkin(sprites::SkinId k) {
   if (k >= sprites::SkinId::Count || !ownsSkin(s_, k)) return false;
+  const bool newSpecies = speciesOf(k) != species();
   s_.outfit.skin = k;
+  setBit(s_.speciesTried, static_cast<int>(speciesOf(k)));
+  react(newSpecies ? FrameId::Wave : FrameId::Smug, 1400);
   dirty_ = true;
   return true;
+}
+
+bool PetEngine::equipSpecies(sprites::SpeciesId sp) {
+  if (sp >= sprites::SpeciesId::Count) return false;
+  if (sp == species()) return true;
+  const sprites::Species& info = sprites::kSpecies[static_cast<int>(sp)];
+  for (int i = 0; i < info.skinCount; ++i) {
+    const auto k = static_cast<sprites::SkinId>(static_cast<int>(info.firstSkin) + i);
+    if (ownsSkin(s_, k)) return equipSkin(k);
+  }
+  return false;
 }
 
 bool PetEngine::toggleAccessory(sprites::OverlayId a) {
   if (a == sprites::OverlayId::None || a >= sprites::OverlayId::Count || !ownsAccessory(s_, a)) return false;
   sprites::OverlayId& slot = s_.outfit.slots[static_cast<int>(sprites::kOverlays[static_cast<int>(a)].slot)];
   slot = slot == a ? sprites::OverlayId::None : a;
+  if (slot == a) react(FrameId::Smug, 1200);
   dirty_ = true;
   return true;
 }
@@ -260,23 +395,31 @@ bool PetEngine::toggleAccessory(sprites::OverlayId a) {
 // ---------------------------------------------------------------- home
 void PetEngine::setHomeScene(uint8_t scene) {
   if (scene >= static_cast<uint8_t>(scenes::SceneId::Count)) return;
+  if (scene != s_.homeScene) react(FrameId::LookLeft, 900);
   s_.homeScene = scene;
+  if (!testBit(s_.scenesVisited, scene)) {
+    setBit(s_.scenesVisited, scene);
+    react(FrameId::Shock, 900);  // a new place!
+  }
   dirty_ = true;
 }
 
 bool PetEngine::decorUnlocked(scenes::DecorId d) const {
-  return d < scenes::DecorId::Count && s_.level >= scenes::kDecor[static_cast<int>(d)].level;
+  return d < scenes::DecorId::Count && (sandbox() || s_.level >= scenes::kDecor[static_cast<int>(d)].level);
 }
 
 ShopResult PetEngine::buyDecor(scenes::DecorId d) {
-  if (!decorUnlocked(d)) return ShopResult::Locked;
-  if (ownsDecor(s_, d)) return ShopResult::AlreadyOwned;
-  const uint32_t price = scenes::kDecor[static_cast<int>(d)].price;
-  if (s_.coins < price) return ShopResult::NotEnoughCoins;
-  s_.coins -= price;
-  setDecorBit(s_, static_cast<uint32_t>(d));
-  dirty_ = true;
-  return ShopResult::Ok;
+  ShopResult r = ShopResult::Ok;
+  if (!decorUnlocked(d)) r = ShopResult::Locked;
+  else if (ownsDecor(s_, d)) return ShopResult::AlreadyOwned;
+  else if (s_.coins < scenes::kDecor[static_cast<int>(d)].price) r = ShopResult::NotEnoughCoins;
+  if (r == ShopResult::Ok) {
+    s_.coins -= scenes::kDecor[static_cast<int>(d)].price;
+    setBit(s_.ownedDecor, static_cast<int>(d));
+    dirty_ = true;
+  }
+  reactShop(r);
+  return r;
 }
 
 bool PetEngine::placeDecor(scenes::SlotId slot, uint8_t decor) {
@@ -307,6 +450,7 @@ void PetEngine::startPhase(FocusPhase phase, uint32_t minutes, const Now& now) {
 void PetEngine::focusStart(const Now& now) {
   if (focusPhase() == FocusPhase::Focus) return;
   startPhase(FocusPhase::Focus, s_.focusLengthMin, now);
+  react(FrameId::Wave, 1000, now);
 }
 
 void PetEngine::focusPause(const Now& now) {
@@ -329,6 +473,7 @@ void PetEngine::focusSkip(const Now& now) {
     case FocusPhase::Focus: {
       // Skipping focus: go to a short break, no reward.
       startPhase(FocusPhase::ShortBreak, s_.shortBreakMin, now);
+      react(FrameId::Sweat, 1200, now);
       break;
     }
     case FocusPhase::ShortBreak:
@@ -342,7 +487,7 @@ void PetEngine::focusSkip(const Now& now) {
 }
 
 void PetEngine::focusStop(const Now& now) {
-  (void)now;
+  if (focusPhase() == FocusPhase::Focus) react(FrameId::Sad, 1500, now);  // gave up mid-focus
   s_.focusPhase = static_cast<uint8_t>(FocusPhase::Idle);
   s_.focusPaused = 0;
   dirty_ = true;
@@ -379,6 +524,7 @@ void PetEngine::completePhase(const Now& now) {
   const Now end{s_.phaseStartUnix + s_.phaseDurationSec, now.ms};
   if (phase != FocusPhase::Focus) {
     s_.focusPhase = static_cast<uint8_t>(FocusPhase::Idle);
+    react(FrameId::Wave, 1500, now);
     push(GameEventKind::BreakCompleted, 0);
     dirty_ = true;
     return;
@@ -425,16 +571,20 @@ sprites::FrameId PetEngine::frame(const Now& now) const {
     return FrameId::Yawn;
   if (phase == FocusPhase::Idle && now.sec >= s_.lastInteractionUnix + rules_.sleepAfterIdleSeconds)
     return FrameId::Sleep;
+  const uint32_t slot = now.ms / 6000, inSlot = now.ms % 6000;
+  if (s_.satiety < 10 && inSlot < 1500 && hash32(slot) % 3 == 0) return FrameId::Cry;
   if (s_.satiety < rules_.hungryBelow) return now.ms % rules_.blinkEveryMs < rules_.blinkMs ? FrameId::IdleBlink : FrameId::Hungry;
 
   // Idle behaviours: every 6 s slot may start a short action.
-  const uint32_t slot = now.ms / 6000, inSlot = now.ms % 6000;
   if (inSlot < 1300) {
-    switch (hash32(slot) % 7) {
+    switch (hash32(slot) % 10) {
       case 0: return FrameId::LookLeft;
       case 1: return FrameId::LookRight;
       case 2: if (s_.mood >= 70) return FrameId::Happy; break;
       case 3: if (now.sec >= s_.lastInteractionUnix + 120) return FrameId::Yawn; break;
+      case 4: if (s_.mood < 30) return FrameId::Sad; break;
+      case 5: if (s_.mood >= 90) return FrameId::Smug; break;
+      case 6: if (now.sec >= s_.lastInteractionUnix + 600) return FrameId::Speechless; break;
       default: break;
     }
   }

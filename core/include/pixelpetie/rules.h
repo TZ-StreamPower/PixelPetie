@@ -34,6 +34,11 @@ struct Rules {
   uint32_t celebrateMs = 2200;
   uint32_t sleepAfterIdleSeconds = 5 * 60;
   uint8_t hungryBelow = 25;
+
+  // Test mode (unlimited coins, everything unlocked) for new pets / the first
+  // boot of a build. Apps set this from PIXELPETIE_SANDBOX while the game is
+  // being tuned; players can still toggle it.
+  bool sandboxDefault = false;
 };
 
 // XP needed to go from `level` to `level + 1`.

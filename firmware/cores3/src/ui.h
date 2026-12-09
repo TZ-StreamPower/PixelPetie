@@ -8,6 +8,8 @@
 namespace ui {
 
 enum class Page : uint8_t { Home, Feed, Focus, Dress, Achievements, Count };
+// Overlays on the home tab.
+enum class HomeMode : uint8_t { Scene, ScenePicker, Emotes };
 
 struct Context {
   pixelpetie::PetEngine& engine;
@@ -38,6 +40,11 @@ class Ui {
   void touchFocus(Context& ctx, const m5::touch_detail_t& t);
   void touchDress(Context& ctx, const m5::touch_detail_t& t);
   void touchAchievements(Context& ctx, const m5::touch_detail_t& t);
+  void drawScenePicker(const Context& ctx);
+  void touchScenePicker(Context& ctx, const m5::touch_detail_t& t);
+  void drawEmotes(const Context& ctx);
+  void touchEmotes(Context& ctx, const m5::touch_detail_t& t);
+  void rebuildThumbs(const Context& ctx);
 
   // widgets
   void drawTabBar();
@@ -52,6 +59,9 @@ class Ui {
   M5Canvas& c_;
   M5Canvas bg_{&c_};
   M5Canvas fg_{&c_};
+  M5Canvas thumbs_{&c_};  // scene picker thumbnails, rebuilt per page
+  bool thumbsOk_ = false;
+  int thumbsPage_ = -1;
   bool cacheOk_ = false;
   bool cacheValid_ = false;
   pixelpetie::SceneView cached_{};
@@ -60,7 +70,10 @@ class Ui {
   int w_ = 320, h_ = 240;
   Page page_ = Page::Home;
   int pageIndex_ = 0;      // pagination inside a tab
-  int dressCategory_ = 0;  // 0 = skins, 1..4 = slots, 5 = home decor
+  HomeMode homeMode_ = HomeMode::Scene;
+  int pickerPage_ = 0;
+  int emoteSelected_ = -1;
+  int dressCategory_ = 0;  // 0 = species, 1 = skins, 2..5 = accessory slots, 6 = home decor
   int decorSlot_ = 0;      // index within the current scene's slots
   int selectedBadge_ = 0;
   int lightingOverride_ = -1;

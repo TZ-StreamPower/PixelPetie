@@ -22,6 +22,9 @@ constexpr uint32_t kSaveEveryMs = 60000;         // NVS wear: at most once a min
 Rules makeRules() {
   Rules r;
   r.utcOffsetSeconds = kTzOffsetHours * 3600;
+#if defined(PIXELPETIE_SANDBOX) && PIXELPETIE_SANDBOX
+  r.sandboxDefault = true;  // test build: unlimited coins, everything unlocked
+#endif
   return r;
 }
 
@@ -105,8 +108,11 @@ void savePet() {
 //   T <unix>     set the RTC / clock
 //   L <0-3|a>    lighting override (dawn/day/dusk/night) or auto
 //   W <0-2|a>    weather override (clear/rain/snow) or auto
-//   S <0-1>      switch scene (indoor/outdoor)
+//   S <n>        switch scene (0 = indoor, 1 = garden, see assets/scenes/home.scene)
 //   C <n>        debug: add coins          D       print display size
+//   U            toggle sandbox (unlimited coins / everything unlocked)
+//   E <n>        play expression n (FrameId)
+//   P <n>        switch species n (SpeciesId)
 //   R            reset the pet (new save)
 void handleSerial() {
   static String line;
@@ -147,6 +153,15 @@ void handleSerial() {
       engine.hatch(now());
       savePet();
       Serial.println("OK reset");
+    } else if (line == "U") {
+      engine.setSandbox(!engine.sandbox());
+      gui.toast(engine.sandbox() ? "测试模式：无限金币" : "测试模式已关闭");
+      Serial.println(engine.sandbox() ? "OK sandbox on" : "OK sandbox off");
+    } else if (line.startsWith("E ")) {
+      engine.playExpression(static_cast<sprites::FrameId>(argNum), now());
+      Serial.println("OK expression");
+    } else if (line.startsWith("P ")) {
+      Serial.println(engine.equipSpecies(static_cast<sprites::SpeciesId>(argNum)) ? "OK species" : "ERR species");
     } else if (line == "D") {
       Serial.printf("[display] %dx%d rotation=%d\n", M5.Display.width(), M5.Display.height(),
                     M5.Display.getRotation());

@@ -49,12 +49,16 @@ const Field kFields[] = {
     PP_FIELD("foodsTasted", foodsTasted, U32),
     PP_FIELD("skin", outfit.skin, U8),
     PP_ARRAY("outfit", outfit.slots, kOutfitSlots),
-    PP_FIELD("ownedSkins", ownedSkins, U32),
-    PP_FIELD("ownedAccessories", ownedAccessories, U32),
+    PP_ARRAY("skins", ownedSkins, kSkinBytes),
+    PP_ARRAY("accessories", ownedAccessories, kAccessoryBytes),
     PP_FIELD("homeScene", homeScene, U8),
     PP_ARRAY("decor", decor, kDecorSlots),
-    PP_FIELD("ownedDecorLo", ownedDecorLo, U32),
-    PP_FIELD("ownedDecorHi", ownedDecorHi, U32),
+    PP_ARRAY("decorOwned", ownedDecor, kDecorBytes),
+    PP_ARRAY("speciesTried", speciesTried, kSpeciesBytes),
+    PP_ARRAY("expressionsSeen", expressionsSeen, kFrameBytes),
+    PP_ARRAY("scenesVisited", scenesVisited, kSceneBytes),
+    PP_FIELD("sandbox", sandbox, U8),
+    PP_FIELD("sandboxDecided", sandboxDecided, U8),
     PP_FIELD("achievements", achievements, U32),
     PP_FIELD("focusLengthMin", focusLengthMin, U8),
     PP_FIELD("shortBreakMin", shortBreakMin, U8),
@@ -128,9 +132,37 @@ size_t encodeSave(const PetState& s, char* buf, size_t size) {
   return used;
 }
 
+namespace {
+constexpr uint8_t kUnsetDecor = 0xFE;
+// v2 stored ownership as 32-bit masks; map them onto the v3 bitsets.
+bool decodeLegacy(PetState& s, const char* key, size_t klen, const char* val) {
+  struct Legacy {
+    const char* key;
+    uint8_t* bits;
+    int bytes;
+    int shift;
+  };
+  const Legacy table[] = {
+      {"ownedSkins", s.ownedSkins, kSkinBytes, 0},
+      {"ownedAccessories", s.ownedAccessories, kAccessoryBytes, 0},
+      {"ownedDecorLo", s.ownedDecor, kDecorBytes, 0},
+      {"ownedDecorHi", s.ownedDecor, kDecorBytes, 32},
+  };
+  for (const Legacy& l : table) {
+    if (std::strlen(l.key) != klen || std::strncmp(key, l.key, klen) != 0) continue;
+    const uint32_t v = static_cast<uint32_t>(std::strtoul(val, nullptr, 10));
+    for (int b = 0; b < 32; ++b)
+      if (((v >> b) & 1u) && (l.shift + b) < l.bytes * 8) setBit(l.bits, l.shift + b);
+    return true;
+  }
+  return false;
+}
+}  // namespace
+
 bool decodeSave(const char* text, PetState& out) {
   if (!text) return false;
   PetState s{};
+  for (auto& d : s.decor) d = kUnsetDecor;
   bool any = false, hasDecor = false;
   const char* line = text;
   while (*line) {
@@ -145,6 +177,8 @@ bool decodeSave(const char* text, PetState& out) {
         const size_t n = vlen < sizeof(s.name) - 1 ? vlen : sizeof(s.name) - 1;
         std::memcpy(s.name, val, n);
         s.name[n] = '\0';
+        any = true;
+      } else if (decodeLegacy(s, line, klen, val)) {
         any = true;
       } else {
         for (const Field& f : kFields) {
@@ -175,13 +209,15 @@ bool decodeSave(const char* text, PetState& out) {
 
   // Sanitise / migrate.
   if (!hasDecor) applyStarterDefaults(s);  // v1 saves had no decor
-  s.ownedSkins |= 1u;
-  s.ownedAccessories |= 1u;
+  setBit(s.ownedSkins, 0);
+  setBit(s.ownedAccessories, 0);
   if (s.outfit.skin >= sprites::SkinId::Count) s.outfit.skin = sprites::SkinId::Mochi;
   for (auto& o : s.outfit.slots)
     if (o >= sprites::OverlayId::Count) o = sprites::OverlayId::None;
+  // Slots added by newer asset packs start with their default decoration.
   for (int i = 0; i < kDecorSlots; ++i)
-    if (s.decor[i] != scenes::kNoDecor && s.decor[i] >= static_cast<uint8_t>(scenes::DecorId::Count))
+    if (s.decor[i] == kUnsetDecor ||
+        (s.decor[i] != scenes::kNoDecor && s.decor[i] >= static_cast<uint8_t>(scenes::DecorId::Count)))
       s.decor[i] = scenes::kSlots[i].defaultDecor;
   if (s.homeScene >= static_cast<uint8_t>(scenes::SceneId::Count)) s.homeScene = 0;
   if (s.level < 1) s.level = 1;
@@ -191,7 +227,7 @@ bool decodeSave(const char* text, PetState& out) {
   if (s.focusPhase > static_cast<uint8_t>(FocusPhase::LongBreak)) s.focusPhase = 0;
   if (s.cycleLength == 0) s.cycleLength = 4;
   if (s.focusLengthMin == 0) s.focusLengthMin = 25;
-  s.saveVersion = 2;
+  s.saveVersion = 3;
   out = s;
   return true;
 }
