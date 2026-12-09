@@ -342,6 +342,7 @@ void Ui::touchHome(Context& ctx, const m5::touch_detail_t& t) {
     }
     if (inRect(t.x, t.y, w_ - 64, 52, 60, 20)) {
       homeMode_ = HomeMode::Emotes;
+      pageIndex_ = 0;
       return;
     }
   }
@@ -464,17 +465,21 @@ void emoteCell(int w, int k, int& x, int& y, int& cell) {
 }
 }  // namespace
 
+static constexpr int kEmotesPerPage = 30;  // 6 x 5
+static int emotePages() { return (sprites::kFrameCount + kEmotesPerPage - 1) / kEmotesPerPage; }
+
 void Ui::drawEmotes(const Context& ctx) {
-  drawHeader(ctx, "表情", 1);
+  if (pageIndex_ >= emotePages()) pageIndex_ = 0;
+  drawHeader(ctx, "表情", emotePages());
   drawButton(w_ - 64 - 112, 3, 40, 18, "返回", true);
   const PetEngine& e = ctx.engine;
   drawPetCard(ctx, 4, kHeaderH + 2, 100, h_ - kTabH - kHeaderH - 6);
   M5CanvasAdapter a(c_);
   Outfit bare;
   bare.skin = e.state().outfit.skin;
-  for (int k = 0; k < sprites::kFrameCount; ++k) {
+  for (int k = pageIndex_ * kEmotesPerPage; k < sprites::kFrameCount && k < (pageIndex_ + 1) * kEmotesPerPage; ++k) {
     int x, y, cell;
-    emoteCell(w_, k, x, y, cell);
+    emoteCell(w_, k - pageIndex_ * kEmotesPerPage, x, y, cell);
     const bool seen = testBit(e.state().expressionsSeen, k);
     c_.fillRoundRect(x + 1, y + 1, cell - 2, cell - 2, 6, k == emoteSelected_ ? kCardSel : kCard);
     drawPet(a, static_cast<sprites::FrameId>(k), bare, x + (cell - 32) / 2, y + (cell - 32) / 2 + 2, 2, kNoTint, 3);
@@ -492,11 +497,13 @@ void Ui::touchEmotes(Context& ctx, const m5::touch_detail_t& t) {
   if (!t.wasClicked()) return;
   if (inRect(t.x, t.y, w_ - 64 - 116, 0, 48, kHeaderH + 2)) {
     homeMode_ = HomeMode::Scene;
+    pageIndex_ = 0;
     return;
   }
-  for (int k = 0; k < sprites::kFrameCount; ++k) {
+  if (headerArrowHit(t.x, t.y, emotePages())) return;
+  for (int k = pageIndex_ * kEmotesPerPage; k < sprites::kFrameCount && k < (pageIndex_ + 1) * kEmotesPerPage; ++k) {
     int x, y, cell;
-    emoteCell(w_, k, x, y, cell);
+    emoteCell(w_, k - pageIndex_ * kEmotesPerPage, x, y, cell);
     if (!inRect(t.x, t.y, x, y, cell, cell)) continue;
     emoteSelected_ = k;
     ctx.engine.playExpression(static_cast<sprites::FrameId>(k), ctx.now, 2200);

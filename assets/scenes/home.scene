@@ -2361,6 +2361,232 @@ prop rainbow_rug 彩虹地毯 kind=rug level=9 price=60
 ..bbbbbbbbbbbbbbbbbbbbbbb..
 end
 
+prop bus_shelter 公交候车亭
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.
+.<..............................<.
+.<.;;;;;;;;;;;;;;;;;;;;;;;;;;;;.<.
+.<.;&&&&&&&&&&&&&&&&&&&&&&&&&&;.<.
+.<.;&&&&&&&&&&&&&&&&&&&&&&&&&&;.<.
+.<.;&&&&&&&&&&&&&&&&&&&&&&&&&&;.<.
+.<.;&&&&&&&&&&&&&&&&&&&&&&&&&&;.<.
+.<.;;;;;;;;;;;;;;;;;;;;;;;;;;;;.<.
+.<.;&&&&&&&&&&&&&&&&&&&&&&&&&&;.<.
+.<.;&&&&&&&&&&&&&&&&&&&&&&&&&&;.<.
+.<.;&&&&&&&&&&&&&&&&&&&&&&&&&&;.<.
+.<.;&&&&&&&&&&&&&&&&&&&&&&&&&&;.<.
+.<.;&&&&&&&&&&&&&&&&&&&&&&&&&&;.<.
+.<.;;;;;;;;;;;;;;;;;;;;;;;;;;;;.<.
+.<..............................<.
+.<....oooooooooooooooooooooo....<.
+.<....oooooooooooooooooooooo....<.
+.<......<................<......<.
+.<......<................<......<.
+.<......<................<......<.
+.<......<................<......<.
+.<......<................<......<.
+end
+
+prop bus_sign 站牌 kind=ground_small level=2 price=10
+.bbbbb.
+bZZZZZb
+bZbbZZb
+bZZZZZb
+.bbbbb.
+...<...
+...<...
+...<...
+...<...
+...<...
+...<...
+...<...
+..<<<..
+end
+
+prop umbrella_red 红雨伞 kind=ground_small level=3 price=15
+...rrrrr...
+.rrrrrrrrr.
+rrrZrrrZrrr
+.....k.....
+.....k.....
+.....k.....
+....kk.....
+end
+
+prop barn 红谷仓
+..........................
+............ii............
+..........iiiiii..........
+.........iiiiiiii.........
+.......iiiiiiiiiiii.......
+.....iiiiiiiiiiiiiiii.....
+....iiiiiiiiiiiiiiiiii....
+..JJJJJJJJJJJJJJJJJJJJJJ..
+..JJJJJJJJJJJJJJJJJJJJJJ..
+..JrrrrrrrrrrrrrrrrrrrrJ..
+..JrrrrrrrrrrrrrrrrrrrrJ..
+..JrrrrrZJJJJJJJZJrrrrrJ..
+..JrrrrrJZZZZZZZZJrrrrrJ..
+..JrrrrrJZZZZZZZZJrrrrrJ..
+..JrrrrrJZZZZZZZZJrrrrrJ..
+..JrrrrrJZZZZZZZZJrrrrrJ..
+..JrrrrrJZZZZZZZZJrrrrrJ..
+..JrrrrrJZZZZZZZZJrrrrrJ..
+..JrrrrrJZZZZZZZZJrrrrrJ..
+..JJJJJJZJJJJJJJZJJJJJJJ..
+end
+
+prop crop_rows 菜畦 kind=ground_small level=4 price=25
+.g...g...g...g..
+ggg.ggg.ggg.ggg.
+.7...7...7...7..
+DDDDDDDDDDDDDDDD
+dddddddddddddddd
+DDDDDDDDDDDDDDDD
+end
+
+prop hay_bale 干草垛 kind=ground_small level=3 price=15
+..||||||..
+.|~|~|~||.
+||||||||||
+|~|~|~|~||
+||||||||||
+end
+
+prop chicken 小鸡 kind=ground_small level=5 price=25
+..r...
+.ZZ...
+ZkZZO.
+.ZZZZ.
+..ZZZZ
+..O.O.
+end
+
+prop farm_fence 田园栅栏
+O.......O.......O.......O.......O.......O.......O.......O.......O.......O.......
+O.......O.......O.......O.......O.......O.......O.......O.......O.......O.......
+O.......O.......O.......O.......O.......O.......O.......O.......O.......O.......
+Ooo.ooo.Ooo.ooo.Ooo.ooo.Ooo.ooo.Ooo.ooo.Ooo.ooo.Ooo.ooo.Ooo.ooo.Ooo.ooo.Ooo.ooo.
+O.......O.......O.......O.......O.......O.......O.......O.......O.......O.......
+O.......O.......O.......O.......O.......O.......O.......O.......O.......O.......
+end
+
+prop fallen_leaves 落叶
+7.....8..7
+..8.7.....
+.7....7.8.
+8..7.....7
+end
+
+prop ginkgo_tree 银杏树 kind=tree level=7 price=60
+....2222....
+..22n22222..
+.2222n2222n.
+22n222222222
+2222222n2222
+.22222222n2.
+..2n22222...
+....2tT2....
+.....tT.....
+.....tT.....
+.....tT.....
+....ttTT....
+end
+
+prop leaf_pile 落叶堆 kind=ground_small level=2 price=10
+...7.8...
+..78787..
+.8787878.
+787878787
+end
+
+prop picnic_blanket 野餐垫
+rrrZZZrrrZZZrrrZZZrrrZZZrrrZZZ
+rrrZZZrrrZZZrrrZZZrrrZZZrrrZZZ
+ZZZrrrZZZrrrZZZrrrZZZrrrZZZrrr
+ZZZrrrZZZrrrZZZrrrZZZrrrZZZrrr
+rrrZZZrrrZZZrrrZZZrrrZZZrrrZZZ
+rrrZZZrrrZZZrrrZZZrrrZZZrrrZZZ
+end
+
+prop picnic_basket 野餐篮 kind=ground_small level=3 price=20
+..oooo..
+.o....o.
+oOOOOOOo
+oOoOoOOo
+oOOOOOOo
+.oooooo.
+end
+
+prop kite_high 高空风筝
+...b...
+..bQb..
+.bQQQb.
+..bQb..
+...e...
+....e..
+...e...
+..e....
+end
+
+prop cave_rock 岩壁
++,,+,,,+
+++,,,,,,
+,,,,,,++
+,,,,+,,+
+++,,,+,,
+,,,,,++,
+,+,,+,,,
+,,++,,,,
+end
+
+prop stalactites 钟乳石
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+..,,,,,,,....,,,,,,,...,,,,,,,...,,,,,,,....,,,,,,,...,,,,,,,...,,,,,,,....,,,,,
+................................................................................
+................................................................................
+................................................................................
+end
+
+prop crystal 水晶簇 kind=ground_small level=6 price=40
+...:..
+..::..
+.:/:.:
+.:/::/
+:://::
+++++++
+end
+
+prop torch 火把 kind=ground_small level=2 price=10
+.^.
+^_^
+.^.
+.t.
+.t.
+.t.
+.t.
+end
+
+prop minecart 矿车
+.,,,,,,,,,,,,,,,,.
+.,YYYYYYYYYYYYYY,.
+.,YYYYYYYYYYYYYY,.
+.,<<<<<<<<<<<<<<,.
+.,<<<<<<<<<<<<<<,.
+.,,,,,,,,,,,,,,,,.
+....k........k....
+...k;k......k;k...
+....k........k....
+oooooooooooooooooo
+end
+
+prop rail_track 铁轨
+<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+oo..oo..oo..oo..oo..oo..oo..oo..oo..oo..oo..oo..oo..oo..oo..oo..oo..oo..oo..oo..
+end
+
 # 场景: 图层 back = 宠物身后，front = 宠物身前
 #   sky                         先画整幅天空渐变
 #   tile <prop> x y w h <layer> 平铺填充
@@ -2708,4 +2934,76 @@ place control_panel 20 30 back
 slot ship_ceiling 舱顶 ceiling 40 0 top back default=none
 pet 32 26 crop=0
 slot ship_front 舱内 floor_small 68 45 bottom front default=none
+end
+
+# ================= v0.3b 户外 =================
+scene bus_stop 雨天车站
+sky
+place skyline 0 6 back
+tile pavement 0 34 80 4 back
+tile road_tile 0 38 80 7 back
+place bus_shelter 40 10 back
+place puddle 14 41 back
+slot bus_front_a 站牌 ground_small 10 38 bottom back default=bus_sign
+pet 46 22 crop=3
+slot bus_front_b 路边 ground_small 72 45 bottom front default=umbrella_red
+end
+
+scene farm 小农场
+sky
+place sun 66 3 back only=dawn,day,dusk
+place moon 66 3 back only=night
+place cloud 20 5 back
+place hills 0 16 back
+place barn 50 10 back
+tile lawn 0 30 80 15 back
+place farm_fence 0 26 back
+slot farm_tree 果树 tree 10 34 bottom back default=apple_tree
+pet 30 26 crop=3
+slot farm_front_a 菜地 ground_small 14 45 bottom front default=crop_rows
+slot farm_front_b 草垛 ground_small 58 45 bottom front default=hay_bale
+slot farm_front_c 院子 ground_small 72 45 bottom front default=chicken
+end
+
+scene autumn_woods 秋日枫林
+sky
+place sun 10 3 back only=dawn,day,dusk
+place moon 10 3 back only=night
+place hills 0 18 back
+place maple_tree 58 20 back
+place maple_tree 68 24 back
+tile lawn 0 32 80 13 back
+place fallen_leaves 20 36 back
+place fallen_leaves 52 40 back
+slot autumn_tree 大树 tree 14 36 bottom back default=ginkgo_tree
+pet 32 26 crop=3
+slot autumn_front_a 落叶 ground_small 60 45 bottom front default=leaf_pile
+slot autumn_front_b 林边 ground_small 6 45 bottom front default=mushrooms
+end
+
+scene picnic 野餐草地
+sky
+place sun 64 3 back only=dawn,day,dusk
+place moon 64 3 back only=night
+place cloud 8 6 back
+place kite_high 46 4 back
+place hills 0 18 back
+tile lawn 0 30 80 15 back
+place picnic_blanket 24 38 back
+slot picnic_tree 树荫 tree 70 34 bottom back default=tree
+slot picnic_garland 风筝 garland 6 2 top back default=none
+pet 31 25 crop=3
+slot picnic_front_a 野餐篮 ground_small 58 45 bottom front default=picnic_basket
+slot picnic_front_b 花丛 ground_small 8 45 bottom front default=flowers
+end
+
+scene mine_cave 矿洞探险
+tile cave_rock 0 0 80 45 back
+place stalactites 0 0 back
+place rail_track 0 40 back
+place minecart 56 31 back
+slot cave_front_a 火把 ground_small 10 38 bottom back default=torch
+pet 32 25 crop=3
+slot cave_front_b 水晶 ground_small 22 45 bottom front default=crystal
+slot cave_front_c 角落 ground_small 74 45 bottom front default=crystal
 end

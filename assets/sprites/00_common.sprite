@@ -71,6 +71,11 @@ label shy 害羞
 label speechless 无语
 label sweat 尴尬
 label wave 打招呼
+label rage 暴走
+label starry 星星眼
+label wink 放电
+label pout 委屈
+label sleepy 犯困
 
 # 配饰 = 叠加层。slot = 部位(head/face/neck/back)，behind = 画在身体后面
 overlay headphones 耳机 slot=head level=1 price=0

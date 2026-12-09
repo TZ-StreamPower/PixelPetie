@@ -669,6 +669,93 @@ def add_props(prop):
                                      "..bbbbbbbbbbbbbbbbbbbbbbb.."], kind="rug", level=9, price=60)
 
 
+    # ===== v0.3b: rainy bus stop, farm, autumn, picnic, mine cave
+    g = canvas(34, 24)
+    fill(g, 0, 0, 34, 2, "<")
+    fill(g, 1, 2, 32, 1, "b")
+    for x in (1, 32):
+        vline(g, x, 3, 23, "<")
+    box(g, 3, 4, 28, 12, "&", ";")
+    hline(g, 4, 29, 9, ";")
+    fill(g, 6, 17, 22, 2, "o")
+    vline(g, 8, 19, 23, "<")
+    vline(g, 25, 19, 23, "<")
+    prop("bus_shelter", "公交候车亭", rows(g))
+    prop("bus_sign", "站牌", [".bbbbb.", "bZZZZZb", "bZbbZZb", "bZZZZZb", ".bbbbb.", "...<...", "...<...", "...<...",
+                              "...<...", "...<...", "...<...", "...<...", "..<<<.."], kind="ground_small", level=2,
+         price=10)
+    prop("umbrella_red", "红雨伞", ["...rrrrr...", ".rrrrrrrrr.", "rrrZrrrZrrr", ".....k.....", ".....k.....",
+                                    ".....k.....", "....kk....."], kind="ground_small", level=3, price=15)
+    g = canvas(26, 20)
+    for y in range(8):
+        half = y * 13 // 8
+        for x in range(13 - half, 13 + half):
+            g[y][x] = "J" if y in (0, 7) else "i"
+    box(g, 2, 8, 22, 12, "r", "J")
+    box(g, 8, 11, 10, 9, "Z", "J")
+    for i in range(9):
+        g[11 + i][8 + i] = "Z"
+        g[19 - i][8 + i] = "Z"
+    prop("barn", "红谷仓", rows(g))
+    g = canvas(16, 6)
+    for x in range(0, 16, 4):
+        stamp(g, x, 0, [".g.", "ggg", ".7."])
+    hline(g, 0, 15, 3, "D")
+    hline(g, 0, 15, 4, "d")
+    hline(g, 0, 15, 5, "D")
+    prop("crop_rows", "菜畦", rows(g), kind="ground_small", level=4, price=25)
+    prop("hay_bale", "干草垛", ["..||||||..", ".|~|~|~||.", "||||||||||", "|~|~|~|~||", "||||||||||"],
+         kind="ground_small", level=3, price=15)
+    prop("chicken", "小鸡", ["..r...", ".ZZ...", "ZkZZO.", ".ZZZZ.", "..ZZZZ", "..O.O."], kind="ground_small",
+         level=5, price=25)
+    g = canvas(80, 6)
+    for x in range(80):
+        if x % 4 != 3:
+            g[3][x] = "o"
+        if x % 8 == 0:
+            vline(g, x, 0, 5, "O")
+    prop("farm_fence", "田园栅栏", rows(g))
+    prop("fallen_leaves", "落叶", ["7.....8..7", "..8.7.....", ".7....7.8.", "8..7.....7"])
+    prop("ginkgo_tree", "银杏树", ["....2222....", "..22n22222..", ".2222n2222n.", "22n222222222", "2222222n2222",
+                                   ".22222222n2.", "..2n22222...", "....2tT2....", ".....tT.....", ".....tT.....",
+                                   ".....tT.....", "....ttTT...."], kind="tree", level=7, price=60)
+    prop("leaf_pile", "落叶堆", ["...7.8...", "..78787..", ".8787878.", "787878787"], kind="ground_small", level=2,
+         price=10)
+    g = canvas(30, 6)
+    for y in range(6):
+        for x in range(30):
+            g[y][x] = "r" if ((x // 3) + (y // 2)) % 2 == 0 else "Z"
+    prop("picnic_blanket", "野餐垫", rows(g))
+    prop("picnic_basket", "野餐篮", ["..oooo..", ".o....o.", "oOOOOOOo", "oOoOoOOo", "oOOOOOOo", ".oooooo."],
+         kind="ground_small", level=3, price=20)
+    prop("kite_high", "高空风筝", ["...b...", "..bQb..", ".bQQQb.", "..bQb..", "...e...", "....e..", "...e...", "..e...."])
+    g = canvas(8, 8, ",")
+    speckle(g, ["+"], 0.25, 21)
+    prop("cave_rock", "岩壁", rows(g))
+    g = canvas(80, 6)
+    for x in range(80):
+        h = 2 + int(2 * abs(math.sin(x / 3.3)))
+        for y in range(h):
+            g[y][x] = ","
+    prop("stalactites", "钟乳石", rows(g))
+    prop("crystal", "水晶簇", ["...:..", "..::..", ".:/:.:", ".:/::/", ":://::", "++++++"], kind="ground_small",
+         level=6, price=40)
+    prop("torch", "火把", [".^.", "^_^", ".^.", ".t.", ".t.", ".t.", ".t."], kind="ground_small", level=2, price=10)
+    g = canvas(18, 10)
+    box(g, 1, 0, 16, 6, "<", ",")
+    fill(g, 2, 1, 14, 2, "Y")
+    for x in (4, 13):
+        stamp(g, x - 1, 6, [".k.", "k;k", ".k."])
+    hline(g, 0, 17, 9, "o")
+    prop("minecart", "矿车", rows(g))
+    g = canvas(80, 2)
+    hline(g, 0, 79, 0, "<")
+    for x in range(0, 80, 4):
+        g[1][x] = "o"
+        g[1][x + 1] = "o"
+    prop("rail_track", "铁轨", rows(g))
+
+
 SCENES_V3 = """
 # ================= v0.3 户外 =================
 scene beach 躺平沙滩
@@ -974,5 +1061,77 @@ place control_panel 20 30 back
 slot ship_ceiling 舱顶 ceiling 40 0 top back default=none
 pet 32 26 crop=0
 slot ship_front 舱内 floor_small 68 45 bottom front default=none
+end
+
+# ================= v0.3b 户外 =================
+scene bus_stop 雨天车站
+sky
+place skyline 0 6 back
+tile pavement 0 34 80 4 back
+tile road_tile 0 38 80 7 back
+place bus_shelter 40 10 back
+place puddle 14 41 back
+slot bus_front_a 站牌 ground_small 10 38 bottom back default=bus_sign
+pet 46 22 crop=3
+slot bus_front_b 路边 ground_small 72 45 bottom front default=umbrella_red
+end
+
+scene farm 小农场
+sky
+place sun 66 3 back only=dawn,day,dusk
+place moon 66 3 back only=night
+place cloud 20 5 back
+place hills 0 16 back
+place barn 50 10 back
+tile lawn 0 30 80 15 back
+place farm_fence 0 26 back
+slot farm_tree 果树 tree 10 34 bottom back default=apple_tree
+pet 30 26 crop=3
+slot farm_front_a 菜地 ground_small 14 45 bottom front default=crop_rows
+slot farm_front_b 草垛 ground_small 58 45 bottom front default=hay_bale
+slot farm_front_c 院子 ground_small 72 45 bottom front default=chicken
+end
+
+scene autumn_woods 秋日枫林
+sky
+place sun 10 3 back only=dawn,day,dusk
+place moon 10 3 back only=night
+place hills 0 18 back
+place maple_tree 58 20 back
+place maple_tree 68 24 back
+tile lawn 0 32 80 13 back
+place fallen_leaves 20 36 back
+place fallen_leaves 52 40 back
+slot autumn_tree 大树 tree 14 36 bottom back default=ginkgo_tree
+pet 32 26 crop=3
+slot autumn_front_a 落叶 ground_small 60 45 bottom front default=leaf_pile
+slot autumn_front_b 林边 ground_small 6 45 bottom front default=mushrooms
+end
+
+scene picnic 野餐草地
+sky
+place sun 64 3 back only=dawn,day,dusk
+place moon 64 3 back only=night
+place cloud 8 6 back
+place kite_high 46 4 back
+place hills 0 18 back
+tile lawn 0 30 80 15 back
+place picnic_blanket 24 38 back
+slot picnic_tree 树荫 tree 70 34 bottom back default=tree
+slot picnic_garland 风筝 garland 6 2 top back default=none
+pet 31 25 crop=3
+slot picnic_front_a 野餐篮 ground_small 58 45 bottom front default=picnic_basket
+slot picnic_front_b 花丛 ground_small 8 45 bottom front default=flowers
+end
+
+scene mine_cave 矿洞探险
+tile cave_rock 0 0 80 45 back
+place stalactites 0 0 back
+place rail_track 0 40 back
+place minecart 56 31 back
+slot cave_front_a 火把 ground_small 10 38 bottom back default=torch
+pet 32 25 crop=3
+slot cave_front_b 水晶 ground_small 22 45 bottom front default=crystal
+slot cave_front_c 角落 ground_small 74 45 bottom front default=crystal
 end
 """

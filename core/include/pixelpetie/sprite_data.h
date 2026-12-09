@@ -38,6 +38,11 @@ enum class FrameId : uint8_t {
   Speechless,
   Sweat,
   Wave,
+  Rage,
+  Starry,
+  Wink,
+  Pout,
+  Sleepy,
   Count
 };
 
@@ -58,6 +63,8 @@ enum class SpeciesId : uint8_t {
   RageFace,
   Jinx,
   SillyBean,
+  Panda,
+  Capybara,
   Count
 };
 
@@ -137,12 +144,14 @@ enum class SkinId : uint8_t {
   SiameseCat,
   TabbyCat,
   BlueCat,
+  RagdollCat,
   Shiba,
   Husky,
   Samoyed,
   Dalmatian,
   ChocoLab,
   Corgi,
+  WhiteDog,
   Hamster,
   WhiteMouse,
   GreyMouse,
@@ -179,6 +188,12 @@ enum class SkinId : uint8_t {
   RedBean,
   Soybean,
   CoffeeBean,
+  GiantPanda,
+  RedPanda,
+  BrownPanda,
+  Capybara,
+  YuzuCapybara,
+  OnsenCapybara,
   Count
 };
 

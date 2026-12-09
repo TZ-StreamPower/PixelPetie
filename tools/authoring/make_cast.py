@@ -69,6 +69,7 @@ LABELS = [
     ("look_right", "看右边"), ("celebrate", "庆祝"), ("pat", "被摸头"), ("sad", "难过"), ("cry", "大哭"),
     ("angry", "生气"), ("shock", "震惊"), ("smug", "得意"), ("dizzy", "晕乎乎"), ("laugh", "大笑"),
     ("shy", "害羞"), ("speechless", "无语"), ("sweat", "尴尬"), ("wave", "打招呼"),
+    ("rage", "暴走"), ("starry", "星星眼"), ("wink", "放电"), ("pout", "委屈"), ("sleepy", "犯困"),
 ]
 
 BODY = [
@@ -403,8 +404,49 @@ class Duck(Species):
         put(g, [(9, 7), (9, 8)], "O")
 
 
+class Panda(Species):
+    id, zh, blurb = "panda", "熊猫", "国宝级摸鱼选手，竹子管够就不闹"
+    paw = "A"
+    cheeks = False
+
+    def top(self, g):
+        setrow(g, 1, "..AAA......AAA..")
+        setrow(g, 2, ".AAAAA....AAAAA.")
+        setrow(g, 3, "..AAKKKKKKKKAA..")
+
+    def marks(self, g):
+        put(g, sym([(5, 5), (6, 4), (7, 4), (8, 4), (8, 5), (6, 6), (7, 6), (5, 4)]), "a")   # eye patches
+        put(g, sym([(10, 3), (11, 3), (11, 4)]), "A")                 # arms
+        setrow(g, 12, ".KAAKSSSSSSKAAK.")
+
+    def neutral_mouth(self, g):
+        put(g, [(8, 7), (8, 8)], "K")
+        put(g, [(9, 7), (9, 8)], "W")
+
+
+class Capybara(Species):
+    id, zh, blurb = "capybara", "卡皮巴拉", "情绪稳定第一名，头顶橘子也不慌"
+    eyes = "sleepy"
+    cheeks = False
+
+    def top(self, g):
+        setrow(g, 0, "........g.......")
+        setrow(g, 1, ".......OOO......")
+        setrow(g, 2, "...KK.OOOOO.KK..")
+        setrow(g, 3, "..KKKKOOOOOKKK..")
+        setrow(g, 4, "..KWWWWWWWWWWK..")
+
+    def marks(self, g):
+        put(g, [(8, 5), (8, 6), (8, 7), (8, 8), (8, 9), (8, 10), (9, 5), (9, 6), (9, 7), (9, 8), (9, 9), (9, 10),
+                (10, 6), (10, 7), (10, 8), (10, 9)], "E")             # wide muzzle
+
+    def neutral_mouth(self, g):
+        put(g, [(8, 6), (8, 9)], "K")                                 # nostrils
+        put(g, [(10, 7), (10, 8)], "K")
+
+
 SPECIES = [Mochi(), Daifuku(), Sakuramochi(), Cat(), Dog(), Mouse(), Bunny(), Frog(), Penguin(), Duck(),
-           Ghost(), OfficeCat(), Bear(), Rage(), Jinx(), Bean()]
+           Ghost(), OfficeCat(), Bear(), Rage(), Jinx(), Bean(), Panda(), Capybara()]
 
 # --------------------------------------------------------------------- faces
 LE, RE = 5, 10  # eye columns
@@ -598,6 +640,37 @@ def frame(sp: Species, name: str) -> list[str]:
         cheeks(sp, g)
         paw_right_wave(sp, g)
         fx(g, [(2, 15), (3, 15), (2, 12)], "Y")
+    elif name == "rage":
+        put(g, [(5, 4), (6, 5), (5, 11), (6, 10), (7, 4), (7, LE), (7, RE), (7, 11)], "K")
+        put(g, [(8, 5), (8, 6), (8, 7), (8, 8), (8, 9), (8, 10), (9, 5), (9, 10), (10, 6), (10, 7), (10, 8), (10, 9)], "K")
+        put(g, [(9, 6), (9, 7), (9, 8), (9, 9)], "T")
+        put(g, [(9, 3), (9, 4), (9, 11), (9, 12)], "r")
+        fx(g, [(0, 12), (0, 14), (2, 12), (2, 14), (1, 13)], "r")
+        fx(g, [(1, 0), (0, 1), (2, 1), (2, 2), (1, 15), (3, 15), (3, 0)], "x")
+    elif name == "starry":
+        for c in (LE, RE):
+            put(g, [(5, c), (6, c - 1), (6, c), (6, c + 1), (7, c)], "Y")
+        mouth_open(g)
+        cheeks(sp, g)
+        sparkle(g)
+        sparkle(g, mirror_pts([(0, 1), (1, 0), (1, 2), (2, 1)]))
+    elif name == "wink":
+        put(g, [(7, 4), (6, 5), (7, 6), (6, RE), (7, RE)], "K")
+        put(g, [(9, 6), (10, 7), (10, 8), (9, 9)], "K")
+        cheeks(sp, g)
+        fx(g, [(2, 13), (2, 15), (3, 13), (3, 14), (3, 15), (4, 14)], "Q")
+    elif name == "pout":
+        put(g, [(6, 4), (5, 5), (5, 10), (6, 11)], "K")
+        eyes_dot(g)
+        put(g, [(8, LE), (8, RE)], "B")
+        put(g, [(8, 8), (9, 7), (10, 8)], "K")
+        if sp.cheeks:
+            put(g, [(8, 3), (8, 4), (8, 11), (8, 12), (9, 4), (9, 11)], "P")
+    elif name == "sleepy":
+        put(g, [(6, 4), (6, 5), (6, 6), (6, 9), (6, 10), (6, 11), (7, LE), (7, RE)], "K")
+        put(g, [(9, 7), (9, 8)], "K")
+        cheeks(sp, g)
+        fx(g, [(1, 13), (1, 14), (2, 14), (3, 13), (3, 14)], "Z")
     else:
         raise KeyError(name)
     out = rows_of(g)
@@ -646,6 +719,7 @@ SKINS = {
         ("siamese_cat", "暹罗", 9, 90, dict(W="F5E6CC", S="D9C4A0", A="8A6A4E", a="8A6A4E", P="C89A84")),
         ("tabby_cat", "狸花", 4, 40, dict(W="C8B49A", S="A8957C", A="6E5A44", a="C8B49A")),
         ("blue_cat", "蓝猫", 12, 120, dict(W="A8B4C8", S="8E9AB0", A="8E9AB0", a="A8B4C8")),
+        ("ragdoll_cat", "布偶", 14, 140, dict(W="FBFAF7", S="E6E3DE", A="8AA0C8", a="B8A08A")),
     ],
     "dog": [
         ("shiba", "柴犬", 1, 0, dict(W="F2A65A", S="D98B40", A="E08E3E", a="B86A2A", E="FFF4E2", F="F2A65A")),
@@ -654,6 +728,7 @@ SKINS = {
         ("dalmatian", "斑点狗", 8, 80, dict(W="FFFFFF", S="E8E8EE", A="3A3A44", a="2B2233", E="FFFFFF", F="3A3A44")),
         ("choco_lab", "巧克力拉布拉多", 10, 100, dict(W="A0704C", S="86583A", A="7A5032", a="5E3A22", E="C8946A", F="A0704C")),
         ("corgi", "柯基", 3, 30, dict(W="F2B46E", S="E09650", A="E09650", a="B8723A", E="FFFFFF", F="F2B46E")),
+        ("white_dog", "小白", 2, 20, dict(W="FAFAF7", S="E6E4DE", A="E8C9A0", a="C8A880", E="FFFFFF", F="FAFAF7")),
     ],
     "mouse": [
         ("hamster", "金丝熊", 1, 0, dict(W="F2C27A", S="E0A85A", E="FFF6E6")),
@@ -681,6 +756,16 @@ SKINS = {
         ("rubber_duck", "小黄鸭", 1, 0, dict(W="FFE45C", S="F2C933")),
         ("white_duck", "大白鹅", 6, 60, dict(W="FFFFFF", S="E8E8EE")),
         ("mallard", "绿头鸭", 10, 100, dict(W="5DBB63", S="3C8D5A")),
+    ],
+    "panda": [
+        ("giant_panda", "熊猫", 1, 0, dict(W="FAFAF7", S="E2E2E6", A="3E3A46", a="77708A")),
+        ("red_panda", "小熊猫", 4, 50, dict(W="E9894A", S="C86A30", A="5A2E1E", a="FFFFFF")),
+        ("brown_panda", "棕色熊猫", 12, 120, dict(W="F2E6D8", S="DCCBB6", A="7A5A44", a="8A6A54")),
+    ],
+    "capybara": [
+        ("capybara", "卡皮巴拉", 1, 0, dict(W="B88A5E", S="9C6F48", E="A47A50")),
+        ("yuzu_capybara", "柚子卡皮", 3, 40, dict(W="C9A27A", S="AD8660", E="B48C64", O="F2D04A")),
+        ("onsen_capybara", "泡汤卡皮", 9, 90, dict(W="C88E6A", S="AC7250", E="B47E5C", O="FF8A5A", g="9EC9F0")),
     ],
     "ghost": [
         ("ghost", "飘飘", 2, 0, dict(W="F4F6FF", S="D8DEF4")),

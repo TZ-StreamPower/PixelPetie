@@ -323,6 +323,8 @@ static void test_reactions() {
   CHECK(e.frame({T0 + 1, 11200}) == FrameId::Dizzy);
   for (int i = 12; i < 18; ++i) e.onInput({InputKind::Touch}, {T0 + 1, uint32_t(10000 + i * 100)});
   CHECK(e.frame({T0 + 1, 11800}) == FrameId::Angry);
+  for (int i = 18; i < 23; ++i) e.onInput({InputKind::Touch}, {T0 + 1, uint32_t(10000 + i * 100)});
+  CHECK(e.frame({T0 + 1, 12300}) == FrameId::Rage);
   // Poking a sleeping pet startles it.
   e.onInput({InputKind::Touch}, {T0 + 3600, 50000});
   CHECK(e.frame({T0 + 3600, 50100}) == FrameId::Shock);

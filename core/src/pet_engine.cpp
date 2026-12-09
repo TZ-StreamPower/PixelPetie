@@ -161,7 +161,7 @@ void PetEngine::react(FrameId f, uint32_t durationMs) {
 
 void PetEngine::reactShop(ShopResult r) {
   switch (r) {
-    case ShopResult::Ok: react(FrameId::Smug, 1400); break;
+    case ShopResult::Ok: react(FrameId::Starry, 1400); break;
     case ShopResult::NotEnoughCoins: react(FrameId::Sad, 1400); break;
     case ShopResult::Locked: react(FrameId::Speechless, 1400); break;
     default: break;
@@ -204,7 +204,9 @@ void PetEngine::onInput(const InputEvent& ev, const Now& now) {
       tapWindowStartMs_ = now.ms;  // window slides while tapping continues
     }
     const uint8_t n = ++tapsInWindow_;
-    if (n >= 16) {
+    if (n >= 22) {
+      react(FrameId::Rage, 1800, now);
+    } else if (n >= 16) {
       react(FrameId::Angry, 1500, now);
     } else if (n >= 10) {
       react(FrameId::Dizzy, 1300, now);
@@ -287,7 +289,7 @@ FeedResult PetEngine::feed(const Now& now, items::FoodId f) {
     return FeedResult::NoFood;
   }
   if (s_.lastFedUnix != 0 && now.sec < s_.lastFedUnix + rules_.feedCooldownSeconds && !sandbox()) {
-    react(FrameId::Sweat, 1000, now);
+    react(FrameId::Pout, 1000, now);
     return FeedResult::Cooldown;
   }
   if (s_.satiety >= 100) {
@@ -367,7 +369,7 @@ bool PetEngine::equipSkin(sprites::SkinId k) {
   const bool newSpecies = speciesOf(k) != species();
   s_.outfit.skin = k;
   setBit(s_.speciesTried, static_cast<int>(speciesOf(k)));
-  react(newSpecies ? FrameId::Wave : FrameId::Smug, 1400);
+  react(newSpecies ? FrameId::Wave : FrameId::Wink, 1400);
   dirty_ = true;
   return true;
 }
@@ -571,6 +573,10 @@ sprites::FrameId PetEngine::frame(const Now& now) const {
     return FrameId::Yawn;
   if (phase == FocusPhase::Idle && now.sec >= s_.lastInteractionUnix + rules_.sleepAfterIdleSeconds)
     return FrameId::Sleep;
+  // Dozing off during the last 40% before sleep.
+  if (phase == FocusPhase::Idle &&
+      now.sec >= s_.lastInteractionUnix + rules_.sleepAfterIdleSeconds * 3 / 5 && now.ms % 9000 < 4000)
+    return FrameId::Sleepy;
   const uint32_t slot = now.ms / 6000, inSlot = now.ms % 6000;
   if (s_.satiety < 10 && inSlot < 1500 && hash32(slot) % 3 == 0) return FrameId::Cry;
   if (s_.satiety < rules_.hungryBelow) return now.ms % rules_.blinkEveryMs < rules_.blinkMs ? FrameId::IdleBlink : FrameId::Hungry;
@@ -582,8 +588,8 @@ sprites::FrameId PetEngine::frame(const Now& now) const {
       case 1: return FrameId::LookRight;
       case 2: if (s_.mood >= 70) return FrameId::Happy; break;
       case 3: if (now.sec >= s_.lastInteractionUnix + 120) return FrameId::Yawn; break;
-      case 4: if (s_.mood < 30) return FrameId::Sad; break;
-      case 5: if (s_.mood >= 90) return FrameId::Smug; break;
+      case 4: if (s_.mood < 30) return (slot & 1) ? FrameId::Sad : FrameId::Pout; break;
+      case 5: if (s_.mood >= 90) return (slot & 1) ? FrameId::Smug : FrameId::Wink; break;
       case 6: if (now.sec >= s_.lastInteractionUnix + 600) return FrameId::Speechless; break;
       default: break;
     }

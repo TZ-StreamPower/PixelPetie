@@ -186,6 +186,26 @@ enum class PropId : uint8_t {
   GiftBox,
   TrashCan,
   RainbowRug,
+  BusShelter,
+  BusSign,
+  UmbrellaRed,
+  Barn,
+  CropRows,
+  HayBale,
+  Chicken,
+  FarmFence,
+  FallenLeaves,
+  GinkgoTree,
+  LeafPile,
+  PicnicBlanket,
+  PicnicBasket,
+  KiteHigh,
+  CaveRock,
+  Stalactites,
+  Crystal,
+  Torch,
+  Minecart,
+  RailTrack,
   Count
 };
 
@@ -215,6 +235,11 @@ enum class SceneId : uint8_t {
   Bathroom,
   Subway,
   Spaceship,
+  BusStop,
+  Farm,
+  AutumnWoods,
+  Picnic,
+  MineCave,
   Count
 };
 
@@ -335,6 +360,16 @@ enum class DecorId : uint8_t {
   GiftBox,
   TrashCan,
   RainbowRug,
+  BusSign,
+  UmbrellaRed,
+  CropRows,
+  HayBale,
+  Chicken,
+  GinkgoTree,
+  LeafPile,
+  PicnicBasket,
+  Crystal,
+  Torch,
   Count
 };
 constexpr uint8_t kNoDecor = 0xFF;  // empty slot
@@ -428,6 +463,22 @@ enum class SlotId : uint8_t {
   SubwayFront,
   ShipCeiling,
   ShipFront,
+  BusFrontA,
+  BusFrontB,
+  FarmTree,
+  FarmFrontA,
+  FarmFrontB,
+  FarmFrontC,
+  AutumnTree,
+  AutumnFrontA,
+  AutumnFrontB,
+  PicnicTree,
+  PicnicGarland,
+  PicnicFrontA,
+  PicnicFrontB,
+  CaveFrontA,
+  CaveFrontB,
+  CaveFrontC,
   Count
 };
 

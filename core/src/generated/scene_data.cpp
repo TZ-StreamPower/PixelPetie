@@ -2445,6 +2445,232 @@ static const uint8_t kPropRainbowRug[135] = {
   0,0,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,0,0,
 };
 
+static const uint8_t kPropBusShelter[816] = {
+  75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,
+  75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,
+  0,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,0,
+  0,75,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,75,0,
+  0,75,0,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,0,75,0,
+  0,75,0,74,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,74,0,75,0,
+  0,75,0,74,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,74,0,75,0,
+  0,75,0,74,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,74,0,75,0,
+  0,75,0,74,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,74,0,75,0,
+  0,75,0,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,0,75,0,
+  0,75,0,74,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,74,0,75,0,
+  0,75,0,74,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,74,0,75,0,
+  0,75,0,74,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,74,0,75,0,
+  0,75,0,74,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,74,0,75,0,
+  0,75,0,74,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,74,0,75,0,
+  0,75,0,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,74,0,75,0,
+  0,75,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,75,0,
+  0,75,0,0,0,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,0,0,0,0,75,0,
+  0,75,0,0,0,0,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,0,0,0,0,75,0,
+  0,75,0,0,0,0,0,0,75,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,75,0,0,0,0,0,0,75,0,
+  0,75,0,0,0,0,0,0,75,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,75,0,0,0,0,0,0,75,0,
+  0,75,0,0,0,0,0,0,75,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,75,0,0,0,0,0,0,75,0,
+  0,75,0,0,0,0,0,0,75,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,75,0,0,0,0,0,0,75,0,
+  0,75,0,0,0,0,0,0,75,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,75,0,0,0,0,0,0,75,0,
+};
+
+static const uint8_t kPropBusSign[91] = {
+  0,21,21,21,21,21,0,
+  21,31,31,31,31,31,21,
+  21,31,21,21,31,31,21,
+  21,31,31,31,31,31,21,
+  0,21,21,21,21,21,0,
+  0,0,0,75,0,0,0,
+  0,0,0,75,0,0,0,
+  0,0,0,75,0,0,0,
+  0,0,0,75,0,0,0,
+  0,0,0,75,0,0,0,
+  0,0,0,75,0,0,0,
+  0,0,0,75,0,0,0,
+  0,0,75,75,75,0,0,
+};
+
+static const uint8_t kPropUmbrellaRed[77] = {
+  0,0,0,15,15,15,15,15,0,0,0,
+  0,15,15,15,15,15,15,15,15,15,0,
+  15,15,15,31,15,15,15,31,15,15,15,
+  0,0,0,0,0,1,0,0,0,0,0,
+  0,0,0,0,0,1,0,0,0,0,0,
+  0,0,0,0,0,1,0,0,0,0,0,
+  0,0,0,0,1,1,0,0,0,0,0,
+};
+
+static const uint8_t kPropBarn[520] = {
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,45,45,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,45,45,45,45,45,45,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,45,45,45,45,45,45,45,45,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,45,45,45,45,45,45,45,45,45,45,45,45,0,0,0,0,0,0,0,
+  0,0,0,0,0,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,0,0,0,0,0,
+  0,0,0,0,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,0,0,0,0,
+  0,0,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,0,0,
+  0,0,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,0,0,
+  0,0,46,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,46,0,0,
+  0,0,46,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,46,0,0,
+  0,0,46,15,15,15,15,15,31,46,46,46,46,46,46,46,31,46,15,15,15,15,15,46,0,0,
+  0,0,46,15,15,15,15,15,46,31,31,31,31,31,31,31,31,46,15,15,15,15,15,46,0,0,
+  0,0,46,15,15,15,15,15,46,31,31,31,31,31,31,31,31,46,15,15,15,15,15,46,0,0,
+  0,0,46,15,15,15,15,15,46,31,31,31,31,31,31,31,31,46,15,15,15,15,15,46,0,0,
+  0,0,46,15,15,15,15,15,46,31,31,31,31,31,31,31,31,46,15,15,15,15,15,46,0,0,
+  0,0,46,15,15,15,15,15,46,31,31,31,31,31,31,31,31,46,15,15,15,15,15,46,0,0,
+  0,0,46,15,15,15,15,15,46,31,31,31,31,31,31,31,31,46,15,15,15,15,15,46,0,0,
+  0,0,46,15,15,15,15,15,46,31,31,31,31,31,31,31,31,46,15,15,15,15,15,46,0,0,
+  0,0,46,46,46,46,46,46,31,46,46,46,46,46,46,46,31,46,46,46,46,46,46,46,0,0,
+};
+
+static const uint8_t kPropCropRows[96] = {
+  0,8,0,0,0,8,0,0,0,8,0,0,0,8,0,0,
+  8,8,8,0,8,8,8,0,8,8,8,0,8,8,8,0,
+  0,58,0,0,0,58,0,0,0,58,0,0,0,58,0,0,
+  36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,
+  35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,
+  36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,
+};
+
+static const uint8_t kPropHayBale[50] = {
+  0,0,86,86,86,86,86,86,0,0,
+  0,86,87,86,87,86,87,86,86,0,
+  86,86,86,86,86,86,86,86,86,86,
+  86,87,86,87,86,87,86,87,86,86,
+  86,86,86,86,86,86,86,86,86,86,
+};
+
+static const uint8_t kPropChicken[36] = {
+  0,0,15,0,0,0,
+  0,31,31,0,0,0,
+  31,1,31,31,10,0,
+  0,31,31,31,31,0,
+  0,0,31,31,31,31,
+  0,0,10,0,10,0,
+};
+
+static const uint8_t kPropFarmFence[480] = {
+  10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,
+  10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,
+  10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,
+  10,9,9,0,9,9,9,0,10,9,9,0,9,9,9,0,10,9,9,0,9,9,9,0,10,9,9,0,9,9,9,0,10,9,9,0,9,9,9,0,10,9,9,0,9,9,9,0,10,9,9,0,9,9,9,0,10,9,9,0,9,9,9,0,10,9,9,0,9,9,9,0,10,9,9,0,9,9,9,0,
+  10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,
+  10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,
+};
+
+static const uint8_t kPropFallenLeaves[40] = {
+  58,0,0,0,0,0,59,0,0,58,
+  0,0,59,0,58,0,0,0,0,0,
+  0,58,0,0,0,0,58,0,59,0,
+  59,0,0,58,0,0,0,0,0,58,
+};
+
+static const uint8_t kPropGinkgoTree[144] = {
+  0,0,0,0,51,51,51,51,0,0,0,0,
+  0,0,51,51,23,51,51,51,51,51,0,0,
+  0,51,51,51,51,23,51,51,51,51,23,0,
+  51,51,23,51,51,51,51,51,51,51,51,51,
+  51,51,51,51,51,51,51,23,51,51,51,51,
+  0,51,51,51,51,51,51,51,51,23,51,0,
+  0,0,51,23,51,51,51,51,51,0,0,0,
+  0,0,0,0,51,37,38,51,0,0,0,0,
+  0,0,0,0,0,37,38,0,0,0,0,0,
+  0,0,0,0,0,37,38,0,0,0,0,0,
+  0,0,0,0,0,37,38,0,0,0,0,0,
+  0,0,0,0,37,37,38,38,0,0,0,0,
+};
+
+static const uint8_t kPropLeafPile[36] = {
+  0,0,0,58,0,59,0,0,0,
+  0,0,58,59,58,59,58,0,0,
+  0,59,58,59,58,59,58,59,0,
+  58,59,58,59,58,59,58,59,58,
+};
+
+static const uint8_t kPropPicnicBlanket[180] = {
+  15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,
+  15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,
+  31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,
+  31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,
+  15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,
+  15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,15,15,15,31,31,31,
+};
+
+static const uint8_t kPropPicnicBasket[48] = {
+  0,0,9,9,9,9,0,0,
+  0,9,0,0,0,0,9,0,
+  9,10,10,10,10,10,10,9,
+  9,10,9,10,9,10,10,9,
+  9,10,10,10,10,10,10,9,
+  0,9,9,9,9,9,9,0,
+};
+
+static const uint8_t kPropKiteHigh[56] = {
+  0,0,0,21,0,0,0,
+  0,0,21,27,21,0,0,
+  0,21,27,27,27,21,0,
+  0,0,21,27,21,0,0,
+  0,0,0,13,0,0,0,
+  0,0,0,0,13,0,0,
+  0,0,0,13,0,0,0,
+  0,0,13,0,0,0,0,
+};
+
+static const uint8_t kPropCaveRock[64] = {
+  69,70,70,69,70,70,70,69,
+  69,69,70,70,70,70,70,70,
+  70,70,70,70,70,70,69,69,
+  70,70,70,70,69,70,70,69,
+  69,69,70,70,70,69,70,70,
+  70,70,70,70,70,69,69,70,
+  70,69,70,70,69,70,70,70,
+  70,70,69,69,70,70,70,70,
+};
+
+static const uint8_t kPropStalactites[480] = {
+  70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,
+  70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,
+  0,0,70,70,70,70,70,70,70,0,0,0,0,70,70,70,70,70,70,70,0,0,0,70,70,70,70,70,70,70,0,0,0,70,70,70,70,70,70,70,0,0,0,0,70,70,70,70,70,70,70,0,0,0,70,70,70,70,70,70,70,0,0,0,70,70,70,70,70,70,70,0,0,0,0,70,70,70,70,70,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+  0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+};
+
+static const uint8_t kPropCrystal[36] = {
+  0,0,0,73,0,0,
+  0,0,73,73,0,0,
+  0,73,72,73,0,73,
+  0,73,72,73,73,72,
+  73,73,72,72,73,73,
+  69,69,69,69,69,69,
+};
+
+static const uint8_t kPropTorch[21] = {
+  0,82,0,
+  82,83,82,
+  0,82,0,
+  0,37,0,
+  0,37,0,
+  0,37,0,
+  0,37,0,
+};
+
+static const uint8_t kPropMinecart[180] = {
+  0,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,0,
+  0,70,49,49,49,49,49,49,49,49,49,49,49,49,49,49,70,0,
+  0,70,49,49,49,49,49,49,49,49,49,49,49,49,49,49,70,0,
+  0,70,75,75,75,75,75,75,75,75,75,75,75,75,75,75,70,0,
+  0,70,75,75,75,75,75,75,75,75,75,75,75,75,75,75,70,0,
+  0,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,70,0,
+  0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,
+  0,0,0,1,74,1,0,0,0,0,0,0,1,74,1,0,0,0,
+  0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,
+  9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,
+};
+
+static const uint8_t kPropRailTrack[160] = {
+  75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,75,
+  9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,9,9,0,0,
+};
+
 const Prop kProps[static_cast<int>(PropId::Count)] = {
   {"wallpaper", "壁纸", 8, 8, kPropWallpaper},
   {"wainscot", "护墙板", 8, 4, kPropWainscot},
@@ -2618,6 +2844,26 @@ const Prop kProps[static_cast<int>(PropId::Count)] = {
   {"gift_box", "礼物盒", 9, 7, kPropGiftBox},
   {"trash_can", "分类垃圾桶", 9, 5, kPropTrashCan},
   {"rainbow_rug", "彩虹地毯", 27, 5, kPropRainbowRug},
+  {"bus_shelter", "公交候车亭", 34, 24, kPropBusShelter},
+  {"bus_sign", "站牌", 7, 13, kPropBusSign},
+  {"umbrella_red", "红雨伞", 11, 7, kPropUmbrellaRed},
+  {"barn", "红谷仓", 26, 20, kPropBarn},
+  {"crop_rows", "菜畦", 16, 6, kPropCropRows},
+  {"hay_bale", "干草垛", 10, 5, kPropHayBale},
+  {"chicken", "小鸡", 6, 6, kPropChicken},
+  {"farm_fence", "田园栅栏", 80, 6, kPropFarmFence},
+  {"fallen_leaves", "落叶", 10, 4, kPropFallenLeaves},
+  {"ginkgo_tree", "银杏树", 12, 12, kPropGinkgoTree},
+  {"leaf_pile", "落叶堆", 9, 4, kPropLeafPile},
+  {"picnic_blanket", "野餐垫", 30, 6, kPropPicnicBlanket},
+  {"picnic_basket", "野餐篮", 8, 6, kPropPicnicBasket},
+  {"kite_high", "高空风筝", 7, 8, kPropKiteHigh},
+  {"cave_rock", "岩壁", 8, 8, kPropCaveRock},
+  {"stalactites", "钟乳石", 80, 6, kPropStalactites},
+  {"crystal", "水晶簇", 6, 6, kPropCrystal},
+  {"torch", "火把", 3, 7, kPropTorch},
+  {"minecart", "矿车", 18, 10, kPropMinecart},
+  {"rail_track", "铁轨", 80, 2, kPropRailTrack},
 };
 
 static const Placement kSceneIndoorItems[] = {
@@ -2924,6 +3170,68 @@ static const Placement kSceneSpaceshipItems[] = {
   {PropId::Count, 0, 0, 0, 0, Layer::Front, 0x0F, 87},  // slot ship_front
 };
 
+static const Placement kSceneBusStopItems[] = {
+  {PropId::Skyline, 0, 6, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::Pavement, 0, 34, 80, 4, Layer::Back, 0x0F, -1},
+  {PropId::RoadTile, 0, 38, 80, 7, Layer::Back, 0x0F, -1},
+  {PropId::BusShelter, 40, 10, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::Puddle, 14, 41, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::Count, 0, 0, 0, 0, Layer::Back, 0x0F, 88},  // slot bus_front_a
+  {PropId::Count, 0, 0, 0, 0, Layer::Front, 0x0F, 89},  // slot bus_front_b
+};
+
+static const Placement kSceneFarmItems[] = {
+  {PropId::Sun, 66, 3, 0, 0, Layer::Back, 0x07, -1},
+  {PropId::Moon, 66, 3, 0, 0, Layer::Back, 0x08, -1},
+  {PropId::Cloud, 20, 5, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::Hills, 0, 16, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::Barn, 50, 10, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::Lawn, 0, 30, 80, 15, Layer::Back, 0x0F, -1},
+  {PropId::FarmFence, 0, 26, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::Count, 0, 0, 0, 0, Layer::Back, 0x0F, 90},  // slot farm_tree
+  {PropId::Count, 0, 0, 0, 0, Layer::Front, 0x0F, 91},  // slot farm_front_a
+  {PropId::Count, 0, 0, 0, 0, Layer::Front, 0x0F, 92},  // slot farm_front_b
+  {PropId::Count, 0, 0, 0, 0, Layer::Front, 0x0F, 93},  // slot farm_front_c
+};
+
+static const Placement kSceneAutumnWoodsItems[] = {
+  {PropId::Sun, 10, 3, 0, 0, Layer::Back, 0x07, -1},
+  {PropId::Moon, 10, 3, 0, 0, Layer::Back, 0x08, -1},
+  {PropId::Hills, 0, 18, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::MapleTree, 58, 20, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::MapleTree, 68, 24, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::Lawn, 0, 32, 80, 13, Layer::Back, 0x0F, -1},
+  {PropId::FallenLeaves, 20, 36, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::FallenLeaves, 52, 40, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::Count, 0, 0, 0, 0, Layer::Back, 0x0F, 94},  // slot autumn_tree
+  {PropId::Count, 0, 0, 0, 0, Layer::Front, 0x0F, 95},  // slot autumn_front_a
+  {PropId::Count, 0, 0, 0, 0, Layer::Front, 0x0F, 96},  // slot autumn_front_b
+};
+
+static const Placement kScenePicnicItems[] = {
+  {PropId::Sun, 64, 3, 0, 0, Layer::Back, 0x07, -1},
+  {PropId::Moon, 64, 3, 0, 0, Layer::Back, 0x08, -1},
+  {PropId::Cloud, 8, 6, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::KiteHigh, 46, 4, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::Hills, 0, 18, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::Lawn, 0, 30, 80, 15, Layer::Back, 0x0F, -1},
+  {PropId::PicnicBlanket, 24, 38, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::Count, 0, 0, 0, 0, Layer::Back, 0x0F, 97},  // slot picnic_tree
+  {PropId::Count, 0, 0, 0, 0, Layer::Back, 0x0F, 98},  // slot picnic_garland
+  {PropId::Count, 0, 0, 0, 0, Layer::Front, 0x0F, 99},  // slot picnic_front_a
+  {PropId::Count, 0, 0, 0, 0, Layer::Front, 0x0F, 100},  // slot picnic_front_b
+};
+
+static const Placement kSceneMineCaveItems[] = {
+  {PropId::CaveRock, 0, 0, 80, 45, Layer::Back, 0x0F, -1},
+  {PropId::Stalactites, 0, 0, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::RailTrack, 0, 40, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::Minecart, 56, 31, 0, 0, Layer::Back, 0x0F, -1},
+  {PropId::Count, 0, 0, 0, 0, Layer::Back, 0x0F, 101},  // slot cave_front_a
+  {PropId::Count, 0, 0, 0, 0, Layer::Front, 0x0F, 102},  // slot cave_front_b
+  {PropId::Count, 0, 0, 0, 0, Layer::Front, 0x0F, 103},  // slot cave_front_c
+};
+
 const Scene kScenes[static_cast<int>(SceneId::Count)] = {
   {"indoor", "室内", false, true, kSceneIndoorItems, 11, 32, 26, 0, 0, 7},
   {"outdoor", "户外", true, false, kSceneOutdoorItems, 16, 32, 26, 3, 7, 6},
@@ -2950,6 +3258,11 @@ const Scene kScenes[static_cast<int>(SceneId::Count)] = {
   {"bathroom", "泡泡浴室", false, true, kSceneBathroomItems, 6, 22, 26, 0, 82, 3},
   {"subway", "早高峰地铁", false, true, kSceneSubwayItems, 6, 32, 26, 0, 85, 1},
   {"spaceship", "星际飞船", false, true, kSceneSpaceshipItems, 6, 32, 26, 0, 86, 2},
+  {"bus_stop", "雨天车站", true, false, kSceneBusStopItems, 7, 46, 22, 3, 88, 2},
+  {"farm", "小农场", true, false, kSceneFarmItems, 11, 30, 26, 3, 90, 4},
+  {"autumn_woods", "秋日枫林", true, false, kSceneAutumnWoodsItems, 11, 32, 26, 3, 94, 3},
+  {"picnic", "野餐草地", true, false, kScenePicnicItems, 11, 31, 25, 3, 97, 4},
+  {"mine_cave", "矿洞探险", false, true, kSceneMineCaveItems, 7, 32, 25, 3, 101, 3},
 };
 
 const Lighting kLightings[static_cast<int>(LightingId::Count)] = {
@@ -3067,6 +3380,16 @@ const Decor kDecor[static_cast<int>(DecorId::Count)] = {
   {PropId::GiftBox, DecorKind::FloorSmall, 8, 40},
   {PropId::TrashCan, DecorKind::FloorSmall, 2, 10},
   {PropId::RainbowRug, DecorKind::Rug, 9, 60},
+  {PropId::BusSign, DecorKind::GroundSmall, 2, 10},
+  {PropId::UmbrellaRed, DecorKind::GroundSmall, 3, 15},
+  {PropId::CropRows, DecorKind::GroundSmall, 4, 25},
+  {PropId::HayBale, DecorKind::GroundSmall, 3, 15},
+  {PropId::Chicken, DecorKind::GroundSmall, 5, 25},
+  {PropId::GinkgoTree, DecorKind::Tree, 7, 60},
+  {PropId::LeafPile, DecorKind::GroundSmall, 2, 10},
+  {PropId::PicnicBasket, DecorKind::GroundSmall, 3, 20},
+  {PropId::Crystal, DecorKind::GroundSmall, 6, 40},
+  {PropId::Torch, DecorKind::GroundSmall, 2, 10},
 };
 
 const Slot kSlots[static_cast<int>(SlotId::Count)] = {
@@ -3158,6 +3481,22 @@ const Slot kSlots[static_cast<int>(SlotId::Count)] = {
   {"subway_front", "车厢角", SceneId::Subway, DecorKind::FloorSmall, 66, 45, Anchor::Bottom, Layer::Front, kNoDecor},
   {"ship_ceiling", "舱顶", SceneId::Spaceship, DecorKind::Ceiling, 40, 0, Anchor::Top, Layer::Back, kNoDecor},
   {"ship_front", "舱内", SceneId::Spaceship, DecorKind::FloorSmall, 68, 45, Anchor::Bottom, Layer::Front, kNoDecor},
+  {"bus_front_a", "站牌", SceneId::BusStop, DecorKind::GroundSmall, 10, 38, Anchor::Bottom, Layer::Back, static_cast<uint8_t>(DecorId::BusSign)},
+  {"bus_front_b", "路边", SceneId::BusStop, DecorKind::GroundSmall, 72, 45, Anchor::Bottom, Layer::Front, static_cast<uint8_t>(DecorId::UmbrellaRed)},
+  {"farm_tree", "果树", SceneId::Farm, DecorKind::Tree, 10, 34, Anchor::Bottom, Layer::Back, static_cast<uint8_t>(DecorId::AppleTree)},
+  {"farm_front_a", "菜地", SceneId::Farm, DecorKind::GroundSmall, 14, 45, Anchor::Bottom, Layer::Front, static_cast<uint8_t>(DecorId::CropRows)},
+  {"farm_front_b", "草垛", SceneId::Farm, DecorKind::GroundSmall, 58, 45, Anchor::Bottom, Layer::Front, static_cast<uint8_t>(DecorId::HayBale)},
+  {"farm_front_c", "院子", SceneId::Farm, DecorKind::GroundSmall, 72, 45, Anchor::Bottom, Layer::Front, static_cast<uint8_t>(DecorId::Chicken)},
+  {"autumn_tree", "大树", SceneId::AutumnWoods, DecorKind::Tree, 14, 36, Anchor::Bottom, Layer::Back, static_cast<uint8_t>(DecorId::GinkgoTree)},
+  {"autumn_front_a", "落叶", SceneId::AutumnWoods, DecorKind::GroundSmall, 60, 45, Anchor::Bottom, Layer::Front, static_cast<uint8_t>(DecorId::LeafPile)},
+  {"autumn_front_b", "林边", SceneId::AutumnWoods, DecorKind::GroundSmall, 6, 45, Anchor::Bottom, Layer::Front, static_cast<uint8_t>(DecorId::Mushrooms)},
+  {"picnic_tree", "树荫", SceneId::Picnic, DecorKind::Tree, 70, 34, Anchor::Bottom, Layer::Back, static_cast<uint8_t>(DecorId::Tree)},
+  {"picnic_garland", "风筝", SceneId::Picnic, DecorKind::Garland, 6, 2, Anchor::Top, Layer::Back, kNoDecor},
+  {"picnic_front_a", "野餐篮", SceneId::Picnic, DecorKind::GroundSmall, 58, 45, Anchor::Bottom, Layer::Front, static_cast<uint8_t>(DecorId::PicnicBasket)},
+  {"picnic_front_b", "花丛", SceneId::Picnic, DecorKind::GroundSmall, 8, 45, Anchor::Bottom, Layer::Front, static_cast<uint8_t>(DecorId::Flowers)},
+  {"cave_front_a", "火把", SceneId::MineCave, DecorKind::GroundSmall, 10, 38, Anchor::Bottom, Layer::Back, static_cast<uint8_t>(DecorId::Torch)},
+  {"cave_front_b", "水晶", SceneId::MineCave, DecorKind::GroundSmall, 22, 45, Anchor::Bottom, Layer::Front, static_cast<uint8_t>(DecorId::Crystal)},
+  {"cave_front_c", "角落", SceneId::MineCave, DecorKind::GroundSmall, 74, 45, Anchor::Bottom, Layer::Front, static_cast<uint8_t>(DecorId::Crystal)},
 };
 
 }  // namespace scenes
