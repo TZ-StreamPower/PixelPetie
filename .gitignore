@@ -1,0 +1,22 @@
+# CMake / build output
+build/
+build-*/
+cmake-build-*/
+out/
+
+# PlatformIO
+.pio/
+firmware/**/.pio/
+
+# IDE / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.swp
+
+# Python
+__pycache__/
+
+# Never commit the Steamworks SDK (licensed, not redistributable)
+third_party/steamworks/
