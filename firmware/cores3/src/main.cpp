@@ -27,6 +27,10 @@ Rules makeRules() {
 
 M5Canvas canvas(&M5.Display);
 PetEngine engine(makeRules());
+
+#ifndef PIXELPETIE_TEST_MODE
+#define PIXELPETIE_TEST_MODE 0
+#endif
 ui::Ui gui(canvas);
 Preferences prefs;
 
@@ -147,6 +151,37 @@ void handleSerial() {
       engine.hatch(now());
       savePet();
       Serial.println("OK reset");
+    } else if (line.startsWith("X ")) {  // test mode: unlimited coins, everything unlocked
+      engine.setTestMode(argNum != 0);
+      Serial.printf("OK test mode %s\n", engine.testMode() ? "on" : "off");
+    } else if (line.startsWith("E ")) {  // play expression n (index into the emote list)
+      if (argNum >= 0 && argNum < sprites::kEmoteCount) engine.express(sprites::kEmotes[argNum].frame, now());
+      Serial.println("OK emote");
+    } else if (line.startsWith("K ")) {  // wear skin n (test helper)
+      if (argNum >= 0 && argNum < static_cast<int>(sprites::SkinId::Count)) {
+        engine.buySkin(static_cast<sprites::SkinId>(argNum));
+        engine.equipSkin(static_cast<sprites::SkinId>(argNum));
+      }
+      Serial.println("OK skin");
+    } else if (line.startsWith("G ")) {  // switch tab (0 = home ... 5 = achievements), 9 = scene picker
+      if (argNum == 9) gui.openScenePicker();
+      else gui.setPage(argNum);
+      Serial.println("OK page");
+    } else if (line == "P") {  // screenshot: "SHOT w h" then w*h*3 bytes of RGB
+      const int w = canvas.width(), h = canvas.height();
+      Serial.printf("SHOT %d %d\n", w, h);
+      static uint8_t row[320 * 3];
+      for (int y = 0; y < h; ++y) {
+        for (int x = 0; x < w && x < 320; ++x) {
+          const uint32_t c = canvas.readPixelValue(x, y);
+          const uint16_t v = static_cast<uint16_t>((c >> 8) | (c << 8));
+          row[x * 3] = ((v >> 11) & 31) << 3;
+          row[x * 3 + 1] = ((v >> 5) & 63) << 2;
+          row[x * 3 + 2] = (v & 31) << 3;
+        }
+        Serial.write(row, w * 3);
+        Serial.flush();  // USB CDC drops data if the TX buffer overruns
+      }
     } else if (line == "D") {
       Serial.printf("[display] %dx%d rotation=%d\n", M5.Display.width(), M5.Display.height(),
                     M5.Display.getRotation());
@@ -201,6 +236,9 @@ void setup() {
     canvas.createSprite(w, h);
   }
   gui.begin(w, h);
+
+  engine.setTestMode(PIXELPETIE_TEST_MODE != 0);
+  Serial.printf("[pixelpetie] test mode %s\n", engine.testMode() ? "on (unlimited coins)" : "off");
 
   const uint32_t rtc = readRtcEpoch();
   epochAtBoot = rtc ? rtc : kFallbackEpoch;

@@ -77,6 +77,14 @@ class PetEngine {
   uint32_t focusRemaining(const Now& now) const;
   uint16_t focusMinutesToday(const Now& now) const;
 
+  // ---- test mode: unlimited coins and every level lock lifted, so all assets can be tried.
+  // Not saved: each platform turns it on at start-up (build flag / settings).
+  void setTestMode(bool on) { testMode_ = on; }
+  bool testMode() const { return testMode_; }
+
+  // ---- expressions: play an emote picked on the interaction page (sprites::kEmotes)
+  void express(sprites::FrameId f, const Now& now);
+
   // ---- queries
   const PetState& state() const { return s_; }
   const Rules& rules() const { return rules_; }
@@ -97,6 +105,9 @@ class PetEngine {
   void startPhase(FocusPhase phase, uint32_t minutes, const Now& now);
   void completePhase(const Now& now);
   void react(sprites::FrameId f, uint32_t durationMs, const Now& now);
+  void reactLater(sprites::FrameId f, uint32_t durationMs);  // from calls without a clock (shop)
+  bool spend(uint32_t price);
+  bool sleeping(const Now& now) const;
   void push(GameEventKind kind, uint32_t value);
 
   Rules rules_;
@@ -115,6 +126,11 @@ class PetEngine {
   uint32_t patAccumMs_ = 0;
   uint32_t lastPatMs_ = 0;
   bool celebratePending_ = false;
+  bool testMode_ = false;
+  bool pendingReact_ = false;
+  sprites::FrameId pendingFrame_ = sprites::FrameId::IdleOpen;
+  uint32_t pendingMs_ = 0;
+  uint32_t lastExpressMs_ = 0;
 
   static constexpr int kQueueSize = 12;
   GameEvent queue_[kQueueSize]{};

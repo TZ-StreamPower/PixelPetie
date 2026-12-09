@@ -32,7 +32,7 @@ constexpr uint16_t kBarBg = c565(230, 224, 214);
 constexpr uint16_t kLine = c565(226, 218, 204);
 constexpr uint16_t kTransparent = 0xF81F;  // colour key for the front scene layer
 
-const char* const kTabLabels[kPageCount] = {"家", "喂食", "专注", "装扮", "成就"};
+const char* const kTabLabels[kPageCount] = {"家", "互动", "喂食", "专注", "装扮", "成就"};
 const char* const kDressCats[] = {"皮肤", "头部", "脸部", "颈部", "背部", "家居"};
 constexpr int kDressCatCount = 6;
 
@@ -40,7 +40,7 @@ bool inRect(int x, int y, int rx, int ry, int rw, int rh) {
   return x >= rx && x < rx + rw && y >= ry && y < ry + rh;
 }
 
-String coinsText(uint32_t coins) { return String(coins); }
+String coinsText(const PetEngine& e) { return e.testMode() ? String("无限") : String(e.state().coins); }
 
 // Items listed in the dress grid for a category.
 int dressItems(const PetState& s, int cat, int decorKind, int* out, int max) {
@@ -92,7 +92,8 @@ void Ui::render(const Context& ctx) {
   c_.fillScreen(kBg);
   c_.setFont(&fonts::efontCN_12);
   switch (page_) {
-    case Page::Home: drawHome(ctx); break;
+    case Page::Home: scenePicker_ ? drawScenePicker(ctx) : drawHome(ctx); break;
+    case Page::Play: drawPlay(ctx); break;
     case Page::Feed: drawFeed(ctx); break;
     case Page::Focus: drawFocus(ctx); break;
     case Page::Dress: drawDress(ctx); break;
@@ -115,11 +116,16 @@ void Ui::drawTabBar() {
     const bool active = static_cast<int>(page_) == i;
     if (active) c_.fillRoundRect(x + 3, y + 3, tw - 6, kTabH - 6, 10, kCardSel);
     // icons come straight from the game assets
-    const int ix = x + 6, iy = y + (kTabH - 16) / 2;
+    const int ix = x + 4, iy = y + (kTabH - 16) / 2;
     switch (static_cast<Page>(i)) {
       case Page::Home: {
         Outfit o;
         drawPet(a, sprites::FrameId::IdleOpen, o, ix, iy, 1, kNoTint, 3);
+        break;
+      }
+      case Page::Play: {
+        Outfit o;
+        drawPet(a, sprites::FrameId::Love, o, ix, iy, 1, kNoTint, 3);
         break;
       }
       case Page::Feed: drawFoodIcon(a, items::FoodId::RiceBall, ix, iy, 2); break;
@@ -130,7 +136,7 @@ void Ui::drawTabBar() {
     }
     c_.setTextDatum(middle_left);
     c_.setTextColor(active ? kAccentDark : kSub);
-    c_.drawString(kTabLabels[i], x + 26, y + kTabH / 2);
+    c_.drawString(kTabLabels[i], x + 22, y + kTabH / 2);
   }
 }
 
@@ -139,7 +145,7 @@ void Ui::drawHeader(const Context& ctx, const char* title, int pages) {
   c_.setTextColor(kInk);
   c_.drawString(title, 8, kHeaderH / 2 + 1);
   // coins pill
-  const String coins = coinsText(ctx.engine.state().coins);
+  const String coins = coinsText(ctx.engine);
   const int cw = c_.textWidth(coins.c_str()) + 26;
   c_.fillRoundRect(w_ - cw - 4, 3, cw, 18, 9, kCard);
   M5CanvasAdapter a(c_);
@@ -266,10 +272,10 @@ void Ui::drawHome(const Context& ctx) {
   drawBar(10, 24, 124, 5, float(s.xp) / float(xpToNextLevel(s.level)), kAccent);
 
   // scene / lighting buttons + coins
-  drawButton(w_ - 64, 4, 60, 20, s.homeScene == 0 ? "去户外" : "回室内", false);
+  drawButton(w_ - 64, 4, 60, 20, "换场景", false);
   drawButton(w_ - 64, 28, 60, 20,
              lightingOverride_ < 0 ? "自动光" : scenes::kLightings[lightingOverride_].nameZh, false);
-  const String coins = coinsText(s.coins);
+  const String coins = coinsText(ctx.engine);
   const int cw = c_.textWidth(coins.c_str()) + 26;
   c_.fillRoundRect(w_ - 70 - cw, 4, cw, 20, 10, kCard);
   drawBadge(a, items::BadgeId::PiggyBank, w_ - 70 - cw + 5, 8, 1);
@@ -304,9 +310,8 @@ void Ui::drawHome(const Context& ctx) {
 void Ui::touchHome(Context& ctx, const m5::touch_detail_t& t) {
   if (t.wasClicked()) {
     if (inRect(t.x, t.y, w_ - 64, 4, 60, 20)) {
-      const uint8_t next = (ctx.engine.state().homeScene + 1) % static_cast<uint8_t>(scenes::SceneId::Count);
-      ctx.engine.setHomeScene(next);
-      toast(scenes::kScenes[next].nameZh);
+      scenePicker_ = true;
+      scenePage_ = ctx.engine.state().homeScene / 6;
       return;
     }
     if (inRect(t.x, t.y, w_ - 64, 28, 60, 20)) {
@@ -357,8 +362,8 @@ void Ui::drawFeed(const Context& ctx) {
       c_.drawString(String("Lv.") + f.level + " 解锁", x + 6, y + ch - 4);
       continue;
     }
-    c_.setTextColor(s.food[i] ? kAccentDark : kSub);
-    c_.drawString(String("x") + s.food[i], x + 6, y + ch - 4);
+    c_.setTextColor(s.food[i] || ctx.engine.testMode() ? kAccentDark : kSub);
+    c_.drawString(ctx.engine.testMode() ? String("无限") : String("x") + s.food[i], x + 6, y + ch - 4);
     c_.setTextDatum(bottom_right);
     c_.setTextColor(kCoin);
     c_.drawString(String(f.price) + "金", x + cw - 6, y + ch - 4);
@@ -382,7 +387,7 @@ void Ui::touchFeed(Context& ctx, const m5::touch_detail_t& t) {
     if (!inRect(t.x, t.y, x, y, cw, ch)) continue;
     const auto id = static_cast<items::FoodId>(i);
     const items::Food& f = items::kFoods[i];
-    const bool buy = t.wasHold() || ctx.engine.state().food[i] == 0;
+    const bool buy = t.wasHold() || (!ctx.engine.testMode() && ctx.engine.state().food[i] == 0);
     if (buy) {
       switch (ctx.engine.buyFood(id)) {
         case ShopResult::Ok: toast(String("买了 ") + f.nameZh + " -" + f.price + "金"); break;
@@ -624,6 +629,7 @@ void Ui::drawDress(const Context& ctx) {
     else if (worn) status = dressCategory_ == 5 ? "已摆放" : "穿戴中", color = kAccentDark;
     else if (owned) status = "已拥有", color = kAccentDark;
     else if (!unlocked) status = String("Lv.") + level;
+    else if (e.testMode()) status = "免费", color = kCoin;
     else status = String(price) + "金", color = kCoin;
     c_.setTextColor(color);
     c_.drawString(status, x + cw / 2, y + ch - 3);
@@ -742,6 +748,115 @@ void Ui::touchAchievements(Context& ctx, const m5::touch_detail_t& t) {
   }
 }
 
+// ---- Play (互动): trigger expressions -----------------------------------------
+namespace {
+constexpr int kPlayPerPage = 12;
+}
+
+void Ui::drawPlay(const Context& ctx) {
+  const int pages = (sprites::kEmoteCount + kPlayPerPage - 1) / kPlayPerPage;
+  if (pageIndex_ >= pages) pageIndex_ = pages - 1;
+  drawHeader(ctx, "互动 · 表情", pages);
+  drawPetCard(ctx, 4, kHeaderH + 2, 104, h_ - kTabH - kHeaderH - 6);
+  const PetState& s = ctx.engine.state();
+  M5CanvasAdapter a(c_);
+  const int gx = 112, gy = kHeaderH + 2, gw = w_ - gx - 4, gh = h_ - kTabH - gy - 4;
+  const int cw = (gw - 12) / 4, ch = (gh - 8) / 3;
+  for (int k = 0; k < kPlayPerPage; ++k) {
+    const int i = pageIndex_ * kPlayPerPage + k;
+    if (i >= sprites::kEmoteCount) break;
+    const int x = gx + (k % 4) * (cw + 4), y = gy + (k / 4) * (ch + 4);
+    c_.fillRoundRect(x, y, cw, ch, 8, kCard);
+    // face crop of the current species / skin wearing this expression
+    c_.setClipRect(x + 2, y + 2, cw - 4, ch - 16);
+    drawPet(a, sprites::kEmotes[i].frame, s.outfit, x + (cw - 32) / 2, y + 2, 2, kNoTint, 4);
+    c_.clearClipRect();
+    c_.setTextDatum(bottom_center);
+    c_.setTextColor(kInk);
+    c_.drawString(sprites::kEmotes[i].nameZh, x + cw / 2, y + ch - 2);
+  }
+}
+
+void Ui::touchPlay(Context& ctx, const m5::touch_detail_t& t) {
+  const int pages = (sprites::kEmoteCount + kPlayPerPage - 1) / kPlayPerPage;
+  if (!t.wasClicked()) return;
+  if (headerArrowHit(t.x, t.y, pages)) return;
+  const int gx = 112, gy = kHeaderH + 2, gw = w_ - gx - 4, gh = h_ - kTabH - gy - 4;
+  const int cw = (gw - 12) / 4, ch = (gh - 8) / 3;
+  for (int k = 0; k < kPlayPerPage; ++k) {
+    const int i = pageIndex_ * kPlayPerPage + k;
+    if (i >= sprites::kEmoteCount) break;
+    const int x = gx + (k % 4) * (cw + 4), y = gy + (k / 4) * (ch + 4);
+    if (inRect(t.x, t.y, x, y, cw, ch)) {
+      ctx.engine.express(sprites::kEmotes[i].frame, ctx.now);
+      toast(sprites::kEmotes[i].nameZh, 1200);
+      return;
+    }
+  }
+}
+
+// ---- Scene picker (home overlay) -------------------------------------------------
+namespace {
+constexpr int kScenesPerPage = 6;
+}
+
+void Ui::drawScenePicker(const Context& ctx) {
+  const int n = static_cast<int>(scenes::SceneId::Count);
+  const int pages = (n + kScenesPerPage - 1) / kScenesPerPage;
+  if (scenePage_ >= pages) scenePage_ = pages - 1;
+  c_.setTextDatum(middle_left);
+  c_.setTextColor(kInk);
+  c_.drawString(String("选择场景 ") + (scenePage_ + 1) + "/" + pages, 8, kHeaderH / 2 + 1);
+  drawButton(w_ - 150, 3, 30, 18, "<", false, scenePage_ > 0);
+  drawButton(w_ - 116, 3, 30, 18, ">", false, scenePage_ < pages - 1);
+  drawButton(w_ - 80, 3, 76, 18, "完成", true);
+  M5CanvasAdapter a(c_);
+  const int cw = (w_ - 16) / 3, chh = (h_ - kTabH - kHeaderH - 8) / 2;
+  for (int k = 0; k < kScenesPerPage; ++k) {
+    const int i = scenePage_ * kScenesPerPage + k;
+    if (i >= n) break;
+    const int x = 4 + (k % 3) * (cw + 4), y = kHeaderH + 2 + (k / 3) * (chh + 4);
+    const bool cur = ctx.engine.state().homeScene == i;
+    c_.fillRoundRect(x, y, cw, chh, 8, cur ? kCardSel : kCard);
+    if (cur) c_.drawRoundRect(x, y, cw, chh, 8, kAccent);
+    SceneView v = ctx.view;
+    v.scene = static_cast<scenes::SceneId>(i);
+    const int tx = x + (cw - scenes::kWidth) / 2, ty = y + 4;
+    c_.setClipRect(tx, ty, scenes::kWidth, scenes::kHeight);
+    drawSceneLayer(a, v, scenes::Layer::Back, tx, ty, 1);
+    drawPetInScene(a, v, sprites::FrameId::IdleOpen, ctx.engine.state().outfit, tx, ty, 1);
+    drawSceneLayer(a, v, scenes::Layer::Front, tx, ty, 1);
+    c_.clearClipRect();
+    c_.setTextDatum(bottom_center);
+    c_.setTextColor(cur ? kAccentDark : kInk);
+    c_.drawString(scenes::kScenes[i].nameZh, x + cw / 2, y + chh - 3);
+  }
+}
+
+void Ui::touchScenePicker(Context& ctx, const m5::touch_detail_t& t) {
+  if (!t.wasClicked()) return;
+  const int n = static_cast<int>(scenes::SceneId::Count);
+  const int pages = (n + kScenesPerPage - 1) / kScenesPerPage;
+  if (t.y < kHeaderH + 2) {
+    if (inRect(t.x, t.y, w_ - 154, 0, 36, kHeaderH) && scenePage_ > 0) scenePage_--;
+    else if (inRect(t.x, t.y, w_ - 120, 0, 36, kHeaderH) && scenePage_ < pages - 1) scenePage_++;
+    else if (t.x >= w_ - 84) scenePicker_ = false;
+    return;
+  }
+  const int cw = (w_ - 16) / 3, chh = (h_ - kTabH - kHeaderH - 8) / 2;
+  for (int k = 0; k < kScenesPerPage; ++k) {
+    const int i = scenePage_ * kScenesPerPage + k;
+    if (i >= n) break;
+    const int x = 4 + (k % 3) * (cw + 4), y = kHeaderH + 2 + (k / 3) * (chh + 4);
+    if (inRect(t.x, t.y, x, y, cw, chh)) {
+      ctx.engine.setHomeScene(static_cast<uint8_t>(i));
+      scenePicker_ = false;
+      toast(scenes::kScenes[i].nameZh);
+      return;
+    }
+  }
+}
+
 // =============================================================================
 void Ui::handleTouch(Context& ctx, const m5::touch_detail_t& t) {
   if (t.y >= h_ - kTabH) {  // tab bar
@@ -750,12 +865,14 @@ void Ui::handleTouch(Context& ctx, const m5::touch_detail_t& t) {
       if (tab >= 0 && tab < kPageCount && static_cast<int>(page_) != tab) {
         page_ = static_cast<Page>(tab);
         pageIndex_ = 0;
+        scenePicker_ = false;
       }
     }
     return;
   }
   switch (page_) {
-    case Page::Home: touchHome(ctx, t); break;
+    case Page::Home: scenePicker_ ? touchScenePicker(ctx, t) : touchHome(ctx, t); break;
+    case Page::Play: touchPlay(ctx, t); break;
     case Page::Feed: touchFeed(ctx, t); break;
     case Page::Focus: touchFocus(ctx, t); break;
     case Page::Dress: touchDress(ctx, t); break;

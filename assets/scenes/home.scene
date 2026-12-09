@@ -67,6 +67,35 @@ C 7FD3E8 water
 6 C2C2CC stone_light
 7 E8892E pumpkin
 8 B8621E pumpkin_dark
+M 3A3A4A dark_metal
+0 22304E city_dark
+! FF5FA2 neon_pink emissive
+@ 5FE3FF neon_cyan emissive
+$ EEF6FF snow
+% C9D8EA snow_shade
+& F2DCA6 sand
+* D6B878 sand_dark
++ 3A82C4 sea
+= 6FB8E8 sea_light
+? 23477E deep_water
+/ 6E6E7A crater
+^ E8823A maple_orange
+~ C9502E maple_red
+; F4B6C6 petal_pink
+: FFDCE4 petal_light
+[ 7FF0E6 crystal emissive
+] B48CFF crystal_purple emissive
+{ FF9A3C flame emissive
+} FFE27A flame_core emissive
+` 4E4A55 cave_dark
+' 6E6A72 cave_stone
+) 2A2630 cave_black
+< 6CE08A screen_green emissive
+> 8AB4FF screen_blue emissive
+| 2E2A36 monitor_frame
+, A8CCEA glass
+_ 9AD8FF glow_blue emissive
+9 F7F1E6 tile_white
 end
 
 # 光照氛围: <id> <中文名> sky=<顶色>,<底色> tint=<室外着色> indoor=<室内着色> [stars]
@@ -774,4 +803,1960 @@ slot out_front_a 花草左 ground_small 8 45 bottom front default=flowers
 slot out_front_b 花草中 ground_small 25 45 bottom front default=tall_grass
 slot out_front_c 花草右 ground_small 60 45 bottom front default=mushrooms
 slot out_front_d 花草远 ground_small 72 45 bottom front default=flowers
+end
+
+# ================================================================ v0.3 场景（原创）
+# 新增道具：带 kind 的进入家居装饰库，可放进任意场景里同类的槽位
+
+prop sea 海面
+++++++++
++=++++++
++++++=++
+++++++++
+end
+
+prop foam 浪花
+Z+ZZZ+ZZ
+&Z&&&Z&&
+end
+
+prop sand 沙滩
+&&&&&&&&
+&&*&&&&&
+&&&&&&*&
+&&&&&&&&
+&*&&&&&&
+&&&&&*&&
+&&&&&&&&
+&&&*&&&&
+end
+
+prop palm 椰子树 kind=tree level=1 price=40
+....HHH....HHH....
+..HHGGGHH.HGGGHH..
+.HGGIGGGHHGGIGGGH.
+HGG..HGGGGGGH..GGH
+HG...HGGIGGGGH..GH
+H...HGGHtTHGGGH..H
+...HGGHDtTDHGGGH..
+..HGGH..tT..HGGH..
+..HGH...tT...HGH..
+..HH....tT....HH..
+.........tT.......
+.........tT.......
+.........tT.......
+........tT........
+........tT........
+........tT........
+.......tTT........
+.......tT.........
+.......tT.........
+......ttTT........
+.....ttTTTT.......
+end
+
+prop umbrella 遮阳伞
+........kk........
+.....kkRRZZkk.....
+...kRRZZRRZZRRk...
+..kRRZZRRZZRRZZk..
+.kRRZZRRZZRRZZRRk.
+kRRZZRRZZRRZZRRZZk
+kkkkkkkkSkkkkkkkkk
+........S.........
+........S.........
+........S.........
+........S.........
+........S.........
+........S.........
+........S.........
+........S.........
+........S.........
+........S.........
+end
+
+prop sandcastle 沙堡 kind=ground_small level=1 price=20
+.....kRR....
+.....k......
+...*.*.*....
+...*****....
+.*.&&&&&.*..
+.**&&k&&**..
+.&&&&k&&&&..
+*&&&&&&&&&*.
+***********.
+end
+
+prop shell 贝壳 kind=ground_small level=1 price=5
+.;;.
+;Z;;
+;;;;
+end
+
+prop starfish 海星 kind=ground_small level=1 price=10
+..n..
+nnnnn
+.nnn.
+n...n
+end
+
+prop crab 小螃蟹 kind=ground_small level=2 price=15
+k......k
+Rk....kR
+.RRRRRR.
+RRZRRZRR
+.R.R.R..
+end
+
+prop seagull 海鸥
+kk...kk
+.kk.kk.
+...k...
+end
+
+prop beach_towel 沙滩巾
+.RRZZRRZZRRZZRR.
+RRZZRRZZRRZZRRZZ
+.RRZZRRZZRRZZRR.
+end
+
+prop pine_tree 松树 kind=tree level=2 price=30
+......LL......
+.....LHHL.....
+....LHHHHL....
+...LHHHHHHL...
+..LHHHHHHHHL..
+.....LHHL.....
+....LHHHHL....
+...LHHHHHHL...
+..LHHHHHHHHL..
+.LHHHHHHHHHHL.
+....LHHHHL....
+...LHHHHHHL...
+..LHHHHHHHHL..
+.LHHHHHHHHHHL.
+LHHHHHHHHHHHHL
+LLLLLLLLLLLLLL
+......tT......
+......tT......
+......tT......
+.....ttTT.....
+end
+
+prop tent 帐篷
+..........kk..........
+.........k^^k.........
+........k^~~^k........
+.......k^^~~^^k.......
+......k^^^~~^^^k......
+.....k^^^^~~^^^^k.....
+....k^^^^~YY~^^^^k....
+...k~^^^^~YY~^^^^~k...
+..k^~^^^~YYYY~^^^~^k..
+.k^^~^^^~YYYY~^^^~^^k.
+k^^^~^^~YYYYYY~^^~^^^k
+k^^^~^^~YYYYYY~^^~^^^k
+k^^^~^~YYYYYYYY~^~^^^k
+k^^^~^~YYYYYYYY~^~^^^k
+k^^^~~YYYYYYYYYY~~^^^k
+~~~~~~~~~~~~~~~~~~~~~~
+end
+
+prop campfire 篝火 kind=ground_small level=2 price=25
+.....{......
+....{{..{...
+...{{}{.{{..
+..{{}}r{{{..
+..{}}}}r{{..
+..{r}}}}r{..
+...rr}}rr...
+.oOtoOOtoOo.
+tToOtTTtOoTt
+.55.5555.55.
+end
+
+prop log_seat 原木凳 kind=ground_small level=1 price=15
+.ttttttttttOO.
+tTtttTtttTOdOO
+tTTTTTTTTTOOdO
+.TTTTTTTTTTOO.
+end
+
+prop forest_floor 林地
+HHGHHHHG
+HGHHdHHH
+HHHHHHGH
+GHHHHHHH
+HHdHHGHH
+HHHHHHHH
+HGHHHHdH
+HHHHGHHH
+end
+
+prop lantern_pole 营地提灯 kind=ground_small level=3 price=30
+SSSSS.
+S...e.
+S..kkk
+S..kYk
+S..kYk
+S..kkk
+S.....
+S.....
+S.....
+S.....
+S.....
+S.....
+S.....
+S.....
+S.....
+S.....
+S.....
+S.....
+SS....
+SSS...
+end
+
+prop snow_ground 雪地
+$$$$$$$$
+$$%$$$$$
+$$$$$$%$
+$$$$$$$$
+$%$$$$$$
+$$$$$%$$
+$$$$$$$$
+$$$%$$$$
+end
+
+prop snow_edge 雪地边缘
+..$...$.
+.$%$.$%$
+$$$$$$$$
+end
+
+prop snowy_pine 雪松 kind=tree level=3 price=40
+......$$......
+.....$HH$.....
+....$HHHH$....
+...LHHHHHHL...
+..$$HHHHHH$$..
+.....$HH$.....
+....$HHHH$....
+...LHHHHHHL...
+..L$$HHHH$$L..
+.$$HHHHHHHH$$.
+....$HHHH$....
+...LHHHHHHL...
+..$$HHHHHH$$..
+.L$$HHHHHH$$L.
+$$HHHHHHHHHH$$
+LLLLLLLLLLLLLL
+......tT......
+......tT......
+.....ttTT.....
+end
+
+prop snowman 雪人 kind=ground_small level=2 price=25
+....kkkk....
+....kMMk....
+...kkkkkk...
+....$$$$....
+...$k$$k$...
+...$$oo$$...
+....$$$$....
+..R$RRRR$...
+.o$$$$$$$$o.
+o.$$$k$$$$.o
+..$$$$$$$$..
+...$$k$$$$..
+..$$$$$$$$$.
+..$$$$$$$$$.
+...$$$$$$$..
+end
+
+prop mountains_snow 雪山远景
+..............................$$................................................
+............................$$%%$$..........................$$..................
+..........................$$%%xx%%$$.......................$$%%$$...............
+........................$$%xxxxxxx%%$...................$$%%xxxx%$$.............
+.....$$...............$$%xxxxxxxxxxxx%$...............$$%xxxxxxxxx%$$...........
+...$$%%$$...........$$xxxxxxxxxxxxxxxxx$$...........$$xxxxxxxxxxxxxxx$$.........
+.$$%xxxx%$$.......$$xxxxxxxxxxxxxxxxxxxxx$$.......$$xxxxxxxxxxxxxxxxxxx$$.......
+$xxxxxxxxxx$$...$$xxxxxxxxxxxxxxxxxxxxxxxxx$$...$$xxxxxxxxxxxxxxxxxxxxxxx$$....$
+xxxxxxxxxxxxx$$$xxxxxxxxxxxxxxxxxxxxxxxxxxxxx$$$xxxxxxxxxxxxxxxxxxxxxxxxxxx$$$$x
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+end
+
+prop sled 雪橇 kind=ground_small level=3 price=20
+.RRRRRRRRR..
+RZRRRRRRRRR.
+RRRRRRRRRRR.
+.M.......M..
+MMMMMMMMMMMM
+end
+
+prop dunes_far 远处沙丘
+..............**.......................................***......................
+..........****&&***...........................******&&&&&&****..................
+......****&&&&&&&&&****.................*****&&&&&&&&&&&&&&&&&&&****............
+..****&&&&&&&&&&&&&&&&&&****......******&&&&&&&&&&&&&&&&&&&&&&&&&&&&&****.......
+**&&&&&&&&&&&&&&&&&&&&&&&&&&******&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&****..
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&***
+end
+
+prop pyramid_far 远方金字塔
+...........*...........
+..........*&*..........
+.........*&&&*.........
+........*&&&*&*........
+.......*&&&*&&&*.......
+......*&&&*&&&&&*......
+.....*&&&*&&&&&&&*.....
+....*&&&*&&&&&&&&&*....
+...*&&&*&&&&&&&&&&&*...
+..*&&&*&&&&&&&&&&&&&*..
+.*&&&*&&&&&&&&&&&&&&&*.
+***********************
+end
+
+prop saguaro 巨人柱仙人掌 kind=tree level=2 price=30
+.....LL.....
+....LlLL....
+....LlLL....
+.L..LlLL....
+LlL.LlLL..L.
+LlL.LlLL.LlL
+LlLLLlLL.LlL
+.LlllLLLLLlL
+..LLLlLLlllL
+....LlLLLLL.
+....LlLL....
+....LlLL....
+....LlLL....
+....LlLL....
+...*LlLL*...
+end
+
+prop tumbleweed 风滚草 kind=ground_small level=1 price=5
+.tDt.D.
+DtDDtDt
+tD.tD.D
+DtDtDDt
+.DtD.t.
+end
+
+prop desert_ground 沙地
+&&&&&&&&
+&&*&&&&&
+&&&&&&&&
+&&&&&*&&
+&*&&&&&&
+&&&&&&&&
+&&&&*&&&
+&&&&&&&&
+end
+
+prop oasis 绿洲
+...LLL.....LLL..
+..LlllL...LlllL.
+...LtL.....LtL..
+....t.......t...
+.&&+=+++=++++&&.
+&&+++=++++=+++&&
+.&&&&&&&&&&&&&&.
+end
+
+prop skyline 城市天际线
+................................................................................
+................................................................................
+..........................................................0000000000............
+..........................................................0000000000............
+0000000...................................................0000000000.00000000...
+0000000...................................................0000000000.00000000...
+000Y000...................................................0Y000Y0Y00.0Y000Y00000
+0000000...................................................0000000000.00000000000
+000Y0Y0..000000..............r............................0000000Y00.000000000Y0
+0000000..000000..............M............................0000000000.00000000000
+000Y0Y0..000000.........0000000000............0000000000..0Y000Y0000.0Y000000000
+0000000..000000.........0000000000............0000000000..0000000000.00000000000
+0000000..0Y000000000000.0000000000..000000000.000Y0Y0000..000Y000000.0Y0Y00000Y0
+0000000..00000000000000.0000000000..000000000.0000000000..0000000000.00000000000
+00000Y0..000Y000Y000Y00.00000Y0000..0Y0Y000Y0.0Y0Y0Y0000..000Y000000.000Y0000000
+0000000..00000000000000.0000000000..000000000.0000000000..0000000000.00000000000
+0000000..000Y0000000000.0000000000..0Y0Y0Y000.0Y0Y000Y00..0Y0Y000000.00000Y000Y0
+0000000..00000000000000.0000000000..000000000.0000000000..0000000000.00000000000
+00000Y0..0000000Y000000.0Y00000Y00..000Y00000.00000Y0000..0Y00000Y00.00000Y00000
+0000000..00000000000000.0000000000..000000000.0000000000..0000000000.00000000000
+end
+
+prop roof_floor 天台地面
+55555555
+56555565
+55555555
+55565555
+end
+
+prop railing 栏杆
+MMMMMMMM
+M...M...
+M...M...
+M...M...
+MMMMMMMM
+end
+
+prop water_tower 水塔
+....kkkk....
+..kkooookk..
+.koOoOoOook.
+.kooOoOoOok.
+.koOoOoOook.
+.kooOoOoOok.
+..kkkkkkkk..
+..M......M..
+..MM....MM..
+..M.M..M.M..
+..M..MM..M..
+..M.M..M.M..
+..MM....MM..
+..M......M..
+end
+
+prop laundry_line 晾衣绳 kind=garland level=2 price=20
+S..............................S
+SeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeS
+S..bbbb.....RRR...........mm...S
+S..bbbb....RRRRR.....ZZZ..mm...S
+S..b..b....RRRRR.....ZZZ..mm...S
+S...........RRR......ZZZ.......S
+S..............................S
+S..............................S
+end
+
+prop ac_unit 空调外机 kind=ground_small level=1 price=10
+kkkkkkkkkk
+k66666666k
+k6kkkk666k
+k6k66k6M6k
+k6kkkk666k
+k66666666k
+kkkkkkkkkk
+.M......M.
+end
+
+prop satellite_dish 卫星锅 kind=ground_small level=2 price=15
+..kk......
+.k66k.....
+k6666k....
+k66666k...
+.k6666kM..
+..k66k.M..
+...kk..M..
+.....MMMM.
+end
+
+prop store_front 便利店
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+k!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!k
+k!@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@!k
+k!@ZZZ@ZZ@Z@@ZZ@@@@@@@@@@@@@ZZZ@@@!k
+k!@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@!k
+k!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!k
+k9999999999999999999999999999999999k
+k9kkkkkkkkkkkkk99kkkkkkkk99kkkkkkk9k
+k9kYYYYYYYYYYYk99kYYYYYYk99kYYYYYk9k
+k9kYbYYmYYnYYYk99kYYYYYYk99kYYrYYk9k
+k9kYbYYmYYnYYYk99kYYYYYYk99kYYrYYk9k
+k9kYYYYYYYYYYYk99kYYYYYYk99kYYYYYk9k
+k9kYlYYzYYRYYYk99kYYYYYYk99kYYYYYk9k
+k9kYlYYzYYRYYYk99kYYkYYYk99kYYYYYk9k
+k9kYYYYYYYYYYYk99kYYYYYYk99kYYYYYk9k
+k9kkkkkkkkkkkkk99kYYYYYYk99kkkkkkk9k
+k9999999999999999kYYYYYYk9999999999k
+k9999999999999999kYYYYYYk9999999999k
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+end
+
+prop vending_machine 自动售货机 kind=floor_tall level=3 price=60
+kkkkkkkkkk
+k@@@@@@@@k
+k,R,b,n,k.
+k,R,b,n,kk
+k,,,,,,,k@
+k,m,l,z,k@
+k,m,l,z,kk
+k,,,,,,,k.
+k@@@@@@@@k
+kMMMMMMMMk
+kMkkkkkkMk
+kMMMMMMMMk
+kkkkkkkkkk
+end
+
+prop sidewalk 人行道
+66666666
+65555556
+65555556
+66666666
+end
+
+prop road 马路
+MMMMMMMM
+MMMMMMMM
+MMZZZZMM
+MMMMMMMM
+MMMMMMMM
+end
+
+prop trash_bin 垃圾桶 kind=ground_small level=1 price=5
+.kkkkkk.
+kllllllk
+.kLLLLk.
+.kLlLLk.
+.kLlLLk.
+.kLLLLk.
+..kkkk..
+end
+
+prop bus_stop 公交站台
+kkkkkkkkkkkkkkkkkkkkkkkk
+kbbbbbbbbbbbbbbbbbbbbbbk
+kkkkkkkkkkkkkkkkkkkkkkkk
+.M,,,,,,,,,,,,,,,,,,,,M.
+.M,,,,,,,,,,,,,,,,,,,,M.
+.M,,,,,,,,,,,,,,,,,,,,M.
+.M,,,,,,,,,,,,,,,,,,,,M.
+.M,,,,,,,,,,,,,,,,,,,,M.
+.M,,,,,,,,,,,,,,,,,,,,M.
+.M....................M.
+.M....................M.
+.MooooooooooooooooooooM.
+.M.o..............o...M.
+.M....................M.
+end
+
+prop puddle 水洼 kind=ground_small level=1 price=5
+..==++==..
+.=+++++++=
+..==++==..
+end
+
+prop space 星空
+00000000000000000000
+000000N0000000000000
+00000000000000000N00
+00N00000000000000000
+0000000000N000000000
+00000000000000000000
+0000000000000N000000
+0N000000000000000000
+00000000N00000000000
+00000000000000000000
+end
+
+prop moon_ground 月面
+65656565
+55555555
+55/55555
+5/0/5555
+55/55565
+55555555
+55555/55
+5555/0/5
+end
+
+prop earth 地球
+....kkkk....
+..kk++++kk..
+.k++GG++++k.
+.k+GGGG+++k.
+k++GGG+++GGk
+k+++G+++GGGk
+k++++++GGG+k
+k+GG+++++++k
+.k+GGG++++k.
+.k++GG+++Gk.
+..kk++++kk..
+....kkkk....
+end
+
+prop rocket 火箭 kind=floor_tall level=5 price=80
+.....kk.....
+....kRRk....
+...kRRRRk...
+...kZZZZk...
+..kZZZZZZk..
+..kZ,,,,Zk..
+..kZ,>>,Zk..
+..kZ,,,,Zk..
+..kZZZZZZk..
+..kZZZZZZk..
+..kZZRRZZk..
+..kZZZZZZk..
+.kkZZZZZZkk.
+kRkZZZZZZkRk
+kRRkZZZZkRRk
+kRRkkkkkkRRk
+kk..{}{}..kk
+....{{{{....
+.....{{.....
+end
+
+prop moon_flag 月面旗帜 kind=ground_small level=4 price=30
+SbbbbbbbZ
+SbZbZbbbZ
+SbbbbbbZZ
+SZZZZZZZZ
+S........
+S........
+S........
+S........
+SS.......
+end
+
+prop crater 陨石坑
+...555555...
+.55//////55.
+5//000000//5
+.55//////55.
+...555555...
+end
+
+prop satellite 人造卫星
+>>>>.kk.>>>>
+>>>>kMMk>>>>
+>>>>kMMk>>>>
+.....kk.....
+end
+
+prop water_bg 海水
+++++++++
++++=++++
+++++++++
+++++++?+
+++++++++
+?+++++++
++++++=++
+++++++++
+end
+
+prop water_deep 深海
+????????
+??+?????
+????????
+?????+??
+end
+
+prop light_rays 海面光线
+..==.......==........==.........==......==.......==.......==.........==.........
+...==.......==........==.........==......==.......==.......==.........==........
+....==.......==........==.........==......==.......==.......==.........==.......
+.....==.......==........==.........==......==.......==.......==.........==......
+......=........=.........=..........=.......=........=........=..........=......
+end
+
+prop seabed 海底沙
+&&&&&&&&
+&*&&&&&&
+&&&&*&&&
+&&&&&&&&
+end
+
+prop coral 珊瑚 kind=ground_small level=1 price=15
+.1...1..
+11..111.
+.1.1.1..
+.111.1.1
+..11111.
+...111..
+...111..
+end
+
+prop seaweed 海草 kind=ground_small level=1 price=5
+.L..
+.lL.
+..lL
+.lL.
+lL..
+.lL.
+..lL
+.lL.
+lL..
+.lL.
+end
+
+prop treasure_chest 宝箱 kind=ground_small level=3 price=40
+..kkkkkkkk..
+.kOOOOOOOOk.
+kOoOOOOOOoOk
+kkkkkYYkkkkk
+kOoOOYYOOoOk
+kOoOOOOOOoOk
+kkkkkkkkkkkk
+end
+
+prop fish_school 鱼群
+.........nn.n.......
+........nnnnn.......
+.........nn.n.......
+....................
+..RR.R..........11.1
+.RRRRR.........11111
+..RR.R..........11.1
+end
+
+prop bubbles 气泡
+..Z.
+.Z.Z
+..Z.
+....
+.Z..
+Z.Z.
+.Z..
+....
+..Z.
+end
+
+prop sea_rock 礁石
+....5555....
+..55666555..
+.5566655555.
+556555555555
+end
+
+prop barn 谷仓
+........JJiiJiiJ........
+.......JJiiJiiJiJ.......
+......JJiiJiiJiiJJ......
+.....JJiiJiiJiiJiiJ.....
+....JJiiJiiJiiJiiJiJ....
+...JJiiJiiJiiJiiJiiJJ...
+..JJiiJiiJiiJiiJiiJiiJ..
+.JJiiJiiJiiJiiJiiJiiJiJ.
+JJiiJiiJiiJiiJiiJiiJiiJJ
+JJJJJJJJJJJJJJJJJJJJJJJJ
+.ZZZZZZZZZZZZZZZZZZZZZZ.
+.ZiiiiiiiiZZZZiiiiiiiiZ.
+.ZiiiiiiiiYYYYiiiiiiiiZ.
+.ZiiiiiiiiYYYYiiiiiiiiZ.
+.ZiiiiiZZJJZZJJZZiiiiiZ.
+.ZiiiiiZJZJZZJZJZiiiiiZ.
+.ZiiiiiZJJZZZZJJZiiiiiZ.
+.ZiiiiiZJJJZZJJJZiiiiiZ.
+.ZiiiiiZJJJZZJJJZiiiiiZ.
+.ZiiiiiZJJZZZZJJZiiiiiZ.
+end
+
+prop crop_row 菜畦
+..l.....
+.lLl..l.
+.dLd.lLl
+DdDdDdLd
+dDdDdDdD
+DDDDDDDD
+end
+
+prop scarecrow 稻草人 kind=ground_small level=2 price=20
+....nnnn....
+...nOOOOn...
+..nnnnnnnn..
+....aEEa....
+....akka....
+..oooooooo..
+.nRRRRRRRRn.
+....RRRR....
+....RRRR....
+.....oo.....
+.....oo.....
+.....oo.....
+.....oo.....
+.....oo.....
+end
+
+prop well 水井
+...oooooooo...
+..oOOOOOOOOo..
+......S.......
+......S.......
+....kkSkk.....
+..55655655....
+.5655555565...
+.5CCCCCCCC5...
+.5565556555...
+end
+
+prop wheat 麦穗 kind=ground_small level=1 price=10
+.n..n..n
+nO.nO.nO
+nO.nO.nO
+.On.On.O
+.H.H..H.
+.H.H.H.H
+HIHIHIHH
+end
+
+prop maple_tree 枫树 kind=tree level=3 price=40
+.......~~~~.......
+.....~~^^^^~~.....
+....~^^^n^^^^~....
+...~^^nn^^^^^^~...
+..~^^^^^^^^n^^^~..
+..~^^^^^^^nn^^^~..
+.~^^n^^^^^^^^^^^~.
+.~^nn^^^^^^^^^^^~.
+.~^^^^^^^n^^^^^^~.
+~^^^^^^^nn^^^n^^^~
+~^^^^^^^^^^^^nn^^~
+~^^n^^^^^^^^^^^^^~
+.~^nn^^^^^^^n^^^~.
+.~~^^^^^^^^^^^^~~.
+..~~~^^^t^^^^~~~..
+....~~~~tT~~~~....
+........tT........
+........tT........
+........tT........
+........tT........
+.......ttTT.......
+......ttTTTT......
+end
+
+prop leaf_pile 落叶堆 kind=ground_small level=1 price=5
+...^~^...
+.^~^^~^~.
+^~^n^~^^~
+~^^~^^~^^
+end
+
+prop autumn_ground 秋叶草地
+GGGGGGGG
+GG^GGGGG
+GGGGGG~G
+GGGGGGGG
+G~GGG^GG
+GGGGGGGG
+GGG^GGGG
+GGGGGGGG
+end
+
+prop park_bench 公园长椅 kind=ground_small level=2 price=25
+kkkkkkkkkkkkkkkk
+koOoOoOoOoOoOoOk
+kkkkkkkkkkkkkkkk
+koOoOoOoOoOoOoOk
+kkkkkkkkkkkkkkkk
+.M............M.
+.M............M.
+MMM..........MMM
+end
+
+prop petals 樱花花瓣
+..;.............:...........;..........:..........;..............:.......;......
+.......:...;..............................;...........:................;........
+..................;.........:...........................;.........:.............
+....:........................;.......:.........;..............;..............:..
+end
+
+prop picnic_blanket 野餐垫
+.RZRZRZRZRZRZRZRZRZRZ.
+RZRZRZRZRZRZRZRZRZRZRZ
+ZRZRZRZRZRZRZRZRZRZRZR
+.ZRZRZRZRZRZRZRZRZRZR.
+end
+
+prop picnic_basket 野餐篮 kind=ground_small level=2 price=20
+...kkkkkk...
+..k......k..
+.k........k.
+kkkkkkkkkkkk
+kOoOoOoOoOok
+kRZRZRZRZRZk
+koOoOoOoOoOk
+.kkkkkkkkkk.
+end
+
+prop pond 小池塘
+....CCCCCCCC....
+..CCCCWCCCCCCC..
+.CCCCCCCCCCWCCC.
+CCCCCCCCCCCCCCCC
+.CClCCCCCCCClCC.
+..CCCCCCCCCCCC..
+....CCCCCCCC....
+end
+
+prop cave_wall 岩壁
+''`'''''
+''''`'''
+`'''''''
+'''`''''
+'`''''''
+'''''`''
+''''''`'
+`'''''''
+end
+
+prop stalactites 钟乳石
+))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+..`...`'```....'.``'.....`..................`.`'`............`....`..``'.``'....
+..`...`````....`.`'`.....`..................`.```............`....`..`'`.`'`....
+.......``'........`......`.....................`......................`...`.....
+.......`'`........`............................`......................`...`.....
+........`.......................................................................
+end
+
+prop cave_floor 岩地
+````````
+`)````)`
+````)```
+)```````
+```)````
+``````)`
+end
+
+prop ore_vein 矿脉
+.oo..n.
+oo.on.n
+.ooo.n.
+..o....
+end
+
+prop crystal 水晶簇 kind=ground_small level=4 price=35
+...[....
+..[_[...
+..[_[.].
+.][_[]_]
+.][_[]]]
+]_][]]_]
+]]][]]]]
+.``````.
+end
+
+prop torch 火把
+.{..
+{}{.
+{}}{
+.{{.
+.oo.
+.oo.
+.oo.
+.oo.
+.oo.
+end
+
+prop mine_support 木支架
+OOOOOOOOOOOOOOOOOOOOOOOO
+oooooooooooooooooooooooo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+oO....................Oo
+end
+
+prop rails 铁轨
+SSSSSSSS
+.o...o..
+oooooooo
+end
+
+prop minecart 矿车
+....noonn.....
+..ooYooonoo...
+kkkkkkkkkkkkkk
+k66666666666kk
+k65555555556k.
+k65555555556k.
+kkkkkkkkkkkkkk
+.k`k......k`k.
+..k........k..
+end
+
+prop glow_mushrooms 荧光蘑菇 kind=ground_small level=3 price=25
+..__......
+.____..__.
+__C__.____
+..o...C__C
+..o....o..
+``o````o``
+end
+
+prop street_lamp 路灯 kind=ground_small level=2 price=20
+.SSSS..
+S...ss.
+S..ssss
+S......
+S......
+S......
+S......
+S......
+S......
+S......
+S......
+S......
+S......
+S......
+S......
+S......
+S......
+S......
+S......
+SS.....
+SSS....
+end
+
+prop wallpaper_lilac 樱粉壁纸
+:;::::;:
+:;::::;:
+:;::::;:
+:;::::;:
+end
+
+prop office_wall 办公室墙
+xxxxxxxx
+xxxxxxxx
+xxxxxxxV
+xxxxxxxx
+end
+
+prop dark_wall 暗色墙
+00000000
+00000000
+000000|0
+00000000
+end
+
+prop kitchen_tiles 厨房瓷砖
+99999996
+99999996
+99999996
+66666666
+end
+
+prop brick_wall 砖墙
+iiiJiiiiiiiJ
+JJJJJJJJJJJJ
+iJiiiiiiJiii
+JJJJJJJJJJJJ
+end
+
+prop tile_floor 格子地砖
+99996666
+99996666
+99996666
+66669999
+66669999
+66669999
+end
+
+prop carpet_floor 地毯地面
+mmmmmmmm
+mmmmmmPm
+mmmmmmmm
+mPmmmmmm
+end
+
+prop bed 小床
+oo......................
+oOo.....................
+oOo.....................
+oOoZZZZZ................
+oOoZZZZZbbbbbbbbbbbbbbbb
+oOobbbbbbZbbbbZbbbbZbbbb
+oOobbbbbbbbbbbbbbbbbbbbb
+oOobbZbbbbbZbbbbbZbbbbbb
+ooooooooooooooooooooooob
+oo....................oo
+end
+
+prop nightstand 床头柜
+..ssss..
+.ssssss.
+.ssssss.
+...SS...
+...SS...
+oooooooo
+oOOOOOOo
+oOkkkkOo
+oOOOOOOo
+oOkkkkOo
+oOOOOOOo
+oo....oo
+end
+
+prop cubicle 工位隔板
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxX
+XxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxX
+XxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxX
+XxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxX
+XxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxX
+XxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxX
+XxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxX
+XxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxX
+XxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxX
+end
+
+prop monitor 显示器
+||||||||||||||
+|>>>>>>>>>>>>|
+|><<<<>>>>>>>|
+|>>>>>>><<<>>|
+|><<<>>>>>>>>|
+|>>>>>><<<<>>|
+|>>>>>>>>>>>>|
+||||||||||||||
+......||......
+....||||||....
+end
+
+prop sticky_notes 便利贴
+nn.22.11
+nn.22.11
+...nn...
+...nn...
+end
+
+prop counter 厨房台面
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+OOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+oooooooooooooooooooooooooooooooooooooooo
+oOOOOOOOOoOOOOOOOOoOOOOOOOOoOOOOOOOOOOOo
+oOOOOkOOOoOOOOkOOOoOOOOkOOOoOOOOOkOOOOOo
+oOOOOOOOOoOOOOOOOOoOOOOOOOOoOOOOOOOOOOOo
+oOOOOOOOOoOOOOOOOOoOOOOOOOOoOOOOOOOOOOOo
+oooooooooooooooooooooooooooooooooooooooo
+end
+
+prop stove_pot 炖锅
+...k..k...
+..kMMMMk..
+.kMMMMMMk.
+.kM6666Mk.
+.kMMMMMMk.
+..kkkkkk..
+.{{.{{.{{.
+end
+
+prop cafe_counter 咖啡吧台
+....kkkkkkk.................
+....kMMMMMk.................
+....kM@@@Mk.....kkkk.kkkk...
+....kMMMMMk....kZZZk.kZZZk..
+kkkkkkkkkkkkkkkkkkkkkkkkkkkk
+oOOOOOOOOOOOOOOOOOOOOOOOOOOo
+oOooooooooooooooooooooooooOo
+oOoOOOOOOOOOOOOOOOOOOOOOOoOo
+oOoOOOOOOOOOOOOOOOOOOOOOOoOo
+oOooooooooooooooooooooooooOo
+oOOOOOOOOOOOOOOOOOOOOOOOOOOo
+end
+
+prop tv 电视 kind=wall level=3 price=50
+kkkkkkkkkkkk
+k>>>>>>>>>>k
+k>>><<>>>>>k
+k>><<<<>>>>k
+k>>>>>>>>>>k
+kkkkkkkkkkkk
+....kkkk....
+end
+
+prop neon_heart 霓虹爱心 kind=wall level=4 price=45
+.!!...!!.
+!..!.!..!
+!...!...!
+.!.....!.
+..!...!..
+...!.!...
+....!....
+end
+
+prop photo_wall 照片墙 kind=wall level=2 price=30
+kkkkk.kkkkkk
+kqqqk.kjjjjk
+kqjqk.kjnjjk
+kkkkk.kjjjjk
+......kkkkkk
+.kkkkkk.kkkk
+.k1111k.kqqk
+.k1Z11k.kqqk
+.kkkkkk.kkkk
+end
+
+prop guitar_wall 壁挂吉他 kind=wall level=5 price=55
+....kk....
+....kk....
+....oo....
+....oo....
+....oo....
+...kOOk...
+..kOOOOk..
+..kOkkOk..
+..kOOOOk..
+.kOOOOOOk.
+.kOOkkOOk.
+.kOOOOOOk.
+..kkkkkk..
+end
+
+prop dartboard 飞镖盘 kind=wall level=2 price=25
+..kkkkk..
+.kRZRZRk.
+kRZRZRZRk
+kZRZnZRZk
+kRZRZRZRk
+.kRZRZRk.
+..kkkkk..
+end
+
+prop round_mirror 圆镜 kind=wall level=3 price=35
+..kkkkk..
+.kOOOOOk.
+kO,,,,,Ok
+kO,Z,,,Ok
+kO,,Z,,Ok
+kO,,,,,Ok
+.kOOOOOk.
+..kkkkk..
+end
+
+prop whiteboard 白板 kind=wall level=2 price=30
+kkkkkkkkkkkkkk
+k99999999999Mk
+k9bb9RRR9999Mk
+k999999bbb99Mk
+k9RR99999999Mk
+k99999bb9RR9Mk
+kkkkkkkkkkkkkk
+.M..........M.
+end
+
+prop chalk_menu 黑板菜单 kind=wall level=2 price=25
+oooooooooooo
+oMMMMMMMMMMo
+oMZZMZZZMMMo
+oMMMMMMMMMMo
+oMZZZMZZMMMo
+oMMMMMMMMMMo
+oMZZMMZZZMMo
+oooooooooooo
+end
+
+prop disco_ball 迪斯科球 kind=ceiling level=5 price=60
+...S...
+...S...
+..kkk..
+.kZ6Zk.
+k6Z6Z6k
+kZ6Z6Zk
+.k6Z6k.
+..kkk..
+end
+
+prop ceiling_fan 吊扇 kind=ceiling level=2 price=30
+.......SS.......
+.......SS.......
+oooooookkoooooo.
+......kssk......
+end
+
+prop chandelier 水晶吊灯 kind=ceiling level=6 price=80
+.......SS.......
+.......SS.......
+..yy..ySSy..yy..
+.YyyYYYYYYYYyyY.
+..Y..Y.YY.Y..Y..
+..y..y.yy.y..y..
+end
+
+prop moon_lamp 月亮灯 kind=ceiling level=3 price=40
+...S...
+...S...
+..NNN..
+.NNNNN.
+.NNKNN.
+.NNNNN.
+..NNN..
+end
+
+prop pendant_lamps 吊灯组 kind=ceiling level=3 price=45
+.....S.........S.........S.....
+.....S.........S.........S.....
+.....S.........S.........S.....
+....kkk.......kkk.......kkk....
+...kMMMk.....kMMMk.....kMMMk...
+...kyyyk.....kyyyk.....kyyyk...
+end
+
+prop rgb_strip RGB灯带 kind=ceiling level=4 price=50
+!!!!@@@@<<<<>>>>!!!!@@@@<<<<>>>>!!!!@@@@<<<<>>>>!!!!@@@@<<<<>>>>!!!!@@@@<<<<>>>>
+................................................................................
+end
+
+prop hanging_pans 厨具挂架 kind=ceiling level=2 price=25
+SSSSSSSSSSSSSSSSSS
+..S.....S.....S...
+..k....kMk....k...
+.kMk..kMMMk..kMk..
+.kMk..kMMMk..kMk..
+..k....kkk....k...
+end
+
+prop arcade 街机 kind=floor_tall level=5 price=90
+kkkkkkkkkk
+k!!!!!!!!k
+kkkkkkkkkk
+k|>>>>>>|k
+k|><<>>>|k
+k|>>>>>>|k
+k||||||||k
+kM!MMM@MMk
+kMMMMMMMMk
+.kMMMMMMk.
+.kMMMMMMk.
+.kMMMMMMk.
+.kMMMMMMk.
+.kkkkkkkk.
+end
+
+prop fridge 冰箱 kind=floor_tall level=2 price=50
+kkkkkkkkkk
+k99999999k
+k99999996k
+k9999999Mk
+k99999996k
+kkkkkkkkkk
+k99999999k
+k9999999Mk
+k9999999Mk
+k99999996k
+k99999996k
+k99999996k
+kkkkkkkkkk
+.kk....kk.
+end
+
+prop cat_tree 猫爬架 kind=floor_tall level=3 price=45
+.kkkkkkkk..
+kOOOOOOOOk.
+.kkkkkkkk..
+....dd.....
+....dd.....
+....dd.....
+..kkkkkkk..
+.kRRRRRRRk.
+..kkkkkkk..
+....dd.....
+....dd.....
+....dd.....
+..kkkkkkkk.
+.kOOOOOOOOk
+kkkkkkkkkkk
+end
+
+prop coat_rack 衣帽架 kind=floor_tall level=2 price=25
+.k.....k.
+..k...k..
+...kSk...
+...RSR...
+..RRSRR..
+..RRSRR..
+....S....
+....S....
+....S....
+....S....
+....S....
+....S....
+....S....
+....S....
+...SSS...
+..SSSSS..
+end
+
+prop standing_mirror 穿衣镜 kind=floor_tall level=3 price=40
+.kkkkkk.
+kO,,,,Ok
+kO,Z,,Ok
+kO,,Z,Ok
+kO,,,,Ok
+kO,,,,Ok
+kO,,Z,Ok
+kO,,,,Ok
+kO,,,,Ok
+kO,,,,Ok
+.kkkkkk.
+.o....o.
+oo....oo
+end
+
+prop water_cooler 饮水机 kind=floor_tall level=2 price=30
+..kkkk..
+.k====k.
+.k====k.
+.k====k.
+..kkkk..
+.kZZZZk.
+.kZbRZk.
+.kZZZZk.
+.kZZZZk.
+.kZZZZk.
+.kZZZZk.
+.kkkkkk.
+end
+
+prop filing_cabinet 文件柜 kind=floor_tall level=1 price=20
+kkkkkkkk
+k666666k
+k66kk66k
+k666666k
+kkkkkkkk
+k666666k
+k66kk66k
+k666666k
+kkkkkkkk
+k666666k
+k66kk66k
+k666666k
+kkkkkkkk
+end
+
+prop big_speaker 落地音箱 kind=floor_tall level=4 price=50
+kkkkkkkk
+k||||||k
+k|kkkk|k
+k|k66k|k
+k|kkkk|k
+k||||||k
+k|kkkk|k
+k|k66k|k
+k|k66k|k
+k|kkkk|k
+k||||||k
+kkkkkkkk
+end
+
+prop potted_palm 散尾葵 kind=floor_tall level=2 price=35
+.l.....l..
+ll.l.l.ll.
+.lLl.lLl..
+..lLlLl.l.
+.l.lLLlLl.
+ll..lL..ll
+.....L....
+.....L....
+.....L....
+...pppp...
+...PPPP...
+....pp....
+....pp....
+end
+
+prop game_console 游戏机 kind=floor_small level=2 price=30
+kkkkkkkkk
+kMMMMMMMk
+kM<MM>!Mk
+kkkkkkkkk
+end
+
+prop laptop 笔记本电脑 kind=floor_small level=2 price=35
+.kkkkkkkk.
+.k>>>>>>k.
+.k><<>>>k.
+.k>>>>>>k.
+kkkkkkkkkk
+k66666666k
+end
+
+prop beanbag 懒人沙发 kind=floor_small level=2 price=30
+...kkkkk....
+..kRRRRRkk..
+.kRRZRRRRRk.
+kRRRRRRRRRRk
+kRRRRRRRRRRk
+.kkkkkkkkkk.
+end
+
+prop record_player 唱片机 kind=floor_small level=4 price=45
+kkkkkkkkkk
+koooooooSk
+ko|||||oSk
+ko|kk||oSk
+ko|||||ook
+koooooooOk
+kkkkkkkkkk
+end
+
+prop delivery_boxes 快递箱 kind=floor_small level=1 price=5
+.kkkkkk...
+.kddddk...
+.kdDDdk...
+kkkkkkkkk.
+kddddkdddk
+kdDDdkdDdk
+kddddkdddk
+kkkkkkkkkk
+end
+
+prop fish_bowl 金鱼缸 kind=floor_small level=3 price=35
+..kkkkk..
+.k,,,,,k.
+k,,,,,,,k
+k,,7,,,,k
+k,777,,,k
+k,,7,,l,k
+k,,,,,l,k
+.kkkkkkk.
+end
+
+prop slippers 拖鞋 kind=floor_small level=1 price=5
+.mmm..mmm.
+mmZmmmmZmm
+.mmm..mmm.
+end
+
+prop succulent 多肉 kind=floor_small level=1 price=10
+..l.l..
+.lLlLl.
+lLlLlLl
+.ppppp.
+.PPPPP.
+..ppp..
+end
+
+prop retro_radio 复古收音机 kind=floor_small level=3 price=30
+.......S.
+......S..
+kkkkkkkkk
+koooooook
+ko|||oYok
+ko|||oook
+koooooook
+kkkkkkkkk
+end
+
+prop rainbow_rug 彩虹地毯 kind=rug level=4 price=50
+...RRRRRRRRRRRRRRRRRRRRRRRRRR...
+.RnnnnnnnnnnnnnnnnnnnnnnnnnnnnR.
+RnGGGGGGGGGGGGGGGGGGGGGGGGGGGGnR
+.RnbbbbbbbbbbbbbbbbbbbbbbbbbbnR.
+...mmmmmmmmmmmmmmmmmmmmmmmmmm...
+end
+
+prop tatami 榻榻米 kind=rug level=3 price=40
+JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+JIIGIIIIGIIIIGIIIIGIIIIGIIIIGIIJ
+JIIGIIIIGIIIIGIIIIGIIIIGIIIIGIIJ
+JIIGIIIIGIIIIGIIIIGIIIIGIIIIGIIJ
+JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+end
+
+prop star_rug 星星地毯 kind=rug level=5 price=45
+...bbbbbbbbbbbbbbbbbbbbbbbbbb...
+.bbbbbnbbbbbbbbbbbbnbbbbbbbbbbb.
+bbbbnnnbbbbbnbbbbbnnnbbbbbnbbbbb
+.bbbbnbbbbbbbbbbbbbnbbbbbbbbbbb.
+...bbbbbbbbbbbbbbbbbbbbbbbbbb...
+end
+
+prop fairy_lights 星星灯串 kind=garland level=2 price=25
+e.............................e
+.eyy.....yy.....yy.....yy....e.
+..ee.eee..eeeee..eeeee..eeeee..
+...y.....y.....y.....y.....y...
+end
+
+prop wind_chime 风铃 kind=garland level=2 price=20
+.......S.......
+......kkk......
+.....k,,,k.....
+......kkk......
+.......S.......
+......,R,......
+.......R.......
+end
+
+prop red_lanterns 红灯笼 kind=garland level=4 price=40
+eeeeeeeeeeeeeeeeeeeeeeeeeeee
+....e..........e.........e..
+...rrr........rrr.......rrr.
+..rrnrr......rrnrr.....rrnrr
+..rrrrr......rrrrr.....rrrrr
+...rrr........rrr.......rrr.
+....y..........y.........y..
+end
+
+prop bamboo 竹子 kind=tree level=3 price=35
+..L...l.....
+.lLl.lL..l..
+..l..lLlLl..
+..Il.Il..l..
+..Il.Il..I..
+..II.II.lI..
+..Il.Il..I..
+..II.II..I..
+..Il.Il..I..
+..II.II..I..
+..Il.Il..I..
+..II.II..I..
+..Il.Il..I..
+..II.II..I..
+..Il.Il..I..
+..II.II..I..
+.GHGGHGGGHG.
+end
+
+prop garden_gnome 花园小矮人 kind=ground_small level=3 price=25
+...R...
+..RRR..
+.RRRRR.
+..aEa..
+.ZZZZZ.
+.bbbbb.
+.bbbbb.
+.oo.oo.
+end
+
+prop mailbox 信箱 kind=ground_small level=2 price=20
+.kkkkkk.
+kRRRRRRk
+kRRRRRRk
+kkkkkkkk
+...o....
+...o....
+...o....
+..ooo...
+end
+
+prop flower_pot 花盆 kind=ground_small level=1 price=10
+.1.2.1.
+1213121
+.H.H.H.
+ppppppp
+.PPPPP.
+end
+
+prop bicycle 自行车 kind=ground_small level=3 price=40
+.......kk.....
+.....kkR......
+..kk..R.R.kk..
+.k..kRR.RRk.k.
+k..k.R.k..R..k
+k.kk...k...k.k
+.k..k...k..kk.
+..kk.....kk...
+end
+
+scene beach 海边
+sky
+place sun 10 3 back only=dawn,day,dusk
+place moon 10 3 back only=night
+place cloud 40 5 back
+place seagull 28 9 back only=dawn,day,dusk
+place seagull 52 6 back only=dawn,day,dusk
+tile sea 0 22 80 9 back
+tile foam 0 31 80 2 back
+tile sand 0 33 80 12 back
+slot bch_tree 海边树 tree 68 33 bottom back default=palm
+place umbrella 4 16 back
+place beach_towel 2 33 back
+pet 32 26 crop=3
+slot bch_a 沙滩左 ground_small 12 44 bottom front default=crab
+slot bch_b 沙滩中 ground_small 24 44 bottom front default=shell
+slot bch_c 沙滩右 ground_small 60 44 bottom front default=sandcastle
+slot bch_d 沙滩远 ground_small 74 44 bottom front default=starfish
+end
+
+scene camp 森林营地
+sky
+place moon 8 3 back only=night
+place sun 8 3 back only=dawn,day,dusk
+place cloud 50 4 back
+place hills 0 20 back
+place pine_tree 58 9 back
+place pine_tree -4 11 back
+place pine_tree 70 12 back
+place tent 48 16 back
+slot camp_tree 营地树 tree 14 33 bottom back default=pine_tree
+tile grass_edge 0 31 80 3 back
+tile forest_floor 0 34 80 11 back
+place dirt_patch 26 39 back
+pet 32 26 crop=3
+slot camp_a 篝火 ground_small 20 42 bottom front default=campfire
+slot camp_b 营地左 ground_small 6 42 bottom front default=log_seat
+slot camp_c 营地右 ground_small 52 44 bottom front default=lantern_pole
+slot camp_d 营地远 ground_small 72 44 bottom front default=mushrooms
+end
+
+scene snow 雪山
+sky
+place sun 62 3 back only=dawn,day,dusk
+place moon 62 3 back only=night
+place cloud 20 4 back
+place mountains_snow 0 16 back
+tile snow_edge 0 30 80 3 back
+tile snow_ground 0 33 80 12 back
+place snowy_pine -2 12 back
+slot snow_tree 雪松 tree 66 33 bottom back default=snowy_pine
+pet 32 26 crop=3
+slot snow_a 雪地左 ground_small 14 44 bottom front default=snowman
+slot snow_b 雪地右 ground_small 58 44 bottom front default=sled
+end
+
+scene desert 沙漠
+sky
+place sun 62 3 back only=dawn,day,dusk
+place moon 62 3 back only=night
+place pyramid_far 46 17 back
+place dunes_far 0 24 back
+tile desert_ground 0 30 80 15 back
+slot des_tree 仙人掌 tree 10 33 bottom back default=saguaro
+place oasis 58 27 back
+pet 32 26 crop=3
+slot des_a 沙地左 ground_small 22 44 bottom front default=tumbleweed
+slot des_b 沙地右 ground_small 70 44 bottom front default=tumbleweed
+end
+
+scene rooftop 城市天台
+sky
+place moon 66 2 back only=night
+place sun 66 2 back only=dawn,day,dusk
+place skyline 0 12 back
+tile railing 0 27 80 5 back
+tile roof_floor 0 32 80 13 back
+place water_tower 62 18 back
+slot roof_garland 晾衣绳 garland 22 13 top back default=laundry_line
+pet 32 26 crop=3
+slot roof_a 天台左 ground_small 10 44 bottom front default=ac_unit
+slot roof_b 天台中 ground_small 54 44 bottom front default=satellite_dish
+slot roof_c 天台右 ground_small 70 44 bottom front default=flower_pot
+end
+
+scene night_street 深夜便利店
+sky
+place moon 10 2 back only=night
+place sun 10 2 back only=dawn,day,dusk
+place skyline 0 10 back
+place store_front 42 12 back
+tile sidewalk 0 31 80 4 back
+tile road 0 35 80 10 back
+place street_lamp 4 10 back
+slot street_tall 店门口 floor_tall 34 31 bottom back default=vending_machine
+pet 32 26 crop=3
+slot street_a 路边 ground_small 18 44 bottom front default=trash_bin
+slot street_b 水洼 ground_small 60 44 bottom front default=puddle
+end
+
+scene bus_stop 雨天车站
+sky
+place moon 70 2 back only=night
+place cloud 8 3 back
+place cloud 50 6 back
+place skyline 0 12 back
+tile sidewalk 0 31 80 4 back
+tile road 0 35 80 10 back
+place bus_stop 50 17 back
+pet 32 26 crop=3
+slot bus_a 站台 ground_small 12 44 bottom front default=puddle
+slot bus_b 路边 ground_small 70 44 bottom front default=mailbox
+end
+
+scene moon 月球基地
+tile space 0 0 80 30 back
+place earth 60 4 back
+place satellite 18 6 back
+tile moon_ground 0 30 80 15 back
+place crater 6 34 back
+place crater 52 39 back
+slot moon_tall 发射台 floor_tall 70 38 bottom back default=rocket
+pet 32 26 crop=3
+slot moon_a 月面 ground_small 16 44 bottom front default=moon_flag
+end
+
+scene underwater 海底
+tile water_bg 0 0 80 45 back
+tile water_deep 0 33 80 4 back
+place light_rays 0 0 back
+tile seabed 0 37 80 8 back
+place fish_school 52 8 back
+place sea_rock 4 33 back
+place bubbles 70 12 back
+place bubbles 12 16 back
+pet 32 26 crop=3
+slot sea_a 海底左 ground_small 16 44 bottom front default=coral
+slot sea_b 海底中 ground_small 26 44 bottom front default=seaweed
+slot sea_c 海底右 ground_small 60 44 bottom front default=treasure_chest
+slot sea_d 海底远 ground_small 72 44 bottom front default=seaweed
+end
+
+scene farm 小农场
+sky
+place sun 6 3 back only=dawn,day,dusk
+place moon 6 3 back only=night
+place cloud 30 4 back
+place cloud 64 8 back
+place hills 0 20 back
+place barn 54 12 back
+tile fence 0 26 52 7 back
+place well 40 23 back
+tile grass_edge 0 32 80 3 back
+tile grass 0 35 80 10 back
+tile crop_row 0 35 28 6 back
+slot farm_a 稻草人 ground_small 14 36 bottom back default=scarecrow
+pet 32 26 crop=3
+slot farm_b 田边 ground_small 58 44 bottom front default=pumpkin
+slot farm_c 田角 ground_small 72 44 bottom front default=wheat
+slot farm_d 田头 ground_small 4 44 bottom front default=wheat
+end
+
+scene autumn 秋日枫林
+sky
+place sun 62 3 back only=dawn,day,dusk
+place moon 62 3 back only=night
+place cloud 30 5 back
+place hills 0 20 back
+tile autumn_ground 0 32 80 13 back
+place dirt_patch 25 39 back
+slot aut_tree 枫树 tree 10 34 bottom back default=maple_tree
+slot aut_tree2 远处枫树 tree 68 33 bottom back default=maple_tree
+slot aut_bench 长椅 ground_small 54 36 bottom back default=park_bench
+pet 32 26 crop=3
+slot aut_a 落叶 ground_small 22 44 bottom front default=leaf_pile
+slot aut_b 落叶右 ground_small 74 44 bottom front default=leaf_pile
+end
+
+scene sakura 樱花公园
+sky
+place sun 40 3 back only=dawn,day,dusk
+place moon 40 3 back only=night
+place hills 0 20 back
+tile grass_edge 0 32 80 3 back
+tile grass 0 35 80 10 back
+place pond 52 36 back
+slot sak_tree 樱花树 tree 12 34 bottom back default=cherry_tree
+slot sak_tree2 樱花树右 tree 70 34 bottom back default=cherry_tree
+place petals 0 6 back
+slot sak_lamp 路灯 ground_small 48 33 bottom back default=street_lamp
+pet 32 26 crop=3
+slot sak_a 草地左 ground_small 22 44 bottom front default=flowers
+slot sak_b 草地右 ground_small 64 44 bottom front default=flowers
+end
+
+scene picnic 野餐草地
+sky
+place sun 8 3 back only=dawn,day,dusk
+place moon 8 3 back only=night
+place cloud 40 6 back
+place hills 0 20 back
+tile grass_edge 0 32 80 3 back
+tile grass 0 35 80 10 back
+place picnic_blanket 20 37 back
+slot pic_tree 大树 tree 68 34 bottom back default=apple_tree
+slot pic_garland 天上 garland 30 2 top back default=kite
+pet 32 26 crop=3
+slot pic_a 野餐篮 ground_small 56 44 bottom front default=picnic_basket
+slot pic_b 草地 ground_small 10 44 bottom front default=flower_pot
+end
+
+scene cave 矿洞
+tile cave_wall 0 0 80 34 back
+place stalactites 0 0 back
+place ore_vein 18 10 back
+place ore_vein 46 6 back
+place ore_vein 64 22 back
+place ore_vein 26 22 back
+place mine_support 0 8 back
+place mine_support 56 8 back
+place torch 4 14 back
+place torch 72 14 back
+tile cave_floor 0 34 80 11 back
+tile rails 0 36 80 3 back
+place minecart 46 28 back
+pet 32 26 crop=3
+slot cave_a 水晶 ground_small 10 44 bottom front default=crystal
+slot cave_b 荧光蘑菇 ground_small 70 44 bottom front default=glow_mushrooms
+end
+
+scene bedroom 卧室
+tile wallpaper_lilac 0 0 80 28 back
+tile wainscot 0 28 80 4 back
+tile floor 0 32 80 13 back
+place window 6 6 back
+place bed 54 27 back
+place nightstand 44 25 back
+slot bed_wall 墙面 wall 34 12 center back default=photo_wall
+slot bed_ceiling 吊饰 ceiling 40 0 top back default=moon_lamp
+slot bed_rug 地毯 rug 40 43 bottom back default=star_rug
+pet 32 26 crop=0
+slot bed_a 前景左 floor_small 8 45 bottom front default=slippers
+slot bed_b 前景右 floor_small 64 44 bottom front default=beanbag
+end
+
+scene office 打工工位
+tile office_wall 0 0 80 30 back
+tile tile_floor 0 30 80 15 back
+place cubicle 16 14 back
+place sticky_notes 22 17 back
+place monitor 50 16 back
+slot off_wall 墙面 wall 10 9 center back default=whiteboard
+slot off_wall2 墙面右 wall 70 8 center back default=wall_clock
+slot off_ceiling 吊饰 ceiling 40 0 top back default=ceiling_fan
+slot off_tall 立式 floor_tall 74 43 bottom back default=water_cooler
+slot off_tall2 立式左 floor_tall 8 43 bottom back default=filing_cabinet
+pet 32 26 crop=0
+slot off_a 桌边 floor_small 62 44 bottom front default=delivery_boxes
+end
+
+scene gaming 电竞房
+tile dark_wall 0 0 80 30 back
+tile carpet_floor 0 30 80 15 back
+place monitor 48 17 back
+slot gam_ceiling 灯带 ceiling 40 0 top back default=rgb_strip
+slot gam_wall 墙面 wall 16 10 center back default=neon_heart
+slot gam_wall2 墙面右 wall 30 9 center back default=tv
+slot gam_tall 立式 floor_tall 72 43 bottom back default=arcade
+slot gam_rug 地毯 rug 40 43 bottom back default=rainbow_rug
+pet 32 26 crop=0
+slot gam_a 前景左 floor_small 10 44 bottom front default=game_console
+slot gam_b 前景右 floor_small 62 44 bottom front default=beanbag
+end
+
+scene kitchen 厨房
+tile kitchen_tiles 0 0 80 30 back
+tile tile_floor 0 30 80 15 back
+place window 6 4 back
+place counter 40 22 back
+place stove_pot 50 15 back
+slot kit_ceiling 厨具 ceiling 64 0 top back default=hanging_pans
+slot kit_wall 墙饰 wall 30 9 center back default=wall_clock
+slot kit_tall 冰箱 floor_tall 12 40 bottom back default=fridge
+pet 32 26 crop=0
+slot kit_a 前景 floor_small 66 44 bottom front default=succulent
+end
+
+scene cafe 咖啡馆
+tile brick_wall 0 0 80 30 back
+tile floor 0 30 80 15 back
+place cafe_counter 48 19 back
+slot cafe_ceiling 吊灯 ceiling 40 0 top back default=pendant_lamps
+slot cafe_wall 黑板 wall 18 10 center back default=chalk_menu
+slot cafe_tall 绿植 floor_tall 6 43 bottom back default=potted_palm
+pet 32 26 crop=0
+slot cafe_a 前景 floor_small 66 44 bottom front default=record_player
 end

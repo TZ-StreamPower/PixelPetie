@@ -61,13 +61,15 @@ struct PetState {
 
   // Wardrobe
   Outfit outfit{};
-  uint32_t ownedSkins = 0;        // bit per SkinId
+  uint32_t ownedSkins = 0;        // bit per SkinId (0-31)
+  uint32_t ownedSkinsHi = 0;      // bit per SkinId (32-63)
   uint32_t ownedAccessories = 0;  // bit per OverlayId
 
   // Home
   uint8_t homeScene = 0;  // scenes::SceneId
   uint8_t decor[kDecorSlots] = {};  // per scenes::SlotId: DecorId or kNoDecor (filled on hatch)
-  uint32_t ownedDecorLo = 0, ownedDecorHi = 0;  // bit per DecorId
+  uint32_t ownedDecorLo = 0, ownedDecorHi = 0;  // bit per DecorId (0-63)
+  uint32_t ownedDecor2 = 0, ownedDecor3 = 0;    // bit per DecorId (64-127)
 
   uint32_t achievements = 0;  // bit per AchievementId
 
@@ -94,12 +96,30 @@ inline uint32_t ageDays(const PetState& s, uint32_t nowUnix) {
   return nowUnix > s.bornAt ? (nowUnix - s.bornAt) / 86400u : 0u;
 }
 
+static_assert(static_cast<int>(sprites::SkinId::Count) <= 64, "ownedSkins holds 64 bits");
+static_assert(static_cast<int>(scenes::DecorId::Count) <= 128, "ownedDecor holds 128 bits");
+static_assert(static_cast<int>(sprites::OverlayId::Count) <= 32, "ownedAccessories holds 32 bits");
+
+inline uint32_t* decorWord(PetState& s, uint32_t i) {
+  uint32_t* w[] = {&s.ownedDecorLo, &s.ownedDecorHi, &s.ownedDecor2, &s.ownedDecor3};
+  return w[(i / 32) & 3];
+}
+inline uint32_t decorWord(const PetState& s, uint32_t i) {
+  const uint32_t w[] = {s.ownedDecorLo, s.ownedDecorHi, s.ownedDecor2, s.ownedDecor3};
+  return w[(i / 32) & 3];
+}
 inline bool ownsDecor(const PetState& s, scenes::DecorId id) {
   const auto i = static_cast<uint32_t>(id);
-  return i < 32 ? (s.ownedDecorLo >> i) & 1u : (s.ownedDecorHi >> (i - 32)) & 1u;
+  return (decorWord(s, i) >> (i % 32)) & 1u;
 }
+inline void setDecorOwned(PetState& s, uint32_t i) { *decorWord(s, i) |= 1u << (i % 32); }
 inline bool ownsSkin(const PetState& s, sprites::SkinId id) {
-  return (s.ownedSkins >> static_cast<uint32_t>(id)) & 1u;
+  const auto i = static_cast<uint32_t>(id);
+  return i < 32 ? (s.ownedSkins >> i) & 1u : (s.ownedSkinsHi >> (i - 32)) & 1u;
+}
+inline void setSkinOwned(PetState& s, uint32_t i) {
+  if (i < 32) s.ownedSkins |= 1u << i;
+  else s.ownedSkinsHi |= 1u << (i - 32);
 }
 inline bool ownsAccessory(const PetState& s, sprites::OverlayId id) {
   return (s.ownedAccessories >> static_cast<uint32_t>(id)) & 1u;

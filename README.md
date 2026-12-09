@@ -52,7 +52,7 @@ ctest --test-dir build          # 运行核心单元测试
 
 Linux 需先安装 SDL3 的 X11/Wayland 开发依赖（见 [SDL README-linux](https://wiki.libsdl.org/SDL3/README-linux#build-dependencies)）。只想跑核心测试可加 `-DPIXELPETIE_BUILD_DESKTOP=OFF`。
 
-操作：拖动宠物移动窗口；单击宠物 = 摸摸；`F` 喂食、`P` 专注 25 分钟、`S` 换皮肤、`A` 换配饰、`H` 显示/隐藏状态栏、`Esc` 退出；托盘菜单提供同样的功能。
+操作：拖动宠物移动窗口；单击宠物 = 摸摸；`F` 喂食、`P` 专注 25 分钟、`S` 换皮肤/物种、`E` 播放下一个表情、`A` 换配饰、`H` 显示/隐藏状态栏、`Esc` 退出；托盘菜单提供同样的功能。当前是测试构建（`-DPIXELPETIE_TEST_MODE=ON`，默认开）：金币无限、全部解锁。
 macOS 首次运行需在「系统设置 › 隐私与安全性 › 输入监控」中允许，才能在后台响应键盘。
 
 ### CoreS3 固件
@@ -63,7 +63,7 @@ cd firmware/cores3
 pio run -t upload && pio device monitor
 ```
 
-底部菜单栏：**家**（场景；单击宠物=开心，连点=爱心，长按=摸摸；右上角切换室内/户外与光照）/ **喂食**（单击喂、长按买）/ **专注**（番茄钟）/ **装扮**（皮肤、头/脸/颈/背配饰、家居装饰）/ **成就**。光照默认按本地时间（`main.cpp` 中 `kTzOffsetHours`，默认 UTC+8）自动变化，天气每天随机。通过 USB 串口还可以让它跟随电脑输入、预览光照与天气，见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#串口桥接协议)。
+底部菜单栏：**家**（场景；单击宠物=开心，连点会逐级变成喜欢/生气/晕乎/暴走，长按=摸摸；右上角「换场景」打开 21 个场景的选择器）/ **互动**（18 种表情一键播放）/ **喂食**（单击喂、长按买）/ **专注**（番茄钟）/ **装扮**（皮肤、头/脸/颈/背配饰、家居装饰）/ **成就**。光照默认按本地时间（`main.cpp` 中 `kTzOffsetHours`，默认 UTC+8）自动变化，天气每天随机。通过 USB 串口还可以让它跟随电脑输入、预览光照与天气，见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#串口桥接协议)。
 
 ### 修改像素素材
 

@@ -50,11 +50,14 @@ const Field kFields[] = {
     PP_FIELD("skin", outfit.skin, U8),
     PP_ARRAY("outfit", outfit.slots, kOutfitSlots),
     PP_FIELD("ownedSkins", ownedSkins, U32),
+    PP_FIELD("ownedSkinsHi", ownedSkinsHi, U32),
     PP_FIELD("ownedAccessories", ownedAccessories, U32),
     PP_FIELD("homeScene", homeScene, U8),
     PP_ARRAY("decor", decor, kDecorSlots),
     PP_FIELD("ownedDecorLo", ownedDecorLo, U32),
     PP_FIELD("ownedDecorHi", ownedDecorHi, U32),
+    PP_FIELD("ownedDecor2", ownedDecor2, U32),
+    PP_FIELD("ownedDecor3", ownedDecor3, U32),
     PP_FIELD("achievements", achievements, U32),
     PP_FIELD("focusLengthMin", focusLengthMin, U8),
     PP_FIELD("shortBreakMin", shortBreakMin, U8),
@@ -131,6 +134,8 @@ size_t encodeSave(const PetState& s, char* buf, size_t size) {
 bool decodeSave(const char* text, PetState& out) {
   if (!text) return false;
   PetState s{};
+  // Slots added by newer scenes keep their defaults when an older save is read.
+  applyStarterDefaults(s);
   bool any = false, hasDecor = false;
   const char* line = text;
   while (*line) {
@@ -174,14 +179,16 @@ bool decodeSave(const char* text, PetState& out) {
   if (!any) return false;
 
   // Sanitise / migrate.
-  if (!hasDecor) applyStarterDefaults(s);  // v1 saves had no decor
+  (void)hasDecor;
   s.ownedSkins |= 1u;
   s.ownedAccessories |= 1u;
   if (s.outfit.skin >= sprites::SkinId::Count) s.outfit.skin = sprites::SkinId::Mochi;
   for (auto& o : s.outfit.slots)
     if (o >= sprites::OverlayId::Count) o = sprites::OverlayId::None;
   for (int i = 0; i < kDecorSlots; ++i)
-    if (s.decor[i] != scenes::kNoDecor && s.decor[i] >= static_cast<uint8_t>(scenes::DecorId::Count))
+    if (s.decor[i] != scenes::kNoDecor &&
+        (s.decor[i] >= static_cast<uint8_t>(scenes::DecorId::Count) ||
+         scenes::kDecor[s.decor[i]].kind != scenes::kSlots[i].kind))
       s.decor[i] = scenes::kSlots[i].defaultDecor;
   if (s.homeScene >= static_cast<uint8_t>(scenes::SceneId::Count)) s.homeScene = 0;
   if (s.level < 1) s.level = 1;

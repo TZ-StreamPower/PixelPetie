@@ -127,9 +127,39 @@ bool writeDecorSheet(const char* path) {
   return img.writePng(path);
 }
 
+// Every scene, day and night, each with a different species / skin and
+// expression: the v0.3 overview sheet (docs/images/scenes_all.png).
+bool writeAllScenes(const char* path) {
+  const int n = static_cast<int>(scenes::SceneId::Count);
+  const int scale = 2, pad = 6, cols = 6;
+  const int tw = scenes::kWidth * scale, th = scenes::kHeight * scale;
+  const int shots = n * 2;
+  const int rows = (shots + cols - 1) / cols;
+  ImageCanvas img(pad + cols * (tw + pad), pad + rows * (th + pad), Rgb{36, 34, 46});
+  const int skins = static_cast<int>(sprites::SkinId::Count);
+  for (int i = 0; i < shots; ++i) {
+    SceneView v;
+    v.scene = static_cast<scenes::SceneId>(i / 2);
+    v.lighting = i % 2 ? scenes::LightingId::Night : scenes::LightingId::Day;
+    Outfit o;
+    o.skin = static_cast<sprites::SkinId>((i * 7 + 3) % skins);
+    const sprites::FrameId f = sprites::kEmotes[i % sprites::kEmoteCount].frame;
+    const int x = pad + (i % cols) * (tw + pad), y = pad + (i / cols) * (th + pad);
+    drawSceneLayer(img, v, scenes::Layer::Back, x, y, scale);
+    drawSceneEffects(img, v, 1000, x, y, scale);
+    drawPetInScene(img, v, f, o, x, y, scale);
+    drawSceneLayer(img, v, scenes::Layer::Front, x, y, scale);
+  }
+  return img.writePng(path);
+}
+
 }  // namespace
 
 int main(int argc, char** argv) {
+  if (argc > 3) {
+    if (!writeAllScenes(argv[3])) return 1;
+    std::printf("wrote %s\n", argv[3]);
+  }
   const char* out = argc > 1 ? argv[1] : "scenes_preview.png";
   if (argc > 2) {
     if (!writeDecorSheet(argv[2])) return 1;

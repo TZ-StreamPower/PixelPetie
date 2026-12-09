@@ -272,13 +272,95 @@ static void test_scenes() {
         SceneView sv{static_cast<scenes::SceneId>(s), static_cast<LightingId>(l), static_cast<Weather>(w), nullptr};
         CountingCanvas full, bare, fx;
         drawSceneLayer(full, sv, scenes::Layer::Back, 0, 0, 4);
+        drawSceneLayer(full, sv, scenes::Layer::Front, 0, 0, 4);
         sv.decor = empty;
         drawSceneLayer(bare, sv, scenes::Layer::Back, 0, 0, 4);
+        drawSceneLayer(bare, sv, scenes::Layer::Front, 0, 0, 4);
         drawSceneEffects(fx, sv, 1234, 0, 0, 4);
         CHECK(full.calls > bare.calls);
         const Rect r = petRectInScene(sv, 0, 0, 4);
         CHECK(r.x >= 0 && r.y >= 0 && r.x + r.w <= scenes::kWidth * 4 && r.y + r.h <= scenes::kHeight * 4);
       }
+}
+
+
+// ---- v0.3: species, expressions, test mode --------------------------------------
+static void test_species_frames() {
+  using sprites::SpeciesId;
+  CHECK(static_cast<int>(SpeciesId::Count) >= 9);
+  CHECK(static_cast<int>(SkinId::Count) > 32);  // needs the second ownership word
+  for (int sp = 0; sp < static_cast<int>(SpeciesId::Count); ++sp)
+    for (int f = 0; f < static_cast<int>(FrameId::Count); ++f) CHECK(sprites::kFrames[sp][f] != nullptr);
+  // every skin draws with its own species' frames
+  int catSkin = -1;
+  for (int k = 0; k < static_cast<int>(SkinId::Count); ++k)
+    if (sprites::kSkins[k].species != SpeciesId::Mochi) {
+      catSkin = k;
+      break;
+    }
+  CHECK(catSkin > 0);
+  CHECK(sprites::framePixels(static_cast<SkinId>(catSkin), FrameId::IdleOpen) !=
+        sprites::framePixels(SkinId::Mochi, FrameId::IdleOpen));
+  // expressions differ from the neutral face for every species
+  for (int i = 0; i < sprites::kEmoteCount; ++i) {
+    const FrameId f = sprites::kEmotes[i].frame;
+    CHECK(std::memcmp(sprites::kFrames[1][static_cast<int>(f)], sprites::kFrames[1][0],
+                      sprites::kWidth * sprites::kHeight) != 0);
+  }
+}
+
+static void test_test_mode_and_expressions() {
+  PetEngine e;
+  e.hatch({T0, 0});
+  e.setTestMode(true);
+  const uint32_t coins = e.state().coins;
+  const auto last = static_cast<SkinId>(static_cast<int>(SkinId::Count) - 1);
+  CHECK(e.skinUnlocked(last));
+  CHECK(e.buySkin(last) == ShopResult::Ok);
+  CHECK(ownsSkin(e.state(), last) && e.equipSkin(last));
+  CHECK(e.state().coins == coins);  // nothing spent
+  CHECK(e.feed({T0, 0}, FoodId::Count) == FeedResult::NoFood);
+  // feeding works even with an empty fridge
+  const auto cake = static_cast<FoodId>(static_cast<int>(FoodId::Count) - 1);
+  CHECK(e.feed({T0, 1000}, cake) == FeedResult::Ok);
+  e.update({T0, 1100});
+  e.express(FrameId::Rage, {T0, 5000});
+  CHECK(e.frame({T0, 5100}) == FrameId::Rage);
+  CHECK(e.frame({T0, 9000}) != FrameId::Rage);
+  // a tapping frenzy escalates: happy -> love -> angry -> dizzy -> rage
+  PetEngine t;
+  t.hatch({T0, 0});
+  FrameId seen[16];
+  for (int i = 0; i < 16; ++i) {
+    t.onInput({InputKind::Touch}, {T0 + 1, uint32_t(10000 + i * 100)});
+    seen[i] = t.frame({T0 + 1, uint32_t(10000 + i * 100 + 10)});
+  }
+  CHECK(seen[0] == FrameId::Happy);
+  CHECK(seen[4] == FrameId::Love);
+  CHECK(seen[10] == FrameId::Dizzy);
+  CHECK(seen[15] == FrameId::Rage);
+  // without test mode the shop still charges
+  PetEngine n;
+  n.hatch({T0, 0});
+  CHECK(n.buySkin(last) == ShopResult::Locked || n.buySkin(last) == ShopResult::NotEnoughCoins);
+}
+
+static void test_save_v03() {
+  PetEngine e;
+  e.hatch({T0, 0});
+  e.setTestMode(true);
+  const auto last = static_cast<SkinId>(static_cast<int>(SkinId::Count) - 1);
+  e.buySkin(last);
+  e.equipSkin(last);
+  char buf[kSaveBufferSize];
+  CHECK(encodeSave(e.state(), buf, sizeof(buf)) > 0);
+  PetState back;
+  CHECK(decodeSave(buf, back));
+  CHECK(ownsSkin(back, last) && back.outfit.skin == last);
+  // an older save that lists fewer decor slots keeps defaults for the new ones
+  PetState old;
+  CHECK(decodeSave("level=3\ndecor=0,1\n", old));
+  for (int i = 2; i < kDecorSlots; ++i) CHECK(old.decor[i] == scenes::kSlots[i].defaultDecor);
 }
 
 int main() {
@@ -295,6 +377,9 @@ int main() {
   test_save_roundtrip();
   test_drawing();
   test_scenes();
+  test_species_frames();
+  test_test_mode_and_expressions();
+  test_save_v03();
   if (g_failures == 0) std::printf("all core tests passed\n");
   return g_failures == 0 ? 0 : 1;
 }

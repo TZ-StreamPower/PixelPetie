@@ -8,7 +8,7 @@ namespace sprites {
 
 constexpr int kWidth = 16;
 constexpr int kHeight = 16;
-constexpr int kPaletteSize = 26;  // index 0 = transparent
+constexpr int kPaletteSize = 29;  // index 0 = transparent
 
 enum class FrameId : uint8_t {
   IdleOpen,
@@ -27,6 +27,33 @@ enum class FrameId : uint8_t {
   LookRight,
   Celebrate,
   Pat,
+  Angry,
+  Cry,
+  Surprised,
+  Dizzy,
+  Smug,
+  Deadpan,
+  Sweat,
+  Starry,
+  Laugh,
+  Shy,
+  Sleepy,
+  Wink,
+  Pout,
+  Rage,
+  Count
+};
+
+enum class SpeciesId : uint8_t {
+  Mochi,
+  Cat,
+  Dog,
+  Mouse,
+  Panda,
+  Bear,
+  Frog,
+  Capybara,
+  Duck,
   Count
 };
 
@@ -60,6 +87,35 @@ enum class SkinId : uint8_t {
   Mint,
   Cocoa,
   Starry,
+  Sesame,
+  Blueberry,
+  Caramel,
+  Pumpkin,
+  Snowball,
+  OrangeCat,
+  GreyCat,
+  Calico,
+  CowCat,
+  Siamese,
+  Ragdoll,
+  Shiba,
+  WhiteDog,
+  Dalmatian,
+  ChocoLab,
+  GreyMouse,
+  WhiteMouse,
+  Hamster,
+  Panda,
+  RedPanda,
+  LazyBear,
+  PolarBear,
+  HoneyBear,
+  Frog,
+  PinkFrog,
+  Capybara,
+  YuzuCapybara,
+  Duckling,
+  WhiteDuck,
   Count
 };
 
@@ -71,12 +127,25 @@ enum class Slot : uint8_t {
   Count
 };
 
+struct Species {
+  const char* id;
+  const char* nameZh;
+  const char* nameEn;
+};
+
 struct Skin {
   const char* id;
   const char* nameZh;
+  SpeciesId species;
   uint8_t level;   // unlock level
   uint16_t price;  // coins, 0 = owned from the start
   Rgb palette[kPaletteSize];
+};
+
+// An expression the player can trigger from the interaction page.
+struct Emote {
+  FrameId frame;
+  const char* nameZh;
 };
 
 struct Overlay {
@@ -89,12 +158,19 @@ struct Overlay {
   const uint8_t* pixels;
 };
 
-// Row-major palette indices, kWidth * kHeight bytes per frame.
-extern const uint8_t kFrames[static_cast<int>(FrameId::Count)][kWidth * kHeight];
+// Row-major palette indices, kWidth * kHeight bytes per frame, per species.
+extern const uint8_t* const kFrames[static_cast<int>(SpeciesId::Count)][static_cast<int>(FrameId::Count)];
+extern const Species kSpecies[static_cast<int>(SpeciesId::Count)];
+constexpr int kEmoteCount = 18;
+extern const Emote kEmotes[kEmoteCount];
 extern const char* const kFrameNames[static_cast<int>(FrameId::Count)];
 // Index 0 (None) has pixels == nullptr.
 extern const Overlay kOverlays[static_cast<int>(OverlayId::Count)];
 extern const Skin kSkins[static_cast<int>(SkinId::Count)];
+
+inline const uint8_t* framePixels(SkinId skin, FrameId frame) {
+  return kFrames[static_cast<int>(kSkins[static_cast<int>(skin)].species)][static_cast<int>(frame)];
+}
 
 }  // namespace sprites
 }  // namespace pixelpetie

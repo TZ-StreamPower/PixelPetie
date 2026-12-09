@@ -6,7 +6,7 @@ using namespace scenes;
 
 namespace {
 
-constexpr Rgb kWhite{255, 255, 255};
+
 constexpr Rgb kOvercast{138, 148, 166};
 constexpr Rgb kSnowSky{216, 222, 232};
 

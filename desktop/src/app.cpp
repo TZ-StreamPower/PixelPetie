@@ -61,6 +61,9 @@ bool App::init() {
   SDL_SetRenderVSync(renderer_, 1);
   SDL_SetRenderDrawBlendMode(renderer_, SDL_BLENDMODE_BLEND);
 
+#ifdef PIXELPETIE_TEST_MODE
+  engine_.setTestMode(PIXELPETIE_TEST_MODE != 0);  // v0.3 testing build: unlimited coins
+#endif
   PetState saved;
   if (loadPet(saved)) {
     engine_.load(saved, now());
@@ -81,7 +84,7 @@ void App::createTray() {
   SDL_Surface* icon = SDL_CreateSurface(sprites::kWidth, sprites::kHeight, SDL_PIXELFORMAT_RGBA32);
   if (icon) {
     const auto& pal = sprites::kSkins[static_cast<int>(engine_.state().outfit.skin)].palette;
-    const uint8_t* px = sprites::kFrames[static_cast<int>(sprites::FrameId::IdleOpen)];
+    const uint8_t* px = sprites::framePixels(engine_.state().outfit.skin, sprites::FrameId::IdleOpen);
     for (int y = 0; y < sprites::kHeight; ++y)
       for (int x = 0; x < sprites::kWidth; ++x) {
         const uint8_t i = px[y * sprites::kWidth + x];
@@ -102,7 +105,9 @@ void App::createTray() {
   struct Quit { void operator()(App* a) const { a->requestQuit(); } };
   addTrayButton(menu, "Feed (F)", this, Feed{});
   addTrayButton(menu, "Focus 25 min (P)", this, Focus{});
-  addTrayButton(menu, "Next skin (S)", this, Skin{});
+  addTrayButton(menu, "Next skin / species (S)", this, Skin{});
+  struct Emote { void operator()(App* a) const { a->nextEmote(); } };
+  addTrayButton(menu, "Play an expression (E)", this, Emote{});
   addTrayButton(menu, "Next hat (A)", this, Acc{});
   addTrayButton(menu, "Quit (Esc)", this, Quit{});
 }
@@ -149,6 +154,7 @@ void App::handleEvent(const SDL_Event& e) {
         case SDLK_F: feed(); break;
         case SDLK_P: startFocus(25); break;
         case SDLK_S: cycleSkin(); break;
+        case SDLK_E: nextEmote(); break;
         case SDLK_A: cycleAccessory(); break;
         case SDLK_H: showHud_ = !showHud_; break;
         default: break;
@@ -254,8 +260,19 @@ void App::startFocus(uint32_t minutes) {
 void App::cycleSkin() {
   const int n = static_cast<int>(sprites::SkinId::Count);
   const int cur = static_cast<int>(engine_.state().outfit.skin);
-  for (int i = 1; i <= n; ++i)
-    if (engine_.equipSkin(static_cast<sprites::SkinId>((cur + i) % n))) break;
+  for (int i = 1; i <= n; ++i) {
+    const auto k = static_cast<sprites::SkinId>((cur + i) % n);
+    if (engine_.testMode()) engine_.buySkin(k);  // free in test mode
+    if (engine_.equipSkin(k)) {
+      toast(sprites::kSpecies[static_cast<int>(sprites::kSkins[static_cast<int>(k)].species)].nameEn);
+      break;
+    }
+  }
+}
+
+void App::nextEmote() {
+  emote_ = (emote_ + 1) % sprites::kEmoteCount;
+  engine_.express(sprites::kEmotes[emote_].frame, now());
 }
 
 void App::cycleAccessory() {

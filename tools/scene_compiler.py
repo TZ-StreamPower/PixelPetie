@@ -237,8 +237,8 @@ def generate(d: Data) -> tuple[str, str]:
         if "kind" in m and m["kind"] not in kinds:
             kinds.append(m["kind"])
     decor = [n for n in d.props if "kind" in d.prop_meta.get(n, {})]
-    if len(decor) > 64:
-        raise SceneError("at most 64 decor items (ownership bitmask)")
+    if len(decor) > 128:
+        raise SceneError("at most 128 decor items (ownership bitmask)")
     h += ["enum class DecorKind : uint8_t {\n"] + [f"  {camel(k)},\n" for k in kinds] + ["  Count\n};\n\n"]
     h += ["enum class DecorId : uint8_t {\n"] + [f"  {camel(n)},\n" for n in decor] + ["  Count\n};\n",
           "constexpr uint8_t kNoDecor = 0xFF;  // empty slot\n\n"]

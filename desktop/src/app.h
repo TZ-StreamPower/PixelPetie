@@ -15,6 +15,7 @@ class App {
   void feed();
   void startFocus(uint32_t minutes);
   void cycleSkin();
+  void nextEmote();
   void cycleAccessory();
   void requestQuit() { running_ = false; }
 
@@ -37,6 +38,7 @@ class App {
   SDL_Tray* tray_ = nullptr;
   pixelpetie::PetEngine engine_;
   bool running_ = true;
+  int emote_ = -1;
   bool showHud_ = true;
   bool globalInput_ = false;
 

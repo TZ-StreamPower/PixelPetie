@@ -33,6 +33,8 @@ Q FF6F8E heart
 I 1E1A24 ink
 end
 
+species mochi 麻薯团子 en=Mochi
+
 # 皮肤 = 调色板替换。level = 解锁等级，price = 金币价格（0 = 免费自动获得）
 skin mochi   麻薯 level=1  price=0   W=F6EBD9 S=E3D3BC L=7CB342
 skin peach   蜜桃 level=2  price=30  W=FFD3C2 S=F2B4A0 L=7CB342
@@ -43,6 +45,50 @@ skin sakura  樱花 level=9  price=100 W=FFE0EA S=F7C3D3 L=E889A8
 skin mint    薄荷 level=12 price=120 W=C8F1E4 S=A3DCC9 L=3FA88A
 skin cocoa   可可 level=15 price=150 W=D2AD8A S=B48D6A L=7CB342
 skin starry  星夜 level=25 price=300 W=8C9CE0 S=7182C8 L=F2D06B
+skin sesame   芝麻 level=2  price=40  W=DCD8D2 S=BFB9B0 L=5E7D4A
+skin blueberry 蓝莓 level=4 price=60  W=B8C4F0 S=98A6DE L=4E8A3A
+skin caramel  焦糖 level=6  price=70  W=F0C79A S=DDA772 L=7CB342
+skin pumpkin  南瓜 level=8  price=90  W=FFC48A S=F2A35E L=4E8A3A
+skin snowball 雪团 level=10 price=110 W=FFFFFF S=E8EEF6 L=8FD3E8
+
+# 无表情身体（idle / tap）：faces.sprite 里的表情层叠加在上面，生成其余帧
+frame idle
+.....LL..LL.....
+......LLLL......
+.......KK.......
+....KKKKKKKK....
+...KWWWWWWWWK...
+..KWWWWWWWWWWK..
+..KWWWWWWWWWWK..
+..KWWWWWWWWWWK..
+..KWWWWWWWWWWK..
+..KWWWWWWWWWWK..
+..KSWWWWWWWWSK..
+..KSSWWWWWWSSK..
+.KWWKSSSSSSKWWK.
+DDDDDDDDDDDDDDDD
+GKGGKGGKGGKGGKGG
+DDDDDDDDDDDDDDDD
+end
+
+frame tap
+.....LL..LL.....
+......LLLL......
+.......KK.......
+....KKKKKKKK....
+...KWWWWWWWWK...
+..KWWWWWWWWWWK..
+..KWWWWWWWWWWK..
+..KWWWWWWWWWWK..
+..KWWWWWWWWWWK..
+.KKKWWWWWWWWWK..
+KWWKWWWWWWWWSK..
+.KKKSWWWWWWSSK..
+..KSSSSSSSSKWWK.
+DDDDDDDDDDDDDDDD
+GKGGKGGKGGKGGKGG
+DDDDDDDDDDDDDDDD
+end
 
 # 帧：动作/表情。tap_* = 打字拍爪，work_* = 专注工作，其余见 docs/DESIGN.md
 frame idle_open
