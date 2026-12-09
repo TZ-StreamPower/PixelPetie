@@ -10,4 +10,6 @@
 #include "pixelpetie/pet_state.h"
 #include "pixelpetie/rules.h"
 #include "pixelpetie/save_codec.h"
+#include "pixelpetie/scene.h"
+#include "pixelpetie/scene_data.h"
 #include "pixelpetie/sprite_data.h"

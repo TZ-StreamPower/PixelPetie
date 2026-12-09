@@ -15,6 +15,8 @@
                        ▼
 ┌──────────────────── core/ (pixelpetie_core) ────────────────────┐
 │ sprite_data   帧 / 皮肤调色板 / 配饰叠加层（生成）               │
+│ scene_data    宠物之家道具 / 场景布局 / 光照氛围（生成）         │
+│ scene         分层渲染、光照着色、天空渐变、雨雪与萤火虫        │
 │ PetEngine     状态机：输入→经验、喂食、饥饿、心情、动画帧、事件   │
 │ FocusTimer    专注计时（按墙钟，休眠后仍准确）                    │
 │ achievements  成就表（apiName 将 1:1 对应 Steam / Game Center）  │
@@ -23,7 +25,9 @@
 └──────────────┬──────────────────────────────┬───────────────────┘
                │                              │
    desktop/ (SDL3)                     firmware/cores3/ (M5Unified)
-   - 透明置顶无边框窗口、拖动          - 320×240 横屏，M5Canvas 双缓冲(PSRAM)
+   - 透明置顶无边框窗口、拖动          - 320×240 横屏；场景 80×45 逻辑像素 ×4
+                                       - 背景层/前景层缓存为 PSRAM 精灵，仅在
+                                         场景/光照/天气变化时重绘
    - 全局输入：Win LL Hook /           - 触摸：摸宠物 + 三个按钮
      macOS CGEventTap / Linux 待做     - USB 串口桥接（电脑输入→宠物）
    - 托盘菜单 + 快捷键                 - NVS(Preferences) 存档，每 2 分钟
@@ -43,6 +47,13 @@ engine.update(now);                          // 每帧调用
 engine.frame(now);                           // 当前应绘制的动画帧
 while (engine.pollEvent(ev)) { ... }         // 升级、成就、专注完成 → UI 提示 / Steam 成就
 drawPet(canvas, frame, skin, accessory, x, y, scale);
+
+// 宠物之家（CoreS3）：每帧顺序 = 背景层 → 动态效果 → 宠物 → 前景层
+SceneView view{SceneId::Outdoor, lightingForHour(hour), weatherForDay(day)};
+drawSceneLayer(canvas, view, Layer::Back, 0, 0, 4);   // 可缓存
+drawSceneEffects(canvas, view, now.ms, 0, 0, 4);       // 雨、雪、萤火虫
+drawPetInScene(canvas, view, frame, skin, accessory, 0, 0, 4);  // 宠物同样受光照着色
+drawSceneLayer(canvas, view, Layer::Front, 0, 0, 4);  // 可缓存
 encodeSave(state, buf, size) / decodeSave(text, state);
 ```
 
@@ -61,6 +72,9 @@ CoreS3 通过 USB CDC（115200）接收文本命令，每行一条：
 | `K` | 一次键盘按键 |
 | `M` | 一次鼠标点击 |
 | `T <unix秒>` | 校准 RTC 时钟，回复 `OK time` |
+| `L <0-3\|a>` | 光照：0 清晨、1 白天、2 黄昏、3 夜晚、`a` 跟随时间 |
+| `W <0-2\|a>` | 天气：0 晴、1 雨、2 雪、`a` 每日天气 |
+| `S <0-1>` | 场景：0 室内、1 户外 |
 
 计划中的桌面端「伴侣模式」会把全局输入计数转发到串口，让桌上的 CoreS3 和屏幕上的宠物同步敲键盘（见路线图）。后续可平移到 BLE。
 

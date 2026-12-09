@@ -5,6 +5,8 @@ add_library(pixelpetie_core STATIC
   src/focus_timer.cpp
   src/pet_engine.cpp
   src/save_codec.cpp
+  src/scene.cpp
+  src/generated/scene_data.cpp
   src/generated/sprite_data.cpp
 )
 target_include_directories(pixelpetie_core PUBLIC include)
@@ -23,3 +25,7 @@ if(PIXELPETIE_BUILD_TESTS)
   endif()
   add_test(NAME core_tests COMMAND pixelpetie_core_tests)
 endif()
+
+# Renders PNG previews of the pet + scenes with the real renderer (docs/images).
+add_executable(pixelpetie_preview ../tools/render_preview.cpp)
+target_link_libraries(pixelpetie_preview PRIVATE pixelpetie_core)

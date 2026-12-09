@@ -4,7 +4,9 @@
 
 ![Petie 占位素材预览](docs/images/sprites_preview.png)
 
-> 当前为基础框架（v0.1）：宠物 **Petie**（头顶双叶嫩芽的麻薯团子）的占位像素素材、共享的养成逻辑、桌面端与 CoreS3 固件的可运行骨架。
+![宠物之家场景预览：室内/户外 × 清晨/白天/黄昏/夜晚，以及雨雪天气](docs/images/scenes_preview.png)
+
+> 当前为基础框架（v0.1）：宠物 **Petie**（头顶双叶嫩芽的麻薯团子）的占位像素素材、CoreS3 上的「宠物之家」场景（室内/户外、四种时段光照、雨雪天气）、共享的养成逻辑、桌面端与 CoreS3 固件的可运行骨架。
 
 ## 目标平台
 
@@ -17,8 +19,10 @@
 ## 仓库结构
 
 ```
-assets/sprites/     文本格式的像素素材源文件（*.sprite），所有平台共用
-tools/              sprite_compiler.py：把素材编译为 C++ 数据 + 生成预览图
+assets/sprites/     宠物像素素材源文件（*.sprite），所有平台共用
+assets/scenes/      宠物之家场景素材（*.scene）：道具、场景布局、光照氛围
+tools/              sprite_compiler.py / scene_compiler.py：把素材编译为 C++ 数据
+                    render_preview.cpp：用真实渲染代码生成预览图
 core/               共享 C++ 核心：宠物状态、经验/等级、喂食、专注计时、成就、存档编解码、绘制
   include/pixelpetie/  公共头文件（sprite_data.h 为生成文件）
   src/                 实现（src/generated 为生成文件）
@@ -54,14 +58,17 @@ cd firmware/cores3
 pio run -t upload && pio device monitor
 ```
 
-触摸宠物 = 摸摸；底部按钮：喂食 / 专注 / 形象。通过 USB 串口发送 `K`（按键）、`M`（鼠标）、`T <unix时间>`（校时）可让它跟随电脑输入，见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#串口桥接协议)。
+触摸宠物 = 摸摸；底部按钮：喂食 / 专注 / 形象 / 场景（单击切换室内/户外，长按切换光照：跟随时间→清晨→白天→黄昏→夜晚）。光照默认按本地时间（`main.cpp` 中 `kTzOffsetHours`，默认 UTC+8）自动变化，天气每天随机。通过 USB 串口还可以让它跟随电脑输入、预览光照与天气，见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#串口桥接协议)。
 
 ### 修改像素素材
 
-编辑 `assets/sprites/*.sprite` 后运行：
+编辑 `assets/sprites/*.sprite` 或 `assets/scenes/*.scene` 后运行：
 
 ```bash
 python3 tools/sprite_compiler.py --preview docs/images/sprites_preview.png
+python3 tools/scene_compiler.py
+cmake --build build --target pixelpetie_preview
+./build/core/pixelpetie_preview docs/images/scenes_preview.png
 ```
 
 ## 文档

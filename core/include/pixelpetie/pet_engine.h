@@ -38,6 +38,7 @@ class PetEngine {
 
   bool equipSkin(sprites::SkinId skin);
   bool equipAccessory(sprites::OverlayId acc);
+  void setHomeScene(uint8_t scene) { s_.homeScene = scene; dirty_ = true; }
 
   const PetState& state() const { return s_; }
   const Rules& rules() const { return rules_; }

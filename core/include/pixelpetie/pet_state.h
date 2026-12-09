@@ -45,6 +45,9 @@ struct PetState {
   uint32_t unlockedAccessories = 1u;  // bit per OverlayId (bit 0 = None)
 
   uint32_t achievements = 0;  // bit per AchievementId
+
+  // Home (CoreS3 scene): index into scenes::SceneId
+  uint8_t homeScene = 0;
 };
 
 // Age in whole days, as shown in the UI ("13 天").

@@ -13,7 +13,10 @@ class Canvas {
 
 // Draw a frame (+ optional accessory overlay) with nearest-neighbour scaling.
 // Horizontal runs are merged so a 16x16 sprite costs ~60 fillRect calls.
+// `tint` multiplies every colour (scene lighting); `cropBottom` skips the last
+// rows (e.g. the desk when Petie is outdoors).
 void drawPet(Canvas& canvas, sprites::FrameId frame, sprites::SkinId skin,
-             sprites::OverlayId accessory, int x, int y, int scale);
+             sprites::OverlayId accessory, int x, int y, int scale,
+             Rgb tint = Rgb{255, 255, 255}, int cropBottom = 0);
 
 }  // namespace pixelpetie

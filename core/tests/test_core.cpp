@@ -122,6 +122,9 @@ static void test_save_roundtrip() {
   CHECK(back.totalInputs == e.state().totalInputs);
   CHECK(back.weightGrams == e.state().weightGrams);
   CHECK(back.achievements == e.state().achievements);
+  PetState withHome = e.state();
+  withHome.homeScene = 1;
+  CHECK(encodeSave(withHome, buf, sizeof(buf)) > 0 && decodeSave(buf, back) && back.homeScene == 1);
   CHECK(encodeSave(e.state(), buf, 16) == 0);  // too small
   CHECK(!decodeSave("garbage", back));
 }
@@ -139,7 +142,38 @@ static void test_sprites() {
   CHECK(std::strcmp(sprites::kFrameNames[0], "idle_open") == 0);
 }
 
+static void test_scenes() {
+  using scenes::LightingId;
+  CHECK(lightingForHour(6) == LightingId::Dawn);
+  CHECK(lightingForHour(12) == LightingId::Day);
+  CHECK(lightingForHour(18) == LightingId::Dusk);
+  CHECK(lightingForHour(23) == LightingId::Night);
+  CHECK(lightingForHour(2) == LightingId::Night);
+  CHECK(weatherForDay(100) == weatherForDay(100));  // deterministic
+
+  SceneView v{scenes::SceneId::Outdoor, LightingId::Night, Weather::Clear};
+  const Rgb t = sceneTint(v);
+  CHECK(t.r < 128 && t.b > t.r);  // night is dark and blue
+  v.lighting = LightingId::Day;
+  CHECK(sceneTint(v).r == 255);
+
+  for (int s = 0; s < static_cast<int>(scenes::SceneId::Count); ++s)
+    for (int l = 0; l < static_cast<int>(LightingId::Count); ++l)
+      for (int w = 0; w < static_cast<int>(Weather::Count); ++w) {
+        SceneView sv{static_cast<scenes::SceneId>(s), static_cast<LightingId>(l), static_cast<Weather>(w)};
+        CountingCanvas back, fx, front;
+        drawSceneLayer(back, sv, scenes::Layer::Back, 0, 0, 4);
+        drawSceneEffects(fx, sv, 1234, 0, 0, 4);
+        drawSceneLayer(front, sv, scenes::Layer::Front, 0, 0, 4);
+        CHECK(back.calls > 100);
+        CHECK(front.calls > 0);
+        const Rect r = petRectInScene(sv, 0, 0, 4);
+        CHECK(r.x >= 0 && r.y >= 0 && r.x + r.w <= scenes::kWidth * 4 && r.y + r.h <= scenes::kHeight * 4);
+      }
+}
+
 int main() {
+  test_scenes();
   test_hatch();
   test_input_xp_and_cap();
   test_level_up();

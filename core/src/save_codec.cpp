@@ -31,6 +31,7 @@ const Field kFields[] = {
     PP_FIELD(focusMinutes, U32),    PP_FIELD(skin, U8),
     PP_FIELD(accessory, U8),        PP_FIELD(unlockedSkins, U32),
     PP_FIELD(unlockedAccessories, U32), PP_FIELD(achievements, U32),
+    PP_FIELD(homeScene, U8),
 };
 #undef PP_FIELD
 
