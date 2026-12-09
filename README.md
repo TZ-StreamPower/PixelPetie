@@ -58,6 +58,8 @@ ctest --test-dir build          # 运行核心单元测试
 Linux 需先安装 SDL3 的 X11/Wayland 开发依赖（见 [SDL README-linux](https://wiki.libsdl.org/SDL3/README-linux#build-dependencies)）。只想跑核心测试可加 `-DPIXELPETIE_BUILD_DESKTOP=OFF`。
 
 操作：拖动宠物移动窗口；单击宠物 = 摸摸；`F` 喂食、`P` 专注 25 分钟、`C` 换物种、`S` 换皮肤、`A` 换配饰、`E` 播放下一个表情、`U` 开关无限金币测试模式、`H` 显示/隐藏状态栏、`Esc` 退出；托盘菜单提供同样的功能。
+
+菜单：宠物右下角有一个 ☰ 菜单按钮（鼠标移上去会变亮），单击（或在宠物上右键、按 `M`）打开弹出菜单，里面有全部操作和界面设置：喂食、专注、换物种/皮肤/配饰/表情，以及大小（S/M/L/XL）、透明度（100/80/60/40%）、置顶、状态栏、无限金币、隐藏宠物、退出。隐藏后从托盘的 “Show / hide pet” 重新打开。大小、透明度、置顶、状态栏和窗口位置会保存在存档旁的 `desktop.txt`，下次启动沿用。
 测试构建默认开启无限金币模式（CMake 选项 `PIXELPETIE_SANDBOX`，发行版设为 `OFF`）。
 macOS 首次运行需在「系统设置 › 隐私与安全性 › 输入监控」中允许，才能在后台响应键盘。
 
