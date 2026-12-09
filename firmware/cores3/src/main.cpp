@@ -38,10 +38,11 @@ uint32_t epochAtBoot = 0;
 // Different M5Unified / panel revisions report the CoreS3 panel in different
 // native orientations. Pick whichever rotation gives a 320x240 landscape screen
 // instead of hard-coding one (a portrait panel cut off the right side and the
-// bottom of the UI on some units).
+// bottom of the UI on some units). Start at 0 so the board's own landscape
+// default wins; trying 1 first landed on 2 (upside down) on a real CoreS3.
 void setupDisplay() {
-  for (int r = 1; r < 5; ++r) {
-    M5.Display.setRotation(r % 4);
+  for (int r = 0; r < 4; ++r) {
+    M5.Display.setRotation(r);
     if (M5.Display.width() > M5.Display.height()) break;
   }
   Serial.printf("[display] %dx%d rotation=%d\n", M5.Display.width(), M5.Display.height(),
