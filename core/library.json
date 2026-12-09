@@ -1,0 +1,12 @@
+{
+  "name": "pixelpetie-core",
+  "version": "0.1.0",
+  "description": "Shared PixelPetie pet logic and sprite data (used by the M5Stack CoreS3 firmware)",
+  "frameworks": "*",
+  "platforms": "*",
+  "build": {
+    "includeDir": "include",
+    "srcDir": "src",
+    "flags": ["-std=gnu++17"]
+  }
+}

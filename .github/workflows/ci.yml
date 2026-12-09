@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  core:
+    name: Core tests + sprite check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generated sprite / scene data is up to date
+        run: |
+          python3 tools/sprite_compiler.py --check
+          python3 tools/scene_compiler.py --check
+      - name: Build & test core
+        run: |
+          cmake -S . -B build -DPIXELPETIE_BUILD_DESKTOP=OFF
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+
+  desktop:
+    name: Desktop (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install SDL3 build dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxext-dev libxrandr-dev libxcursor-dev \
+            libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev \
+            libwayland-dev libwayland-bin wayland-protocols libegl1-mesa-dev \
+            libdrm-dev libgbm-dev libdecor-0-dev
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build build --config Release --parallel
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixelpetie-${{ runner.os }}
+          path: |
+            build/desktop/pixelpetie
+            build/desktop/Release/pixelpetie.exe
+            build/desktop/pixelpetie.app
+          if-no-files-found: ignore
+
+  firmware:
+    name: Firmware (M5Stack CoreS3)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/cores3/platformio.ini') }}
+      - name: Install PlatformIO
+        run: pip install platformio
+      - name: Build
+        working-directory: firmware/cores3
+        run: pio run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pixelpetie-cores3-firmware
+          path: firmware/cores3/.pio/build/m5stack-cores3/firmware.bin

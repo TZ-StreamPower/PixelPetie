@@ -1,0 +1,419 @@
+# PixelPetie 宠物之家场景资产（原创）
+# 逻辑分辨率 80x45，CoreS3 上 4 倍放大为 320x180。格式说明见 docs/ASSETS.md。
+# 修改后运行: python3 tools/scene_compiler.py --preview docs/images/scenes_preview.png
+
+canvas 80 45
+
+# 调色板: <字符> <RRGGBB> <名称> [emissive|sky_top|sky_bottom]
+#   emissive   = 自发光，不受光照着色（灯泡、灯罩、太阳月亮、亮着的窗）
+#   sky_top/sky_bottom = 由当前光照决定颜色（窗户玻璃会映出天色）
+palette
+k 3B2A2A outline
+w F1E3C8 wall
+v E4D0AE wall_stripe
+u A9784F wainscot
+U 8A5D3B wainscot_dark
+f C08A55 floor
+F 9C6B3E floor_dark
+g 6E4A2C floor_gap
+o 7A4E2E wood
+O A6703F wood_light
+A 7EC8F2 sky_top_ref sky_top
+B CDEBFA sky_bottom_ref sky_bottom
+e 4A3B3B wire
+y FFE07A bulb_yellow emissive
+r FF8A8A bulb_red emissive
+c 9EE6FF bulb_cyan emissive
+l 5FAE4E leaf
+L 3F7F3A leaf_dark
+p C8643C pot
+P 9A4A2E pot_dark
+b 4F7BC8 book_blue
+m C85A9A book_magenta
+n D9A93B book_mustard
+q 8FB4D8 painting_sky
+j 6E9A5A painting_hill
+R B8505A rug
+Q E8C07A rug_pattern
+s F6D98A lamp_shade emissive
+S 5A4A4A lamp_pole
+z 6FB7E8 ball
+Z FFFFFF white
+G 6DB54A grass
+H 4E9138 grass_dark
+I 93D16A grass_light
+d B98A5A dirt
+D 8E6640 dirt_dark
+t 7A5132 trunk
+T 5A3A22 trunk_dark
+x 9DB8C0 hill_far
+X 7FA39A hill_near
+W FFFFFF cloud
+V DDE6F0 cloud_shade
+N FFF2B0 sun_core emissive
+K FFD36A sun_glow emissive
+i C24B3B roof
+J 8E3329 roof_dark
+a F2E6CF house_wall
+E D8C7A6 house_wall_shade
+Y FFD86B window_lit emissive
+1 F28AB0 flower_pink
+2 F7D354 flower_yellow
+3 F4F4F4 flower_white
+4 D9483B mushroom_red
+end
+
+# 光照氛围: <id> <中文名> sky=<顶色>,<底色> tint=<室外着色> indoor=<室内着色> [stars]
+lighting dawn  清晨 sky=F4A79A,FBE3C2 tint=FFE4D8 indoor=FFF0E6
+lighting day   白天 sky=6EC1F0,CDEBFA tint=FFFFFF indoor=FFFFFF
+lighting dusk  黄昏 sky=E9785A,F8C88A tint=FFC09C indoor=FFDCC4
+lighting night 夜晚 sky=141C3C,34447A tint=5E6CB0 indoor=8A86B4 stars
+
+prop wallpaper 壁纸
+vwwwwwww
+vwwwwwww
+vwwwvwww
+vwwvwvww
+vwwwvwww
+vwwwwwww
+vwwwwwww
+vwwwwwww
+end
+
+prop wainscot 护墙板
+UUUUUUUU
+uuuuuuuU
+uuuuuuuU
+UUUUUUUU
+end
+
+prop floor 木地板
+fffffffffffffffg
+ffffFFfffffffffg
+fffffffffffffffg
+FFFFFFFFFFFFFFFF
+fffffffgffffffff
+fffffffgffffFFff
+fffffffgffffffff
+FFFFFFFFFFFFFFFF
+end
+
+prop window 窗户
+oooooooooooooooooo
+oOOOOOOOOOOOOOOOOo
+oOAAAAAAoAAAAAAAOo
+oOAAAAAAoAAAAAAAOo
+oOAAAAAAoAAAAAAAOo
+oOAAAAAAoAAAAAAAOo
+oOooooooooooooooOo
+oOBBBBBBoBBBBBBBOo
+oOBBBBBBoBBBBBBBOo
+oOBBBBBBoBBBBBBBOo
+oOBBBBBBoBBBBBBBOo
+oOOOOOOOOOOOOOOOOo
+kooooooooooooooook
+.kkkkkkkkkkkkkkkk.
+end
+
+prop string_lights 彩灯串
+ee............eeee............eeee............eeee............eeee............ee
+..ee........ee....ee........ee....ee........ee....ee........ee....ee........ee..
+....eeeeeeee........eeeeeeee........eeeeeeee........eeeeeeee........eeeeeeee....
+.......yy..............rr..............cc..............yy..............rr.......
+.......yy..............rr..............cc..............yy..............rr.......
+end
+
+prop picture 风景画
+oooooooooooo
+oOOOOOOOOOOo
+oOqqqqqqqqOo
+oOqqq2qqqqOo
+oOqqjjqqqqOo
+oOqjjjjqjjOo
+oOjjjjjjjjOo
+oOOOOOOOOOOo
+oooooooooooo
+end
+
+prop shelf 置物架
+..........ll........
+.........lLl........
+.bb.......ll.....kk.
+.bbm.....pppp...kZZk
+.bbmn.n..pPPp...kZZk
+.bbmnnn..pPPp....kk.
+.bbmnnn..pPPp.......
+oooooooooooooooooooo
+OOOOOOOOOOOOOOOOOOOO
+.o................o.
+.o................o.
+end
+
+prop floor_lamp 落地灯
+..sss..
+.sssss.
+sssssss
+sssssss
+...S...
+...S...
+...S...
+...S...
+...S...
+...S...
+...S...
+...S...
+...S...
+...S...
+...S...
+...S...
+...S...
+...S...
+...S...
+...S...
+..SSS..
+.SSSSS.
+end
+
+prop rug 地毯
+...RRRRRRRRRRRRRRRRRRRRRRRRRR...
+.RQRRRRRRRRRRRRRRRRRRRRRRRRRRQR.
+RQRQRQRQRQRQRQRQRQRQRQRQRQRQRQRQ
+.RQRRRRRRRRRRRRRRRRRRRRRRRRRRQR.
+...RRRRRRRRRRRRRRRRRRRRRRRRRR...
+end
+
+prop potted_plant 盆栽
+....l.....
+..l.ll.l..
+..llLll.l.
+.lLllLlll.
+llLlLLlLl.
+.lllLlllll
+..llLLll..
+...lLl....
+.pppppppp.
+.PPPPPPPP.
+..pppppp..
+..pppppp..
+..pPpppp..
+...PPPP...
+end
+
+prop toy_ball 皮球
+.kkk.
+kZzzk
+kzzzk
+kzzzk
+.kkk.
+end
+
+prop cloud 云朵
+....WWWW......
+..WWWWWWWW.WW.
+.WWWWWWWWWWWWW
+WWWWWWWWWWWWWW
+.VVVVVVVVVVVV.
+end
+
+prop sun 太阳
+...KKK...
+.KKNNNKK.
+.KNNNNNK.
+KNNNNNNNK
+KNNNNNNNK
+KNNNNNNNK
+.KNNNNNK.
+.KKNNNKK.
+...KKK...
+end
+
+prop moon 月亮
+...NNN...
+.NNNNN...
+.NNNN....
+NNNN.....
+NNNN.....
+NNNN.....
+.NNNN....
+.NNNNN...
+...NNN...
+end
+
+prop hills 远山
+................................................................................
+...............................xx...............................................
+............................xxxxxxxx..................................xxxxx.....
+..........................xxxxxxxxxxxx..............................xxxxxxxxxx..
+.........................xxxxxxxxxxxxxxx..........................xxxxxxxxxxxxxx
+..........xxxxx........xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx...........xxxxxxxxxxxxxxxx
+xxxxxxxxxXXXXXXXXXXxxxxxxxxxxxxxxxxxxxxxXXXXXXXXXXXxxxxx.......xxxxxxxxxXXXXXXXX
+xxxxxxXXXXXXXXXXXXXXXXxxxxxxxxxxxxxxxxXXXXXXXXXXXXXXXxxxxxxxxxxxxxxxxXXXXXXXXXXX
+xxxxXXXXXXXXXXXXXXXXXXXXXxxxxxxxxxxXXXXXXXXXXXXXXXXXXXXXxxxxxxxxxxXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+end
+
+prop tree 大树
+.......HHHH.......
+.....HHGGGGHH.....
+....HGGGIGGGGH....
+...HGGIIGGGGGGH...
+..HGGGGGGGGIGGGH..
+..HGGGGGGGIIGGGH..
+.HGGIGGGGGGGGGGGH.
+.HGIIGGGGGGGGGGGH.
+.HGGGGGGGIGGGGGGH.
+HGGGGGGGIIGGGIGGGH
+HGGGGGGGGGGGGIIGGH
+HGGIGGGGGGGGGGGGGH
+.HGIIGGGGGGGIGGGH.
+.HHGGGGGGGGGGGGHH.
+..HHHGGGtGGGGHHH..
+....HHHHtTHHHH....
+........tT........
+........tT........
+........tT........
+........tT........
+........tT........
+.......ttTT.......
+......ttTTTT......
+end
+
+prop house 小屋
+.........JiiiiiiJ.........
+........JiiiiiiiiJ........
+.......JJiJiJiJiJiJ.......
+......JiiiiiiiiiiiiJ......
+.....JiiiiiiiiiiiiiiJ.....
+....JJiJiJiJiJiJiJiJiJ....
+...JiiiiiiiiiiiiiiiiiiJ...
+..JiiiiiiiiiiiiiiiiiiiiJ..
+.JJiJiJiJiJiJiJiJiJiJiJiJ.
+JJJJJJJJJJJJJJJJJJJJJJJJJJ
+..EaaaaaaaaaaaaaaaaaaaaE..
+..EaaaaaaaaaaaaaaaaaaaaE..
+..EaaooooooaaaaaaaaaaaaE..
+..EaaoYoYYoaaaooooooaaaE..
+..EaaooooooaaaoOOOOoaaaE..
+..EaaoYoYYoaaaoOOOOoaaaE..
+..EaaooooooaaaoOOOOoaaaE..
+..EaaaaaaaaaaaoOOOkoaaaE..
+..EaaaaaaaaaaaoOOOOoaaaE..
+..EaaaaaaaaaaaoOOOOoaaaE..
+..EaaaaaaaaaaaoOOOOoaaaE..
+..EEEEEEEEEEEEEEEEEEEEEE..
+end
+
+prop fence 篱笆
+.OO...
+.OO...
+oooooo
+.OO...
+oooooo
+.OO...
+.OO...
+end
+
+prop bunting 彩旗
+eee............................eee
+.11eeeeee................eeeeee...
+..1...222eeeeeeeeeeeeeeee.bbb.....
+.......2...bbb..111..222...b......
+............b....1....2...........
+..................................
+end
+
+prop grass_edge 草地边缘
+..I...I.
+.IGI.IGI
+GGGGGGGG
+end
+
+prop grass 草地
+GGGGGGGG
+GGHGGGGG
+GGGGGGIG
+GGGGGGGG
+GIGGGHGG
+GGGGGGGG
+GGGHGGGG
+GGGGGGGG
+end
+
+prop dirt_patch 泥土小路
+.....DddddddddddDdddddddd.....
+..dddddddddDddddddddddDddddd..
+dddddddDddddddddddDddddddddddD
+dddddDddddddddddDddddddddddDdd
+..dddDddddddddddDddddddddddD..
+.....dDddddddddddDddddddd.....
+end
+
+prop flowers 花丛
+.1....2.
+111..222
+.1.3..2.
+.H333.H.
+.H.3H.H.
+HIHIHIH.
+end
+
+prop tall_grass 高草
+..I....
+I.I..I.
+IHI.IH.
+HHI.HHI
+HHHIHHH
+HGHHHGH
+end
+
+prop mushrooms 蘑菇
+.444....
+4Z444...
+44444.4.
+.aaa.444
+.aaa..a.
+HIHIHHaH
+end
+
+# 场景: 图层 back = 宠物身后，front = 宠物身前
+#   sky                         先画整幅天空渐变
+#   tile <prop> x y w h <layer> 平铺填充
+#   place <prop> x y <layer> [only=<lighting,...>]
+#   pet x y crop=<n>            宠物位置；crop 裁掉底部 n 行（室外不画书桌）
+scene indoor 室内
+tile wallpaper 0 0 80 28 back
+tile wainscot 0 28 80 4 back
+tile floor 0 32 80 13 back
+place window 6 6 back
+place picture 30 8 back
+place shelf 52 6 back
+place string_lights 0 0 back
+place floor_lamp 71 21 back
+place rug 24 38 back
+pet 32 26 crop=0
+place potted_plant 1 31 front
+place toy_ball 60 39 front
+end
+
+scene outdoor 户外
+sky
+place sun 62 3 back only=dawn,day,dusk
+place moon 62 3 back only=night
+place cloud 6 5 back
+place cloud 36 9 back
+place hills 0 22 back
+place tree 1 11 back
+tile fence 19 27 32 7 back
+place house 52 13 back
+place bunting 18 13 back
+tile grass_edge 0 32 80 3 back
+tile grass 0 35 80 10 back
+place dirt_patch 25 39 back
+pet 32 26 crop=3
+place flowers 4 39 front
+place tall_grass 22 39 front
+place mushrooms 56 40 front
+place flowers 68 40 front
+end
