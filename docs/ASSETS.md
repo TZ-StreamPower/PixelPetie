@@ -28,9 +28,11 @@ end
 
 frame tap_right = mirror tap_left   # 镜像已有帧，省得手画
 
-overlay headphones 耳机     # 配饰：叠加在任何帧之上
-...
+overlay straw_hat 草帽 slot=head level=3 price=40   # 配饰：部位 head/face/neck/back
+...                                                  # behind = 画在身体后面（翅膀、披风）
 end
+
+skin matcha 抹茶 level=5 price=60 W=CFE8B8 ...       # 皮肤：解锁等级、价格、调色板替换
 ```
 
 修改后运行 `python3 tools/sprite_compiler.py`（CI 会用 `--check` 确认生成文件已更新）。
@@ -44,6 +46,12 @@ end
 | `tap_left` / `tap_right` | 左/右爪拍键盘 |
 | `eat` | 进食 |
 | `sleep` | 睡觉 |
+| `happy` / `love` / `pat` | 被单击 / 连点 / 长按摸摸 |
+| `hungry` | 饱腹低于 25 |
+| `work_left` / `work_right` | 番茄钟专注中，交替打字 |
+| `yawn` | 休息中、久未互动 |
+| `look_left` / `look_right` | 空闲时东张西望 |
+| `celebrate` | 升级、成就、完成专注 |
 
 新增帧会自动生成 `FrameId` 枚举项，再在 `PetEngine::frame()` 中决定何时使用。
 
@@ -117,3 +125,38 @@ end
 3. `cmake --build build --target pixelpetie_preview && ./build/core/pixelpetie_preview docs/images/scenes_preview.png` 查看效果。
 
 道具与场景数量没有硬编码上限（光照最多 8 种）。当前共 25 个道具、2 个场景、4 种光照。
+
+---
+
+# 家居装饰库与槽位
+
+带 `kind=` 的道具会进入装饰库，玩家可以把同类装饰放进对应槽位：
+
+```
+prop wall_clock 挂钟 kind=wall level=2 price=25
+...
+end
+
+scene indoor 室内
+slot in_wall_a 墙面左 wall 36 12 center back default=picture
+#    id        中文名 类别 x  y  对齐   图层  默认装饰
+end
+```
+
+- 对齐 `top` / `center` / `bottom`：道具的上中 / 正中 / 下中对准 (x, y)，所以不同尺寸的装饰都能放进同一个槽位。
+- 当前类别：吊饰 `ceiling`、墙饰 `wall`、立式家具 `floor_tall`、地毯 `rug`、小摆件 `floor_small`、树木 `tree`、彩饰 `garland`、花草 `ground_small`。
+- 装饰库最多 64 件（存档用 64 位掩码记录拥有情况）。
+
+# 物品图标（`assets/items/*.icons`）
+
+```
+food apple 苹果 satiety=15 mood=4 xp=5 weight=20 price=5 level=1   # 8x8
+...
+end
+
+badge hello_petie                                                  # 12x12，顺序与 AchievementId 一致
+...
+end
+```
+
+编译：`python3 tools/item_compiler.py --preview docs/images/items_preview.png`。

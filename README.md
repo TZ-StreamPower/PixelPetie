@@ -4,9 +4,13 @@
 
 ![Petie 占位素材预览](docs/images/sprites_preview.png)
 
-![宠物之家场景预览：室内/户外 × 清晨/白天/黄昏/夜晚，以及雨雪天气](docs/images/scenes_preview.png)
+![宠物之家场景预览：室内/户外 × 清晨/白天/黄昏/夜晚、雨雪天气、不同装扮与家居](docs/images/scenes_preview.png)
 
-> 当前为基础框架（v0.1）：宠物 **Petie**（头顶双叶嫩芽的麻薯团子）的占位像素素材、CoreS3 上的「宠物之家」场景（室内/户外、四种时段光照、雨雪天气）、共享的养成逻辑、桌面端与 CoreS3 固件的可运行骨架。
+![食物与成就徽章](docs/images/items_preview.png)
+
+![家居装饰库](docs/images/decor_preview.png)
+
+> v0.2：原创宠物 **Petie**（头顶双叶嫩芽的麻薯团子）16 帧动作；装扮（9 皮肤 + 15 配饰）、10 种食物、番茄钟、19 个成就、35 件家居装饰；CoreS3 上带底部菜单栏的「宠物之家」（室内/户外、四时段光照、雨雪天气）。
 
 ## 目标平台
 
@@ -20,8 +24,9 @@
 
 ```
 assets/sprites/     宠物像素素材源文件（*.sprite），所有平台共用
-assets/scenes/      宠物之家场景素材（*.scene）：道具、场景布局、光照氛围
-tools/              sprite_compiler.py / scene_compiler.py：把素材编译为 C++ 数据
+assets/scenes/      宠物之家场景素材（*.scene）：道具、装饰库、槽位、场景布局、光照氛围
+assets/items/       物品图标（*.icons）：食物 8×8、成就徽章 12×12
+tools/              sprite_compiler.py / scene_compiler.py / item_compiler.py：把素材编译为 C++ 数据
                     render_preview.cpp：用真实渲染代码生成预览图
 core/               共享 C++ 核心：宠物状态、经验/等级、喂食、专注计时、成就、存档编解码、绘制
   include/pixelpetie/  公共头文件（sprite_data.h 为生成文件）
@@ -58,17 +63,18 @@ cd firmware/cores3
 pio run -t upload && pio device monitor
 ```
 
-触摸宠物 = 摸摸；底部按钮：喂食 / 专注 / 形象 / 场景（单击切换室内/户外，长按切换光照：跟随时间→清晨→白天→黄昏→夜晚）。光照默认按本地时间（`main.cpp` 中 `kTzOffsetHours`，默认 UTC+8）自动变化，天气每天随机。通过 USB 串口还可以让它跟随电脑输入、预览光照与天气，见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#串口桥接协议)。
+底部菜单栏：**家**（场景；单击宠物=开心，连点=爱心，长按=摸摸；右上角切换室内/户外与光照）/ **喂食**（单击喂、长按买）/ **专注**（番茄钟）/ **装扮**（皮肤、头/脸/颈/背配饰、家居装饰）/ **成就**。光照默认按本地时间（`main.cpp` 中 `kTzOffsetHours`，默认 UTC+8）自动变化，天气每天随机。通过 USB 串口还可以让它跟随电脑输入、预览光照与天气，见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#串口桥接协议)。
 
 ### 修改像素素材
 
-编辑 `assets/sprites/*.sprite` 或 `assets/scenes/*.scene` 后运行：
+编辑 `assets/` 下的素材文件后运行：
 
 ```bash
 python3 tools/sprite_compiler.py --preview docs/images/sprites_preview.png
 python3 tools/scene_compiler.py
+python3 tools/item_compiler.py --preview docs/images/items_preview.png
 cmake --build build --target pixelpetie_preview
-./build/core/pixelpetie_preview docs/images/scenes_preview.png
+./build/core/pixelpetie_preview docs/images/scenes_preview.png docs/images/decor_preview.png
 ```
 
 ## 文档

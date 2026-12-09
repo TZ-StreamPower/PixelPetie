@@ -17,8 +17,9 @@
 │ sprite_data   帧 / 皮肤调色板 / 配饰叠加层（生成）               │
 │ scene_data    宠物之家道具 / 场景布局 / 光照氛围（生成）         │
 │ scene         分层渲染、光照着色、天空渐变、雨雪与萤火虫        │
-│ PetEngine     状态机：输入→经验、喂食、饥饿、心情、动画帧、事件   │
-│ FocusTimer    专注计时（按墙钟，休眠后仍准确）                    │
+│ item_data     食物 / 成就徽章图标与属性（生成）                   │
+│ PetEngine     输入→经验、金币、食物背包与商店、装扮、家居槽位、     │
+│               番茄钟、成就、行为与动画帧、事件队列                 │
 │ achievements  成就表（apiName 将 1:1 对应 Steam / Game Center）  │
 │ save_codec    key=value 文本存档，向前/向后兼容                  │
 │ Canvas        绘制抽象，drawPet() 做最近邻放大 + 行程合并         │
@@ -32,6 +33,7 @@
      macOS CGEventTap / Linux 待做     - USB 串口桥接（电脑输入→宠物）
    - 托盘菜单 + 快捷键                 - NVS(Preferences) 存档，每 2 分钟
    - 存档：SDL_GetPrefPath/save.txt    - RTC(BM8563) 提供墙钟
+                                       - ui.cpp：底部菜单栏 + 5 个页面
    - platform_services：Steam 接入缝
 ```
 
@@ -41,18 +43,21 @@
 PetEngine engine;                       // 可传入自定义 Rules 调整数值
 engine.hatch(now) / engine.load(saved, now);
 engine.onInput({InputKind::KeyDown}, now);   // 每次按键/点击/触摸
-engine.feed(now);                            // Ok / Full / Cooldown
-engine.startFocus(now, 25);
+engine.feed(now, FoodId::Apple);             // Ok / Full / Cooldown / NoFood
+engine.buyFood(FoodId::Apple); engine.buySkin(..); engine.buyAccessory(..); engine.buyDecor(..);
+engine.toggleAccessory(OverlayId::StrawHat);  // 按部位穿戴/脱下
+engine.placeDecor(SlotId::InWallA, DecorId::WallClock);
+engine.focusStart(now); focusPause/Resume/Skip/Stop(now);  // 番茄钟
 engine.update(now);                          // 每帧调用
 engine.frame(now);                           // 当前应绘制的动画帧
 while (engine.pollEvent(ev)) { ... }         // 升级、成就、专注完成 → UI 提示 / Steam 成就
-drawPet(canvas, frame, skin, accessory, x, y, scale);
+drawPet(canvas, frame, state.outfit, x, y, scale);
 
 // 宠物之家（CoreS3）：每帧顺序 = 背景层 → 动态效果 → 宠物 → 前景层
 SceneView view{SceneId::Outdoor, lightingForHour(hour), weatherForDay(day)};
 drawSceneLayer(canvas, view, Layer::Back, 0, 0, 4);   // 可缓存
 drawSceneEffects(canvas, view, now.ms, 0, 0, 4);       // 雨、雪、萤火虫
-drawPetInScene(canvas, view, frame, skin, accessory, 0, 0, 4);  // 宠物同样受光照着色
+drawPetInScene(canvas, view, frame, state.outfit, 0, 0, 4);  // 宠物同样受光照着色
 drawSceneLayer(canvas, view, Layer::Front, 0, 0, 4);  // 可缓存
 encodeSave(state, buf, size) / decodeSave(text, state);
 ```
@@ -75,6 +80,9 @@ CoreS3 通过 USB CDC（115200）接收文本命令，每行一条：
 | `L <0-3\|a>` | 光照：0 清晨、1 白天、2 黄昏、3 夜晚、`a` 跟随时间 |
 | `W <0-2\|a>` | 天气：0 晴、1 雨、2 雪、`a` 每日天气 |
 | `S <0-1>` | 场景：0 室内、1 户外 |
+| `D` | 打印屏幕尺寸与旋转（排查显示问题） |
+| `C <n>` | 调试：增加 n 金币 |
+| `R` | 重置宠物（新存档） |
 
 计划中的桌面端「伴侣模式」会把全局输入计数转发到串口，让桌上的 CoreS3 和屏幕上的宠物同步敲键盘（见路线图）。后续可平移到 BLE。
 
