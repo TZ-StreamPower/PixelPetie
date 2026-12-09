@@ -2,10 +2,10 @@
 add_library(pixelpetie_core STATIC
   src/achievements.cpp
   src/canvas.cpp
-  src/focus_timer.cpp
   src/pet_engine.cpp
   src/save_codec.cpp
   src/scene.cpp
+  src/generated/item_data.cpp
   src/generated/scene_data.cpp
   src/generated/sprite_data.cpp
 )

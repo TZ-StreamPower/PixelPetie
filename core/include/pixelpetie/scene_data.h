@@ -9,7 +9,7 @@ namespace scenes {
 
 constexpr int kWidth = 80;   // logical pixels
 constexpr int kHeight = 45;
-constexpr int kPaletteSize = 54;  // index 0 = transparent
+constexpr int kPaletteSize = 60;  // index 0 = transparent
 constexpr uint8_t kSkyTopIndex = 11;
 constexpr uint8_t kSkyBottomIndex = 12;
 
@@ -39,6 +39,29 @@ enum class PropId : uint8_t {
   Flowers,
   TallGrass,
   Mushrooms,
+  PaperLanterns,
+  HangingPlant,
+  StarMobile,
+  WallClock,
+  StarPoster,
+  Calendar,
+  Bookcase,
+  TallPlant,
+  Aquarium,
+  RoundRug,
+  CheckerMat,
+  Cushion,
+  Cactus,
+  PlushBear,
+  BookStack,
+  Kite,
+  Balloons,
+  Pine,
+  CherryTree,
+  AppleTree,
+  Stones,
+  Sunflower,
+  Pumpkin,
   Count
 };
 
@@ -56,7 +79,95 @@ enum class LightingId : uint8_t {
   Count
 };
 
+enum class DecorKind : uint8_t {
+  Ceiling,
+  Wall,
+  FloorTall,
+  Rug,
+  FloorSmall,
+  Tree,
+  Garland,
+  GroundSmall,
+  Count
+};
+
+enum class DecorId : uint8_t {
+  StringLights,
+  Picture,
+  Shelf,
+  FloorLamp,
+  Rug,
+  PottedPlant,
+  ToyBall,
+  Tree,
+  Bunting,
+  Flowers,
+  TallGrass,
+  Mushrooms,
+  PaperLanterns,
+  HangingPlant,
+  StarMobile,
+  WallClock,
+  StarPoster,
+  Calendar,
+  Bookcase,
+  TallPlant,
+  Aquarium,
+  RoundRug,
+  CheckerMat,
+  Cushion,
+  Cactus,
+  PlushBear,
+  BookStack,
+  Kite,
+  Balloons,
+  Pine,
+  CherryTree,
+  AppleTree,
+  Stones,
+  Sunflower,
+  Pumpkin,
+  Count
+};
+constexpr uint8_t kNoDecor = 0xFF;  // empty slot
+
+enum class SlotId : uint8_t {
+  InRug,
+  InWallA,
+  InWallB,
+  InTall,
+  InCeiling,
+  InFrontL,
+  InFrontR,
+  OutTree,
+  OutGarland,
+  OutFrontA,
+  OutFrontB,
+  OutFrontC,
+  OutFrontD,
+  Count
+};
+
 enum class Layer : uint8_t { Back, Front };
+enum class Anchor : uint8_t { Top, Center, Bottom };
+
+struct Decor {
+  PropId prop;
+  DecorKind kind;
+  uint8_t level;   // unlock level
+  uint16_t price;  // coins, 0 = owned from the start
+};
+
+struct Slot {
+  const char* id;
+  const char* nameZh;
+  SceneId scene;
+  DecorKind kind;
+  int16_t x, y;  // anchor point in scene pixels
+  Anchor anchor;
+  Layer layer;
+  uint8_t defaultDecor;  // DecorId or kNoDecor
+};
 
 struct Prop {
   const char* id;
@@ -71,6 +182,7 @@ struct Placement {
   int16_t w, h;  // 0 = prop size; larger = tiled
   Layer layer;
   uint8_t lightingMask;  // bit per LightingId
+  int8_t slot;  // >= 0: draw whatever decor the player put in this SlotId
 };
 
 struct Scene {
@@ -82,6 +194,7 @@ struct Scene {
   uint8_t itemCount;
   int16_t petX, petY;
   uint8_t petCropBottom;
+  uint8_t firstSlot, slotCount;  // range in SlotId
 };
 
 struct Lighting {
@@ -98,6 +211,9 @@ extern const bool kEmissive[kPaletteSize];
 extern const Prop kProps[static_cast<int>(PropId::Count)];
 extern const Scene kScenes[static_cast<int>(SceneId::Count)];
 extern const Lighting kLightings[static_cast<int>(LightingId::Count)];
+extern const Decor kDecor[static_cast<int>(DecorId::Count)];
+extern const char* const kDecorKindNamesZh[static_cast<int>(DecorKind::Count)];
+extern const Slot kSlots[static_cast<int>(SlotId::Count)];
 
 }  // namespace scenes
 }  // namespace pixelpetie

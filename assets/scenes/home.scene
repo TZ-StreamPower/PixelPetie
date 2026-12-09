@@ -61,6 +61,12 @@ Y FFD86B window_lit emissive
 2 F7D354 flower_yellow
 3 F4F4F4 flower_white
 4 D9483B mushroom_red
+h FF9A5A lantern emissive
+C 7FD3E8 water
+5 9A9AA6 stone
+6 C2C2CC stone_light
+7 E8892E pumpkin
+8 B8621E pumpkin_dark
 end
 
 # 光照氛围: <id> <中文名> sky=<顶色>,<底色> tint=<室外着色> indoor=<室内着色> [stars]
@@ -68,6 +74,8 @@ lighting dawn  清晨 sky=F4A79A,FBE3C2 tint=FFE4D8 indoor=FFF0E6
 lighting day   白天 sky=6EC1F0,CDEBFA tint=FFFFFF indoor=FFFFFF
 lighting dusk  黄昏 sky=E9785A,F8C88A tint=FFC09C indoor=FFDCC4
 lighting night 夜晚 sky=141C3C,34447A tint=5E6CB0 indoor=8A86B4 stars
+
+# 结构道具（无 kind）构成场景骨架；带 kind 的道具进入家居装饰库，可放进同类槽位
 
 prop wallpaper 壁纸
 vwwwwwww
@@ -115,7 +123,7 @@ kooooooooooooooook
 .kkkkkkkkkkkkkkkk.
 end
 
-prop string_lights 彩灯串
+prop string_lights 彩灯串 kind=ceiling level=1 price=0
 ee............eeee............eeee............eeee............eeee............ee
 ..ee........ee....ee........ee....ee........ee....ee........ee....ee........ee..
 ....eeeeeeee........eeeeeeee........eeeeeeee........eeeeeeee........eeeeeeee....
@@ -123,7 +131,7 @@ ee............eeee............eeee............eeee............eeee............ee
 .......yy..............rr..............cc..............yy..............rr.......
 end
 
-prop picture 风景画
+prop picture 风景画 kind=wall level=1 price=0
 oooooooooooo
 oOOOOOOOOOOo
 oOqqqqqqqqOo
@@ -135,7 +143,7 @@ oOOOOOOOOOOo
 oooooooooooo
 end
 
-prop shelf 置物架
+prop shelf 置物架 kind=wall level=1 price=0
 ..........ll........
 .........lLl........
 .bb.......ll.....kk.
@@ -149,7 +157,7 @@ OOOOOOOOOOOOOOOOOOOO
 .o................o.
 end
 
-prop floor_lamp 落地灯
+prop floor_lamp 落地灯 kind=floor_tall level=1 price=0
 ..sss..
 .sssss.
 sssssss
@@ -174,7 +182,7 @@ sssssss
 .SSSSS.
 end
 
-prop rug 地毯
+prop rug 地毯 kind=rug level=1 price=0
 ...RRRRRRRRRRRRRRRRRRRRRRRRRR...
 .RQRRRRRRRRRRRRRRRRRRRRRRRRRRQR.
 RQRQRQRQRQRQRQRQRQRQRQRQRQRQRQRQ
@@ -182,7 +190,7 @@ RQRQRQRQRQRQRQRQRQRQRQRQRQRQRQRQ
 ...RRRRRRRRRRRRRRRRRRRRRRRRRR...
 end
 
-prop potted_plant 盆栽
+prop potted_plant 盆栽 kind=floor_small level=1 price=0
 ....l.....
 ..l.ll.l..
 ..llLll.l.
@@ -199,7 +207,7 @@ llLlLLlLl.
 ...PPPP...
 end
 
-prop toy_ball 皮球
+prop toy_ball 皮球 kind=floor_small level=1 price=0
 .kkk.
 kZzzk
 kzzzk
@@ -254,7 +262,7 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 end
 
-prop tree 大树
+prop tree 大树 kind=tree level=1 price=0
 .......HHHH.......
 .....HHGGGGHH.....
 ....HGGGIGGGGH....
@@ -315,7 +323,7 @@ oooooo
 .OO...
 end
 
-prop bunting 彩旗
+prop bunting 彩旗 kind=garland level=1 price=0
 eee............................eee
 .11eeeeee................eeeeee...
 ..1...222eeeeeeeeeeeeeeee.bbb.....
@@ -350,7 +358,7 @@ dddddDddddddddddDddddddddddDdd
 .....dDddddddddddDddddddd.....
 end
 
-prop flowers 花丛
+prop flowers 花丛 kind=ground_small level=1 price=0
 .1....2.
 111..222
 .1.3..2.
@@ -359,7 +367,7 @@ prop flowers 花丛
 HIHIHIH.
 end
 
-prop tall_grass 高草
+prop tall_grass 高草 kind=ground_small level=1 price=0
 ..I....
 I.I..I.
 IHI.IH.
@@ -368,7 +376,7 @@ HHHIHHH
 HGHHHGH
 end
 
-prop mushrooms 蘑菇
+prop mushrooms 蘑菇 kind=ground_small level=1 price=0
 .444....
 4Z444...
 44444.4.
@@ -377,24 +385,374 @@ prop mushrooms 蘑菇
 HIHIHHaH
 end
 
+prop paper_lanterns 纸灯笼 kind=ceiling level=3 price=40
+ee............eeee............eeee............eeee............eeee............ee
+..ee........ee....ee........ee....ee........ee....ee........ee....ee........ee..
+....eeeeeeee........eeeeeeee........eeeeeeee........eeeeeeee........eeeeeeee....
+.......ee..............ee..............ee..............ee..............ee.......
+......khhk............khhk............khhk............khhk............khhk......
+......hhhh............hhhh............hhhh............hhhh............hhhh......
+......hRhh............hRhh............hRhh............hRhh............hRhh......
+......khhk............khhk............khhk............khhk............khhk......
+end
+
+prop hanging_plant 吊兰 kind=ceiling level=2 price=30
+....e....
+....e....
+....e....
+...eee...
+..e...e..
+.kpppppk.
+.kPPPPPk.
+..kpppk..
+.lLl.lLl.
+l.Ll.L.ll
+l..lLl..l
+...l.l...
+..L...L..
+..l......
+end
+
+prop star_mobile 星星挂饰 kind=ceiling level=6 price=60
+.........e.........
+.........e.........
+ooooooooooooooooooo
+e........e........e
+e........e........e
+e........y........e
+y.......yyy.......y
+yy.......y.......yy
+y.................y
+end
+
+prop wall_clock 挂钟 kind=wall level=2 price=25
+..kkkkk..
+.kZZZZZk.
+kZZZkZZZk
+kZZZkZZZk
+kZZZkkkZk
+kZZZZZZZk
+kZZZZZZZk
+.kZZZZZk.
+..kkkkk..
+end
+
+prop star_poster 星空海报 kind=wall level=4 price=35
+ZZZZZZZZZZ
+ZbbbbbbbbZ
+Zbb2bbbbbZ
+Zbbbbbb2bZ
+Zbbbb2bbbZ
+Zbbb222bbZ
+Zbbbb2bbbZ
+Zb2bbbbbbZ
+ZbbbbbbbbZ
+ZjjjjjjjjZ
+ZZZZZZZZZZ
+end
+
+prop calendar 日历 kind=wall level=3 price=20
+..k..k..
+rrrrrrrr
+rrrrrrrr
+ZZZZZZZZ
+ZkZkZkZZ
+ZZZZZZZZ
+ZkZkZkZk
+ZZZZZZZZ
+ZkZrZkZZ
+ZZZZZZZZ
+end
+
+prop bookcase 书柜 kind=floor_tall level=5 price=60
+oooooooooooooo
+oOOOOOOOOOOOOo
+obbmnn.bnmmb.o
+obbmnn.bnmmb.o
+obbmnnZbnmmbZo
+oooooooooooooo
+oOOOOOOOOOOOOo
+on.mbbbl.pp..o
+on.mbbbl.pp..o
+onZmbbblZPPZZo
+oooooooooooooo
+oOOOOOOOOOOOOo
+obbbb..nnmm..o
+obbbb..nnmm..o
+obbbbZZnnmmZZo
+oooooooooooooo
+oOOOOOOOOOOOOo
+o............o
+o............o
+oooooooooooooo
+end
+
+prop tall_plant 龟背竹 kind=floor_tall level=3 price=45
+...ll..LL...
+..lllLLLLl..
+.llLlL.lLll.
+lll.lLlLlLll
+lLlllL.lllL.
+.lL.lLlLllL.
+..llL.lLll..
+lll.lLl.lLll
+lLlLlL.lLLl.
+.llL.lLl.l..
+...lLLLll...
+.....LL.....
+.....lL.....
+.....L......
+..ppppppp...
+..PPPPPPP...
+...ppppp....
+...ppppp....
+...pPppp....
+....PPP.....
+end
+
+prop aquarium 鱼缸 kind=floor_tall level=9 price=90
+kkkkkkkkkkkkkk
+kCCCCCCCCCCCCk
+kCC7CCCCCCCCCk
+kC777CCCCCCCCk
+kCC7CCCClCCCCk
+kCCCCCCClCC7Ck
+kCCCClCClC777k
+kCCClLClLCC7Ck
+kdddLdLdLddddk
+kkkkkkkkkkkkkk
+.oOOOOOOOOOOo.
+.o..........o.
+.o..........o.
+.oOOOOOOOOOOo.
+.o..........o.
+.oo........oo.
+end
+
+prop round_rug 圆地毯 kind=rug level=4 price=40
+.....QQQQQQQQQQQQQQQQ.....
+.QQQbbbbbbbbbbbbbbbbbbQQQ.
+QQQbbbbbbbbbbbbbbbbbbbbQQQ
+.QQQbbbbbbbbbbbbbbbbbbQQQ.
+.....QQQQQQQQQQQQQQQQ.....
+end
+
+prop checker_mat 格子垫 kind=rug level=7 price=50
+..bbbZZZbbbZZZbbbZZZbbbZZZ..
+.ZZZbbbZZZbbbZZZbbbZZZbbbZZ.
+bbbZZZbbbZZZbbbZZZbbbZZZbbbZ
+.ZZZbbbZZZbbbZZZbbbZZZbbbZZ.
+..bbbZZZbbbZZZbbbZZZbbbZZZ..
+end
+
+prop cushion 坐垫 kind=floor_small level=2 price=20
+..mmmmmm..
+.mmZmmmmm.
+mmmmmmmmmm
+mRmmmmmmRm
+.mmmmmmmm.
+end
+
+prop cactus 仙人掌 kind=floor_small level=3 price=25
+...l...
+..lLl..
+l.lLl..
+lLlLl.l
+.llLlLl
+..lLll.
+..lLl..
+kpppppk
+.PPPPP.
+.ppppp.
+end
+
+prop plush_bear 毛绒小熊 kind=floor_small level=6 price=50
+.tt...tt.
+tQtttttQt
+.ttttttt.
+.tktttkt.
+.tttQttt.
+..ttkttt.
+.ttttttt.
+tttQQQttt
+ttQQQQQtt
+.tt...tt.
+end
+
+prop book_stack 一摞书 kind=floor_small level=4 price=30
+..bbbbbbb
+.ZZZZZZZb
+mmmmmmm..
+mZZZZZZm.
+nnnnnnnnn
+nZZZZZZZn
+RRRRRRRR.
+end
+
+prop kite 风筝 kind=garland level=5 price=40
+......k......
+.....krk.....
+....krrrk....
+...krr2rrk...
+..krrr2rrrk..
+.k2222222222k
+..krrr2rrrk..
+...krr2rrk...
+....krrrk....
+.....krk.....
+......e......
+.......e.....
+......1e.....
+........e2...
+........e....
+........1e...
+end
+
+prop balloons 气球串 kind=garland level=3 price=30
+..rrr........
+..rrZr..bbb..
+.rrrrr.bbZbb.
+.rrrrr.bbbbb.
+..rrr...bbb..
+...e.22..e...
+...e2222.e...
+....222Z.e...
+....e22..e...
+....e.e.e....
+.....eee.....
+......e......
+......e......
+......e......
+end
+
+prop pine 松树 kind=tree level=4 price=50
+.......H........
+......HGH.......
+.....HGGGH......
+.....HGGIGH.....
+....HGGGGGH.....
+....HHGGGHH.....
+...HGGGGGGGH....
+...HGGIGGGGGH...
+..HGGGGGGGGGGH..
+..HHGGGGGGGGHH..
+.HGGGGIGGGGGGGH.
+HGGGGGGGGGGGGGH.
+HHHHHHHHHHHHHHH.
+.......tT.......
+.......tT.......
+.......tT.......
+.......tT.......
+.......tT.......
+.......tT.......
+......ttTT......
+end
+
+prop cherry_tree 樱花树 kind=tree level=8 price=80
+......111111......
+...111111111111...
+..13111131111311..
+.1111111113111111.
+111111111111113111
+131111111131311311
+111331111111111311
+111313111111111311
+111131111111131311
+.1111111311111111.
+..11111111111111..
+...111113111111...
+......111111......
+........tT........
+........tT........
+........tT........
+........tT........
+........tT........
+........tT........
+........tT........
+........tT........
+........tT........
+.......ttTT.......
+end
+
+prop apple_tree 苹果树 kind=tree level=6 price=60
+......HHHHHH......
+...HHHGGIGIGHHH...
+..HIGGGIGGGIGGIH..
+.HGGG4GIGIGG4I4IH.
+.HGGGGGIGGGGG4GGH.
+HIGGG4GGGIG4GGGGGH
+HGGG4GG4IGGGGIGIGH
+HGGGGIIGGGIGGGG4GH
+HGGIGGGGGIGGGGIGGH
+.HIG4G4G4GGGGGGGH.
+.HGGGGGG4I4GGIGGH.
+..HGGGIGGGGGGGGH..
+...HHHGGGGGGHHH...
+......HHHHHH......
+........tT........
+........tT........
+........tT........
+........tT........
+........tT........
+........tT........
+........tT........
+........tT........
+.......ttTT.......
+end
+
+prop stones 鹅卵石 kind=ground_small level=2 price=15
+..55...6..
+.5665.666.
+566655665.
+5555555555
+end
+
+prop sunflower 向日葵 kind=ground_small level=5 price=35
+.2.2.2.
+2222222
+.2DDD2.
+22DDD22
+.2DDD2.
+2222222
+.2.G.2.
+...G...
+..GG...
+...GG..
+...G...
+HIHGHIH
+end
+
+prop pumpkin 南瓜 kind=ground_small level=7 price=45
+....GG...
+...G.....
+.787877..
+77878777.
+778787778
+778787778
+.7787877.
+HIHIHIHIH
+end
+
 # 场景: 图层 back = 宠物身后，front = 宠物身前
 #   sky                         先画整幅天空渐变
 #   tile <prop> x y w h <layer> 平铺填充
 #   place <prop> x y <layer> [only=<lighting,...>]
+#   slot <id> <中文名> <kind> x y <anchor> <layer> default=<prop|none>
+#        装饰槽位：玩家可从同 kind 的装饰库中自选；anchor = top/center/bottom（道具的上中/正中/下中对齐 x,y）
 #   pet x y crop=<n>            宠物位置；crop 裁掉底部 n 行（室外不画书桌）
 scene indoor 室内
 tile wallpaper 0 0 80 28 back
 tile wainscot 0 28 80 4 back
 tile floor 0 32 80 13 back
 place window 6 6 back
-place picture 30 8 back
-place shelf 52 6 back
-place string_lights 0 0 back
-place floor_lamp 71 21 back
-place rug 24 38 back
+slot in_rug 地毯 rug 40 43 bottom back default=rug
+slot in_wall_a 墙面左 wall 36 12 center back default=picture
+slot in_wall_b 墙面右 wall 62 11 center back default=shelf
+slot in_tall 立式家具 floor_tall 74 43 bottom back default=floor_lamp
+slot in_ceiling 吊饰 ceiling 40 0 top back default=string_lights
 pet 32 26 crop=0
-place potted_plant 1 31 front
-place toy_ball 60 39 front
+slot in_front_l 前景左 floor_small 6 45 bottom front default=potted_plant
+slot in_front_r 前景右 floor_small 62 44 bottom front default=toy_ball
 end
 
 scene outdoor 户外
@@ -404,16 +762,16 @@ place moon 62 3 back only=night
 place cloud 6 5 back
 place cloud 36 9 back
 place hills 0 22 back
-place tree 1 11 back
 tile fence 19 27 32 7 back
 place house 52 13 back
-place bunting 18 13 back
+slot out_tree 庭院树 tree 10 35 bottom back default=tree
+slot out_garland 彩饰 garland 35 13 top back default=bunting
 tile grass_edge 0 32 80 3 back
 tile grass 0 35 80 10 back
 place dirt_patch 25 39 back
 pet 32 26 crop=3
-place flowers 4 39 front
-place tall_grass 22 39 front
-place mushrooms 56 40 front
-place flowers 68 40 front
+slot out_front_a 花草左 ground_small 8 45 bottom front default=flowers
+slot out_front_b 花草中 ground_small 25 45 bottom front default=tall_grass
+slot out_front_c 花草右 ground_small 60 45 bottom front default=mushrooms
+slot out_front_d 花草远 ground_small 72 45 bottom front default=flowers
 end

@@ -28,9 +28,13 @@ class Sheet:
     width: int = 0
     height: int = 0
     palette: list[tuple[str, str, str]] = field(default_factory=list)  # (char, hex, name)
-    skins: list[tuple[str, str, dict[str, str]]] = field(default_factory=list)
+    skins: list[tuple[str, str, dict[str, str], dict[str, str]]] = field(default_factory=list)
     frames: dict[str, list[str]] = field(default_factory=dict)
-    overlays: dict[str, tuple[str, list[str]]] = field(default_factory=dict)
+    # name -> (zh, rows, attrs)
+    overlays: dict[str, tuple[str, list[str], dict[str, str]]] = field(default_factory=dict)
+
+
+SLOTS = ["head", "face", "neck", "back"]
 
 
 class SpriteError(Exception):
@@ -74,8 +78,9 @@ def parse(path: Path, sheet: Sheet) -> None:
                 sheet.palette.append((ch, hx.upper(), name))
         elif kw == "skin":
             sid, name_zh = parts[1], parts[2]
-            overrides = dict(p.split("=") for p in parts[3:])
-            sheet.skins.append((sid, name_zh, overrides))
+            kv = dict(p.split("=") for p in parts[3:])
+            meta = {k: kv.pop(k) for k in ("level", "price") if k in kv}
+            sheet.skins.append((sid, name_zh, kv, meta))
         elif kw == "frame":
             name = parts[1]
             if len(parts) >= 5 and parts[2] == "=" and parts[3] == "mirror":
@@ -88,8 +93,14 @@ def parse(path: Path, sheet: Sheet) -> None:
                 sheet.frames[name] = rows
         elif kw == "overlay":
             name, name_zh = parts[1], parts[2]
+            attrs = {}
+            for p in parts[3:]:
+                k, _, v = p.partition("=")
+                attrs[k] = v if v else "1"
+            if attrs.get("slot", "head") not in SLOTS:
+                raise SpriteError(f"overlay {name}: unknown slot {attrs.get('slot')!r}")
             rows, i = block(i)
-            sheet.overlays[name] = (name_zh, rows)
+            sheet.overlays[name] = (name_zh, rows, attrs)
         else:
             raise SpriteError(f"{path.name}:{i}: unknown keyword {kw!r}")
 
@@ -107,7 +118,7 @@ def validate(sheet: Sheet) -> None:
             for ch in row:
                 if ch != "." and ch not in chars:
                     raise SpriteError(f"{label} row {y}: unknown colour char {ch!r}")
-    for sid, _, ov in sheet.skins:
+    for sid, _, ov, _ in sheet.skins:
         for ch in ov:
             if ch not in chars:
                 raise SpriteError(f"skin {sid}: unknown colour char {ch!r}")
@@ -137,10 +148,13 @@ def generate(sheet: Sheet) -> tuple[str, str]:
     h += ["  Count\n};\n\n", "enum class OverlayId : uint8_t {\n  None,\n"]
     h += [f"  {camel(n)},\n" for n in sheet.overlays]
     h += ["  Count\n};\n\n", "enum class SkinId : uint8_t {\n"]
-    h += [f"  {camel(s)},\n" for s, _, _ in sheet.skins]
+    h += [f"  {camel(s)},\n" for s, *_ in sheet.skins]
     h += ["  Count\n};\n\n",
-          "struct Skin {\n  const char* id;\n  const char* nameZh;\n  Rgb palette[kPaletteSize];\n};\n\n",
-          "struct Overlay {\n  const char* id;\n  const char* nameZh;\n  const uint8_t* pixels;\n};\n\n",
+          "enum class Slot : uint8_t {\n" + "".join(f"  {camel(x)},\n" for x in SLOTS) + "  Count\n};\n\n",
+          "struct Skin {\n  const char* id;\n  const char* nameZh;\n  uint8_t level;   // unlock level\n"
+          "  uint16_t price;  // coins, 0 = owned from the start\n  Rgb palette[kPaletteSize];\n};\n\n",
+          "struct Overlay {\n  const char* id;\n  const char* nameZh;\n  Slot slot;\n  uint8_t level;\n"
+          "  uint16_t price;\n  bool behind;  // drawn before the body\n  const uint8_t* pixels;\n};\n\n",
           "// Row-major palette indices, kWidth * kHeight bytes per frame.\n",
           "extern const uint8_t kFrames[static_cast<int>(FrameId::Count)][kWidth * kHeight];\n",
           "extern const char* const kFrameNames[static_cast<int>(FrameId::Count)];\n",
@@ -164,53 +178,65 @@ def generate(sheet: Sheet) -> tuple[str, str]:
     c.append("const char* const kFrameNames[static_cast<int>(FrameId::Count)] = {\n")
     c += [f'  "{n}",\n' for n in sheet.frames]
     c.append("};\n\n")
-    for name, (_, rows) in sheet.overlays.items():
+    for name, (_, rows, _) in sheet.overlays.items():
         c.append(f"static const uint8_t kOverlay{camel(name)}[{n_px}] = {{\n{pixels(rows)}\n}};\n\n")
     c.append("const Overlay kOverlays[static_cast<int>(OverlayId::Count)] = {\n")
-    c.append('  {"none", "无", nullptr},\n')
-    for name, (zh, _) in sheet.overlays.items():
-        c.append(f'  {{"{name}", "{zh}", kOverlay{camel(name)}}},\n')
+    c.append('  {"none", "无", Slot::Head, 0, 0, false, nullptr},\n')
+    for name, (zh, _, a) in sheet.overlays.items():
+        c.append(f'  {{"{name}", "{zh}", Slot::{camel(a.get("slot", "head"))}, {int(a.get("level", 0))}, '
+                 f'{int(a.get("price", 0))}, {"true" if "behind" in a else "false"}, kOverlay{camel(name)}}},\n')
     c.append("};\n\n")
     c.append("const Skin kSkins[static_cast<int>(SkinId::Count)] = {\n")
-    for sid, zh, ov in sheet.skins:
+    for sid, zh, ov, meta in sheet.skins:
         cols = ["{0, 0, 0}"] + [rgb(ov.get(ch, hx)) for ch, hx, _ in sheet.palette]
-        c.append(f'  {{"{sid}", "{zh}", {{' + ", ".join(cols) + "}},\n")
+        c.append(f'  {{"{sid}", "{zh}", {int(meta.get("level", 1))}, {int(meta.get("price", 0))}, {{'
+                 + ", ".join(cols) + "}},\n")
     c.append("};\n\n}  // namespace sprites\n}  // namespace pixelpetie\n")
     return "".join(h), "".join(c)
 
 
-def preview(sheet: Sheet, out: Path, scale: int = 8) -> None:
+def preview(sheet: Sheet, out: Path, scale: int = 6) -> None:
+    """Row 1: every frame. Row 2: every skin. Row 3+: every accessory."""
     from PIL import Image  # type: ignore
 
-    names = list(sheet.frames)
-    cols = len(names) + len(sheet.overlays)
-    rows = len(sheet.skins)
+    base_pal = {ch: hx for ch, hx, _ in sheet.palette}
+    idle = next(iter(sheet.frames.values()))
+
+    def compose(rows, over=None, behind=False):
+        if over is None:
+            return rows
+        out_rows = []
+        for orow, brow in zip(over, rows):
+            if behind:
+                out_rows.append("".join(b if b != "." else o for o, b in zip(orow, brow)))
+            else:
+                out_rows.append("".join(o if o != "." else b for o, b in zip(orow, brow)))
+        return out_rows
+
+    tiles = [[(rows, base_pal) for rows in sheet.frames.values()]]
+    tiles.append([(idle, {**base_pal, **ov}) for _, _, ov, _ in sheet.skins])
+    acc = [(compose(idle, rows, "behind" in a), base_pal) for _, rows, a in sheet.overlays.values()]
+    per_row = max(len(tiles[0]), 8)
+    for k in range(0, len(acc), per_row):
+        tiles.append(acc[k:k + per_row])
+    cols = max(len(r) for r in tiles)
     pad = scale * 2
     W = cols * (sheet.width * scale + pad) + pad
-    H = rows * (sheet.height * scale + pad) + pad
+    H = len(tiles) * (sheet.height * scale + pad) + pad
     img = Image.new("RGB", (W, H), (240, 240, 244))
-    for r, (_, _, ov) in enumerate(sheet.skins):
-        colour = {ch: ov.get(ch, hx) for ch, hx, _ in sheet.palette}
-        images = [sheet.frames[n] for n in names]
-        # overlays are previewed on top of idle_open
-        for _, orows in sheet.overlays.values():
-            base = sheet.frames[names[0]]
-            images.append(["".join(o if o != "." else b for o, b in zip(orow, brow))
-                           for orow, brow in zip(orows, base)])
-        for col, rows_ in enumerate(images):
+    for r, row in enumerate(tiles):
+        for col, (rows_, pal) in enumerate(row):
             ox = pad + col * (sheet.width * scale + pad)
             oy = pad + r * (sheet.height * scale + pad)
-            for y, row in enumerate(rows_):
-                for x, ch in enumerate(row):
+            for y, line in enumerate(rows_):
+                for x, ch in enumerate(line):
                     if ch == ".":
                         continue
-                    hx = colour[ch]
+                    hx = pal[ch]
                     rgbv = tuple(int(hx[i:i + 2], 16) for i in (0, 2, 4))
-                    for dy in range(scale):
-                        for dx in range(scale):
-                            img.putpixel((ox + x * scale + dx, oy + y * scale + dy), rgbv)
+                    img.paste(rgbv, (ox + x * scale, oy + y * scale, ox + (x + 1) * scale, oy + (y + 1) * scale))
     out.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out)
+    img.save(out, optimize=True)
 
 
 def main() -> int:

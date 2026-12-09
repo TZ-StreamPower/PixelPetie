@@ -7,6 +7,7 @@
 // Dependency-free: includes a tiny uncompressed PNG writer.
 #include <cstdio>
 #include <cstring>
+#include <initializer_list>
 #include <vector>
 
 #include "pixelpetie/pixelpetie.h"
@@ -92,15 +93,48 @@ bool ImageCanvas::writePng(const char* path) const {
 struct Shot {
   SceneView view;
   sprites::FrameId frame;
-  sprites::SkinId skin;
-  sprites::OverlayId acc;
+  Outfit outfit;
   uint32_t ms;
 };
+
+Outfit outfit(sprites::SkinId skin, std::initializer_list<sprites::OverlayId> acc) {
+  Outfit o;
+  o.skin = skin;
+  for (auto a : acc) o.slots[static_cast<int>(sprites::kOverlays[static_cast<int>(a)].slot)] = a;
+  return o;
+}
+
+// Decor library sheet: every decor item grouped by kind, on a light card.
+bool writeDecorSheet(const char* path) {
+  using namespace scenes;
+  const int scale = 3, pad = 6, rowH = 30 * scale;
+  const int kinds = static_cast<int>(DecorKind::Count);
+  ImageCanvas img(1000, pad + kinds * (rowH + pad), Rgb{36, 34, 46});
+  for (int k = 0; k < kinds; ++k) {
+    int x = pad;
+    const int y = pad + k * (rowH + pad);
+    img.fillRect(0, y - 2, 1000, rowH + 4, Rgb{58, 55, 72});
+    for (int i = 0; i < static_cast<int>(DecorId::Count); ++i) {
+      if (static_cast<int>(kDecor[i].kind) != k) continue;
+      int w, h;
+      decorSize(static_cast<DecorId>(i), w, h);
+      const int s = (h * scale > rowH || w * scale > 260) ? (w > 40 ? 1 : 2) : scale;
+      img.fillRect(x, y, w * s + 8, rowH, Rgb{238, 232, 220});
+      drawDecorIcon(img, static_cast<DecorId>(i), x + 4, y + (rowH - h * s) / 2, s, kDecor[i].price > 0 && i % 5 == 4);
+      x += w * s + 8 + pad;
+    }
+  }
+  return img.writePng(path);
+}
 
 }  // namespace
 
 int main(int argc, char** argv) {
   const char* out = argc > 1 ? argv[1] : "scenes_preview.png";
+  if (argc > 2) {
+    if (!writeDecorSheet(argv[2])) return 1;
+    std::printf("wrote %s\n", argv[2]);
+  }
   using scenes::LightingId;
   using scenes::SceneId;
   using sprites::FrameId;
@@ -111,12 +145,43 @@ int main(int argc, char** argv) {
   const LightingId lights[] = {LightingId::Dawn, LightingId::Day, LightingId::Dusk, LightingId::Night};
   for (SceneId sc : {SceneId::Indoor, SceneId::Outdoor})
     for (LightingId l : lights)
-      shots.push_back({{sc, l, Weather::Clear}, FrameId::IdleOpen, SkinId::Mochi, OverlayId::None, 1000});
-  // weather & variety row
-  shots.push_back({{SceneId::Outdoor, LightingId::Day, Weather::Rain}, FrameId::TapLeft, SkinId::Matcha, OverlayId::None, 4321});
-  shots.push_back({{SceneId::Outdoor, LightingId::Dusk, Weather::Snow}, FrameId::Eat, SkinId::Peach, OverlayId::None, 2222});
-  shots.push_back({{SceneId::Indoor, LightingId::Night, Weather::Rain}, FrameId::TapRight, SkinId::Taro, OverlayId::Headphones, 3333});
-  shots.push_back({{SceneId::Indoor, LightingId::Day, Weather::Snow}, FrameId::Sleep, SkinId::Mochi, OverlayId::Headphones, 5555});
+      shots.push_back({{sc, l, Weather::Clear, nullptr}, FrameId::IdleOpen, Outfit{}, 1000});
+  // weather, outfits and redecorated homes
+  static uint8_t cozy[kDecorSlots], garden[kDecorSlots];
+  for (int i = 0; i < kDecorSlots; ++i) cozy[i] = garden[i] = scenes::kSlots[i].defaultDecor;
+  using scenes::DecorId;
+  using scenes::SlotId;
+  auto set = [](uint8_t* d, SlotId s, DecorId v) { d[static_cast<int>(s)] = static_cast<uint8_t>(v); };
+  set(cozy, SlotId::InCeiling, DecorId::PaperLanterns);
+  set(cozy, SlotId::InWallA, DecorId::WallClock);
+  set(cozy, SlotId::InWallB, DecorId::StarPoster);
+  set(cozy, SlotId::InTall, DecorId::Bookcase);
+  set(cozy, SlotId::InRug, DecorId::RoundRug);
+  set(cozy, SlotId::InFrontL, DecorId::PlushBear);
+  set(cozy, SlotId::InFrontR, DecorId::Cactus);
+  set(garden, SlotId::OutTree, DecorId::CherryTree);
+  set(garden, SlotId::OutGarland, DecorId::Kite);
+  set(garden, SlotId::OutFrontA, DecorId::Sunflower);
+  set(garden, SlotId::OutFrontB, DecorId::Stones);
+  set(garden, SlotId::OutFrontC, DecorId::Pumpkin);
+  set(garden, SlotId::OutFrontD, DecorId::Sunflower);
+  using O = OverlayId;
+  shots.push_back({{SceneId::Outdoor, LightingId::Day, Weather::Rain, nullptr}, FrameId::Happy,
+                   outfit(SkinId::Matcha, {O::StrawHat}), 4321});
+  shots.push_back({{SceneId::Outdoor, LightingId::Dusk, Weather::Snow, garden}, FrameId::Love,
+                   outfit(SkinId::Peach, {O::Beanie, O::BellCollar}), 2222});
+  shots.push_back({{SceneId::Indoor, LightingId::Night, Weather::Rain, cozy}, FrameId::WorkLeft,
+                   outfit(SkinId::Taro, {O::Headphones, O::RoundGlasses}), 3333});
+  shots.push_back({{SceneId::Indoor, LightingId::Day, Weather::Clear, cozy}, FrameId::Celebrate,
+                   outfit(SkinId::Sakura, {O::Crown, O::Wings, O::BowTie}), 5555});
+  shots.push_back({{SceneId::Outdoor, LightingId::Day, Weather::Clear, garden}, FrameId::Pat,
+                   outfit(SkinId::Lemon, {O::FlowerClip, O::Balloon}), 100});
+  shots.push_back({{SceneId::Outdoor, LightingId::Night, Weather::Clear, garden}, FrameId::Sleep,
+                   outfit(SkinId::Starry, {O::Cape}), 7777});
+  shots.push_back({{SceneId::Indoor, LightingId::Dawn, Weather::Snow, cozy}, FrameId::Hungry,
+                   outfit(SkinId::Mint, {O::Sunglasses, O::StarNecklace}), 100});
+  shots.push_back({{SceneId::Indoor, LightingId::Dusk, Weather::Clear, nullptr}, FrameId::Yawn,
+                   outfit(SkinId::Cocoa, {O::PartyHat, O::StarSticker}), 100});
 
   const int scale = 3, pad = 8, cols = 4;
   const int tw = scenes::kWidth * scale, th = scenes::kHeight * scale;
@@ -128,7 +193,7 @@ int main(int argc, char** argv) {
     const int y = pad + static_cast<int>(i / cols) * (th + pad);
     drawSceneLayer(img, s.view, scenes::Layer::Back, x, y, scale);
     drawSceneEffects(img, s.view, s.ms, x, y, scale);
-    drawPetInScene(img, s.view, s.frame, s.skin, s.acc, x, y, scale);
+    drawPetInScene(img, s.view, s.frame, s.outfit, x, y, scale);
     drawSceneLayer(img, s.view, scenes::Layer::Front, x, y, scale);
   }
   if (!img.writePng(out)) {

@@ -27,7 +27,27 @@ Now App::now() const {
   return Now{static_cast<uint32_t>(std::time(nullptr)), static_cast<uint32_t>(SDL_GetTicks())};
 }
 
+namespace {
+int32_t localUtcOffsetSeconds() {
+  const std::time_t t = std::time(nullptr);
+  std::tm local{}, utc{};
+#if defined(_WIN32)
+  localtime_s(&local, &t);
+  gmtime_s(&utc, &t);
+#else
+  localtime_r(&t, &local);
+  gmtime_r(&t, &utc);
+#endif
+  local.tm_isdst = 0;
+  utc.tm_isdst = 0;
+  return static_cast<int32_t>(std::difftime(std::mktime(&local), std::mktime(&utc)));
+}
+}  // namespace
+
 bool App::init() {
+  Rules rules;
+  rules.utcOffsetSeconds = localUtcOffsetSeconds();
+  engine_ = PetEngine(rules);
   if (!SDL_Init(SDL_INIT_VIDEO)) {
     SDL_Log("SDL_Init failed: %s", SDL_GetError());
     return false;
@@ -60,7 +80,7 @@ void App::createTray() {
   // Tray icon is rendered from the same sprite data as the pet.
   SDL_Surface* icon = SDL_CreateSurface(sprites::kWidth, sprites::kHeight, SDL_PIXELFORMAT_RGBA32);
   if (icon) {
-    const auto& pal = sprites::kSkins[static_cast<int>(engine_.state().skin)].palette;
+    const auto& pal = sprites::kSkins[static_cast<int>(engine_.state().outfit.skin)].palette;
     const uint8_t* px = sprites::kFrames[static_cast<int>(sprites::FrameId::IdleOpen)];
     for (int y = 0; y < sprites::kHeight; ++y)
       for (int x = 0; x < sprites::kWidth; ++x) {
@@ -83,7 +103,7 @@ void App::createTray() {
   addTrayButton(menu, "Feed (F)", this, Feed{});
   addTrayButton(menu, "Focus 25 min (P)", this, Focus{});
   addTrayButton(menu, "Next skin (S)", this, Skin{});
-  addTrayButton(menu, "Next accessory (A)", this, Acc{});
+  addTrayButton(menu, "Next hat (A)", this, Acc{});
   addTrayButton(menu, "Quit (Esc)", this, Quit{});
 }
 
@@ -193,37 +213,68 @@ void App::drainGameEvents() {
         std::snprintf(buf, sizeof(buf), "Focus done: %u min", unsigned(ev.value));
         toast(buf);
         break;
-      case GameEventKind::Fed:
+      case GameEventKind::BreakCompleted:
+        toast("Break over");
+        break;
+      default:
         break;
     }
   }
 }
 
 void App::feed() {
-  switch (engine_.feed(now())) {
+  // Desktop quick-feed: eat the first food in the bag, buying a rice ball if empty.
+  items::FoodId food = engine_.firstOwnedFood();
+  if (food == items::FoodId::Count) {
+    if (engine_.buyFood(items::FoodId::RiceBall) != ShopResult::Ok) {
+      toast("No food, no coins");
+      return;
+    }
+    food = items::FoodId::RiceBall;
+  }
+  switch (engine_.feed(now(), food)) {
     case FeedResult::Ok: break;
     case FeedResult::Full: toast("I'm full!"); break;
     case FeedResult::Cooldown: toast("Not hungry yet"); break;
+    case FeedResult::NoFood: toast("No food"); break;
   }
 }
 
 void App::startFocus(uint32_t minutes) {
-  engine_.startFocus(now(), minutes);
+  if (engine_.focusPhase() != FocusPhase::Idle) {
+    engine_.focusStop(now());
+    toast("Focus stopped");
+    return;
+  }
+  engine_.setFocusLength(static_cast<uint8_t>(minutes));
+  engine_.focusStart(now());
   toast("Focus started");
 }
 
 void App::cycleSkin() {
   const int n = static_cast<int>(sprites::SkinId::Count);
-  int cur = static_cast<int>(engine_.state().skin);
+  const int cur = static_cast<int>(engine_.state().outfit.skin);
   for (int i = 1; i <= n; ++i)
     if (engine_.equipSkin(static_cast<sprites::SkinId>((cur + i) % n))) break;
 }
 
 void App::cycleAccessory() {
+  // Cycle through owned head accessories, then "none".
   const int n = static_cast<int>(sprites::OverlayId::Count);
-  int cur = static_cast<int>(engine_.state().accessory);
-  for (int i = 1; i <= n; ++i)
-    if (engine_.equipAccessory(static_cast<sprites::OverlayId>((cur + i) % n))) break;
+  const auto head = static_cast<int>(sprites::Slot::Head);
+  const int cur = static_cast<int>(engine_.state().outfit.slots[head]);
+  for (int i = 1; i <= n; ++i) {
+    const int next = (cur + i) % n;
+    const auto id = static_cast<sprites::OverlayId>(next);
+    if (next == 0) {  // none: take off the current one
+      if (cur != 0) engine_.toggleAccessory(static_cast<sprites::OverlayId>(cur));
+      return;
+    }
+    if (sprites::kOverlays[next].slot == sprites::Slot::Head && ownsAccessory(engine_.state(), id)) {
+      engine_.toggleAccessory(id);
+      return;
+    }
+  }
 }
 
 void App::toast(const std::string& text) {
@@ -237,7 +288,9 @@ void App::render() {
   const Now n = now();
   SdlCanvas canvas(renderer_);
   const PetState& s = engine_.state();
-  drawPet(canvas, engine_.frame(n), s.skin, s.accessory, 0, 0, kScale);
+  drawPet(canvas, engine_.frame(n), s.outfit, 0, 0, kScale);
+  const int food = engine_.eatingFood(n);
+  if (food >= 0) drawFoodIcon(canvas, static_cast<items::FoodId>(food), 10 * kScale, 9 * kScale, 4);
   if (showHud_) drawHud();
   SDL_RenderPresent(renderer_);
 }
@@ -251,9 +304,10 @@ void App::drawHud() {
 
   char line[64];
   SDL_SetRenderDrawColor(renderer_, 255, 255, 255, 255);
-  if (engine_.focus().running()) {
-    const uint32_t left = engine_.focus().remainingSeconds(now().sec);
-    std::snprintf(line, sizeof(line), "Focus %02u:%02u", unsigned(left / 60), unsigned(left % 60));
+  if (engine_.focusPhase() != FocusPhase::Idle) {
+    const uint32_t left = engine_.focusRemaining(now());
+    std::snprintf(line, sizeof(line), "%s %02u:%02u", engine_.focusPhase() == FocusPhase::Focus ? "Focus" : "Break",
+                  unsigned(left / 60), unsigned(left % 60));
   } else {
     std::snprintf(line, sizeof(line), "Lv.%u  %u/%u", unsigned(s.level), unsigned(s.xp),
                   unsigned(xpToNextLevel(s.level)));

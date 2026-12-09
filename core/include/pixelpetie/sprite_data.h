@@ -8,7 +8,7 @@ namespace sprites {
 
 constexpr int kWidth = 16;
 constexpr int kHeight = 16;
-constexpr int kPaletteSize = 12;  // index 0 = transparent
+constexpr int kPaletteSize = 26;  // index 0 = transparent
 
 enum class FrameId : uint8_t {
   IdleOpen,
@@ -17,32 +17,75 @@ enum class FrameId : uint8_t {
   TapRight,
   Eat,
   Sleep,
+  Happy,
+  Love,
+  Hungry,
+  WorkLeft,
+  WorkRight,
+  Yawn,
+  LookLeft,
+  LookRight,
+  Celebrate,
+  Pat,
   Count
 };
 
 enum class OverlayId : uint8_t {
   None,
   Headphones,
+  StrawHat,
+  PartyHat,
+  Crown,
+  Beanie,
+  FlowerClip,
+  RoundGlasses,
+  Sunglasses,
+  StarSticker,
+  BowTie,
+  BellCollar,
+  StarNecklace,
+  Wings,
+  Cape,
+  Balloon,
   Count
 };
 
 enum class SkinId : uint8_t {
   Mochi,
+  Peach,
+  Lemon,
   Matcha,
   Taro,
-  Peach,
+  Sakura,
+  Mint,
+  Cocoa,
+  Starry,
+  Count
+};
+
+enum class Slot : uint8_t {
+  Head,
+  Face,
+  Neck,
+  Back,
   Count
 };
 
 struct Skin {
   const char* id;
   const char* nameZh;
+  uint8_t level;   // unlock level
+  uint16_t price;  // coins, 0 = owned from the start
   Rgb palette[kPaletteSize];
 };
 
 struct Overlay {
   const char* id;
   const char* nameZh;
+  Slot slot;
+  uint8_t level;
+  uint16_t price;
+  bool behind;  // drawn before the body
   const uint8_t* pixels;
 };
 
