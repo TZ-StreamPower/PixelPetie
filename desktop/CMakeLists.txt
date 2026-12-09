@@ -16,6 +16,10 @@ set(PIXELPETIE_DESKTOP_SOURCES
   src/app.cpp
   src/sdl_canvas.cpp
   src/save_file.cpp
+  src/desktop_settings.cpp
+  src/pixel_font.cpp
+  src/popup_menu.cpp
+  src/generated/pixel_font_data.cpp
 )
 if(WIN32)
   list(APPEND PIXELPETIE_DESKTOP_SOURCES src/global_input_win.cpp)
