@@ -77,3 +77,4 @@ cmake --build build --target pixelpetie_preview
 - [玩法与系统设计](docs/DESIGN.md)
 - [开发路线图](docs/ROADMAP.md)
 - [像素素材规范与原创性约定](docs/ASSETS.md)
+- [长期发展备忘录：Steam 上架、定价、推广、iOS、变现](docs/strategy/README.md)
