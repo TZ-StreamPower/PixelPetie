@@ -78,6 +78,8 @@ class Ui {
   int selectedBadge_ = 0;
   int lightingOverride_ = -1;
   uint32_t pressStartMs_ = 0;
+  uint32_t lastTapMs_ = 0;
+  bool longPress_ = false;
   int arrowX_ = -1;  // header pagination arrows, set while drawing
   String toast_;
   uint32_t toastUntil_ = 0;

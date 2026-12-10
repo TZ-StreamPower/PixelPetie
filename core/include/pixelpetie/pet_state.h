@@ -112,6 +112,16 @@ struct PetState {
   uint32_t lastSessionDay = 0;
   uint16_t streakDays = 0;
   uint16_t bestStreak = 0;
+
+  // Personality (v0.4). Older saves simply lack these keys and start fresh.
+  uint16_t affection = 0;          // 亲密度 0..kAffectionMax
+  uint32_t lastAttentionUnix = 0;  // last time the owner paid attention (click, pat, feed, hover)
+  uint32_t workDay = 0;            // local day index of workMinutesToday
+  uint16_t workMinutesToday = 0;   // minutes with keyboard / mouse activity today
+  uint32_t greetedDay = 0;         // day the first-of-the-day greeting was said
+  uint32_t festivalDay = 0;        // day the festival was celebrated
+  uint32_t affectionDay = 0;       // day of affectionToday
+  uint16_t affectionToday = 0;     // daily cap so auto-clickers can't farm affection
 };
 
 inline uint32_t ageDays(const PetState& s, uint32_t nowUnix) {

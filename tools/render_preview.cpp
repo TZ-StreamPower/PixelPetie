@@ -165,7 +165,48 @@ bool writeWorldSheet(const char* path) {
   return img.writePng(path);
 }
 
+// Personality sheet: species x reaction frame x thought bubble (labels are added
+// by tools/authoring/label_personality.py).
+bool writeMoodSheet(const char* path) {
+  using sprites::FrameId;
+  using sprites::SpeciesId;
+  struct Cell {
+    SpeciesId sp;
+    FrameId f;
+    Bubble b;
+  };
+  const Cell cells[] = {
+      {SpeciesId::Mochi, FrameId::Happy, Bubble::Heart},       {SpeciesId::Cat, FrameId::LookLeft, Bubble::Question},
+      {SpeciesId::Dog, FrameId::Love, Bubble::Heart},          {SpeciesId::SillyBean, FrameId::Laugh, Bubble::Star},
+      {SpeciesId::Bunny, FrameId::Dizzy, Bubble::Spiral},      {SpeciesId::Frog, FrameId::Laugh, Bubble::Star},
+      {SpeciesId::Mouse, FrameId::Shock, Bubble::Exclaim},     {SpeciesId::OfficeCat, FrameId::Sweat, Bubble::Sweat},
+      {SpeciesId::Sakuramochi, FrameId::Pout, Bubble::Anger},  {SpeciesId::Penguin, FrameId::Sleepy, Bubble::Rain},
+      {SpeciesId::LazyBear, FrameId::Sleep, Bubble::Zzz},      {SpeciesId::Panda, FrameId::Starry, Bubble::Star},
+      {SpeciesId::Capybara, FrameId::Hungry, Bubble::Food},    {SpeciesId::Duck, FrameId::TapLeft, Bubble::Note},
+      {SpeciesId::Ghost, FrameId::Starry, Bubble::Coin},       {SpeciesId::Daifuku, FrameId::Celebrate, Bubble::Star},
+  };
+  const int scale = 6, cols = 8, cellW = 16 * scale + 40, cellH = 16 * scale + 52, pad = 12;
+  const int n = static_cast<int>(sizeof(cells) / sizeof(cells[0]));
+  const int rows = (n + cols - 1) / cols;
+  ImageCanvas img(pad + cols * cellW, pad + rows * cellH, Rgb{236, 230, 244});
+  for (int i = 0; i < n; ++i) {
+    const int x = pad + (i % cols) * cellW + 8, y = pad + (i / cols) * cellH + 18;
+    img.fillRect(x - 6, y - 14, 16 * scale + 28, 16 * scale + 20, Rgb{255, 252, 250});
+    Outfit o;
+    o.skin = sprites::kSpecies[static_cast<int>(cells[i].sp)].firstSkin;
+    drawPet(img, cells[i].f, o, x, y, scale);
+    BubbleView bv{cells[i].b, static_cast<uint8_t>(items::FoodId::Watermelon), 0};
+    drawBubble(img, bv, x + 16 * scale - 18, y - 12, 3);
+  }
+  return img.writePng(path);
+}
+
 int main(int argc, char** argv) {
+  if (argc > 2 && !std::strcmp(argv[1], "--moods")) {
+    if (!writeMoodSheet(argv[2])) return 1;
+    std::printf("wrote %s\n", argv[2]);
+    return 0;
+  }
   const char* out = argc > 1 ? argv[1] : "scenes_preview.png";
   if (argc > 2) {
     if (!writeDecorSheet(argv[2])) return 1;

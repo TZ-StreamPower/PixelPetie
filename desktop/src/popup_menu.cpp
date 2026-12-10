@@ -17,6 +17,9 @@ constexpr SDL_Color kDim{160, 150, 190, 255};
 constexpr SDL_Color kValue{255, 196, 206, 255};
 constexpr SDL_Color kOn{124, 179, 66, 255};
 constexpr SDL_Color kOff{90, 86, 104, 255};
+constexpr SDL_Color kAccent{242, 167, 181, 255};
+constexpr SDL_Color kRule{70, 64, 92, 255};
+constexpr int kIconW = 22;  // icon column (16 px icon + gap)
 
 void fill(SDL_Renderer* r, float x, float y, float w, float h, SDL_Color c) {
   SDL_SetRenderDrawColor(r, c.r, c.g, c.b, c.a);
@@ -47,7 +50,9 @@ std::string fitText(const std::string& s, int maxW) {
 int PopupMenu::rowHeight(const MenuItem& it) const {
   switch (it.kind) {
     case MenuItem::Kind::Title: return 28;
-    case MenuItem::Kind::Section: return 22;
+    case MenuItem::Kind::Section: return 24;
+    case MenuItem::Kind::Card: return it.height > 0 ? it.height : 64;
+    case MenuItem::Kind::Tabs: return 44;
     default: return 24;
   }
 }
@@ -144,6 +149,12 @@ bool PopupMenu::handleEvent(const SDL_Event& e) {
       break;
     case SDL_EVENT_MOUSE_WHEEL: {
       const int row = rowAt(e.wheel.mouse_y);
+      if (row >= 0 && items_[size_t(row)].kind == MenuItem::Kind::Tabs && items_[size_t(row)].act) {
+        const MenuItem& t = items_[size_t(row)];
+        const int n = int(t.tabs.size());
+        if (n > 0) t.act(((t.tabSel + (e.wheel.y > 0 ? -1 : 1)) % n + n) % n);
+        break;
+      }
       if (row >= 0 && items_[size_t(row)].kind == MenuItem::Kind::Choice && items_[size_t(row)].act)
         items_[size_t(row)].act(e.wheel.y > 0 ? -1 : 1);
       break;
@@ -154,9 +165,16 @@ bool PopupMenu::handleEvent(const SDL_Event& e) {
       const MenuItem it = items_[size_t(row)];  // copy: act() may rebuild items_
       if (!it.act) break;
       int dir = 1;
+      if (it.kind == MenuItem::Kind::Tabs) {
+        const int n = int(it.tabs.size());
+        const float tw = float(kWidth - 2 * kBorder - 8) / float(n > 0 ? n : 1);
+        const int idx = int((e.button.x - kBorder - 4) / tw);
+        if (idx >= 0 && idx < n) it.act(idx);
+        break;
+      }
       if (it.kind == MenuItem::Kind::Choice) {
         // Left half of the "< value >" control (or a right click) goes back.
-        const float leftArrow = float(kWidth - kBorder - kPadX - kValueW - 2 * kArrowW);
+        const float leftArrow = float(kWidth - kBorder - kPadX - kValueW - 2 * kArrowW);  // matches render()
         const float mid = leftArrow + float(kArrowW + kValueW / 2 + kArrowW / 2);
         if (e.button.button == SDL_BUTTON_RIGHT || (e.button.x >= leftArrow - 4 && e.button.x < mid)) dir = -1;
       }
@@ -211,6 +229,34 @@ void PopupMenu::render() {
     const int h = rowHeight(it);
     const float ty = y + float(h - pixel_font::kHeight) / 2;
     switch (it.kind) {
+      case MenuItem::Kind::Card: {
+        if (it.draw) it.draw(r, SDL_FRect{float(kBorder), y, float(kWidth - 2 * kBorder), float(h)}, font_);
+        break;
+      }
+      case MenuItem::Kind::Tabs: {
+        // Icon tabs: the selected one is a raised pink-edged card joined to the page below.
+        const int n = int(it.tabs.size());
+        const float tw = float(kWidth - 2 * kBorder - 8) / float(n > 0 ? n : 1);
+        fill(r, kBorder, y + float(h) - 2, kWidth - 2 * kBorder, 2, kAccent);
+        float mx = 0, my = 0;
+        const bool over = int(i) == hover_;
+        if (over) SDL_GetMouseState(&mx, &my);
+        for (int k = 0; k < n; ++k) {
+          const float tx = float(kBorder + 4) + tw * float(k);
+          const bool sel = k == it.tabSel;
+          const bool hot = over && mx >= tx && mx < tx + tw;
+          if (sel) {
+            fill(r, tx + 1, y + 4, tw - 2, float(h) - 4, kAccent);
+            fill(r, tx + 3, y + 6, tw - 6, float(h) - 6, kTitleBg);
+          } else if (hot) {
+            fill(r, tx + 3, y + 6, tw - 6, float(h) - 10, kHover);
+          }
+          if (it.tabIcon) it.tabIcon(r, k, tx + (tw - 16) / 2, y + 8);
+          const int lw = pixel_font::textWidth(it.tabs[size_t(k)].c_str());
+          font_.draw(tx + (tw - float(lw)) / 2, y + 25, it.tabs[size_t(k)].c_str(), sel ? kText : kDim);
+        }
+        break;
+      }
       case MenuItem::Kind::Title: {
         fill(r, kBorder, y, kWidth - 2 * kBorder, float(h), kTitleBg);
         font_.draw(kBorder + kPadX, ty, it.label.c_str(), kText);
@@ -219,27 +265,47 @@ void PopupMenu::render() {
         break;
       }
       case MenuItem::Kind::Section: {
-        font_.draw(kBorder + kPadX, ty + 1, it.label.c_str(), kDim);
-        const float lx = float(kBorder + kPadX + pixel_font::textWidth(it.label.c_str()) + 6);
-        fill(r, lx, y + float(h) / 2 + 1, right - lx, 1, SDL_Color{70, 64, 92, 255});
+        // Pink pill with icon + label, then a dotted rule.
+        float lx = float(kBorder + kPadX);
+        const float py = y + 5;
+        const int lw = pixel_font::textWidth(it.label.c_str()) + (it.icon ? 20 : 0) + 10;
+        fill(r, lx, py + 1, float(lw), 14, kTitleBg);
+        fill(r, lx + 1, py, float(lw - 2), 16, kTitleBg);
+        if (it.icon) it.icon(r, lx + 4, py);
+        font_.draw(lx + 5 + (it.icon ? 20.0f : 0.0f), py, it.label.c_str(), kAccent);
+        lx += float(lw) + 6;
+        for (float x = lx; x < right; x += 4) fill(r, x, y + float(h) / 2 + 1, 2, 1, kRule);
         break;
       }
       default: {
-        if (int(i) == hover_ && it.act) fill(r, kBorder + 2, y + 1, kWidth - 2 * kBorder - 4, float(h - 2), kHover);
-        font_.draw(kBorder + kPadX + 4, ty, it.label.c_str(), it.act ? kText : kDim);
+        const bool hot = int(i) == hover_ && it.act;
+        if (hot) {
+          fill(r, kBorder + 2, y + 1, kWidth - 2 * kBorder - 4, float(h - 2), kHover);
+          fill(r, kBorder + 2, y + 3, 3, float(h - 6), kAccent);
+        }
+        float lx = float(kBorder + kPadX + 4);
+        if (it.icon) it.icon(r, lx, y + float(h - 16) / 2);
+        lx += kIconW;
+        font_.draw(lx, ty, it.label.c_str(), it.act ? kText : kDim);
         if (it.kind == MenuItem::Kind::Toggle) {
           const float pw = 30, ph = 14, px = right - pw, py = y + float(h - 14) / 2;
-          fill(r, px, py, pw, ph, it.on ? kOn : kOff);
+          fill(r, px + 1, py, pw - 2, ph, it.on ? kOn : kOff);
+          fill(r, px, py + 1, pw, ph - 2, it.on ? kOn : kOff);
           fill(r, it.on ? px + pw - 12 : px + 2, py + 2, 10, 10, kText);
         } else if (it.kind == MenuItem::Kind::Choice) {
           const float vx = right - kValueW - kArrowW;
-          font_.draw(vx - kArrowW, ty, "<", kDim);
-          const std::string v = fitText(it.value, kValueW);
-          const int vw = pixel_font::textWidth(v.c_str());
-          font_.draw(vx + float(kValueW - vw) / 2, ty, v.c_str(), kValue);
-          font_.draw(right - 8, ty, ">", kDim);
+          font_.draw(vx - kArrowW, ty, "<", hot ? kAccent : kDim);
+          const int iconW = it.valueIcon ? 18 : 0;
+          const std::string v = fitText(it.value, kValueW - iconW);
+          const int vw = pixel_font::textWidth(v.c_str()) + iconW;
+          const float vstart = vx + float(kValueW - vw) / 2;
+          if (it.valueIcon) it.valueIcon(r, vstart, y + float(h - 16) / 2);
+          font_.draw(vstart + float(iconW), ty, v.c_str(), kValue);
+          font_.draw(right - 8, ty, ">", hot ? kAccent : kDim);
         } else if (!it.value.empty()) {
           const int vw = pixel_font::textWidth(it.value.c_str());
+          // Key hint in a little key-cap.
+          fill(r, right - float(vw) - 4, y + 4, float(vw + 8), float(h - 8), SDL_Color{48, 42, 64, 255});
           font_.draw(right - float(vw), ty, it.value.c_str(), kDim);
         }
         break;

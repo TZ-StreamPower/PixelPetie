@@ -14,6 +14,9 @@ FetchContent_MakeAvailable(SDL3)
 set(PIXELPETIE_DESKTOP_SOURCES
   src/main.cpp
   src/app.cpp
+  src/app_pointer.cpp
+  src/menu_icons.cpp
+  src/weather.cpp
   src/sdl_canvas.cpp
   src/save_file.cpp
   src/desktop_settings.cpp

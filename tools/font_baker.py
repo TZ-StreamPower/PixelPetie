@@ -28,6 +28,7 @@ FONT_CANDIDATES = [
 ]
 SOURCES = [
     "desktop/src/*.cpp",
+    "core/src/*.cpp",
     "core/src/generated/*.cpp",
 ]
 EXTRA = "<>-+/:%·…○●×"

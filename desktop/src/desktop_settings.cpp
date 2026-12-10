@@ -38,6 +38,14 @@ bool loadDesktopSettings(DesktopSettings& s) {
     else if (!std::strcmp(k, "lockPosition")) s.lockPosition = v != 0;
     else if (!std::strcmp(k, "inputReactions")) s.inputReactions = v != 0;
     else if (!std::strcmp(k, "hidden")) s.hidden = v != 0;
+    else if (!std::strcmp(k, "gazeFollow")) s.gazeFollow = v != 0;
+    else if (!std::strcmp(k, "fling")) s.fling = v != 0;
+    else if (!std::strcmp(k, "followCursor")) s.followCursor = v != 0;
+    else if (!std::strcmp(k, "bubbles")) s.bubbles = v != 0;
+    else if (!std::strcmp(k, "reminders")) s.reminders = v != 0;
+    else if (!std::strcmp(k, "doNotDisturb")) s.doNotDisturb = v != 0;
+    else if (!std::strcmp(k, "weatherMode")) s.weatherMode = clampInt(v, 0, 63);
+    else if (!std::strcmp(k, "weatherCity")) s.weatherCity = clampInt(v, 0, 255);
     else if (!std::strcmp(k, "x")) { s.x = v; s.hasPosition = true; }
     else if (!std::strcmp(k, "y")) s.y = v;
   }
@@ -46,12 +54,15 @@ bool loadDesktopSettings(DesktopSettings& s) {
 }
 
 bool saveDesktopSettings(const DesktopSettings& s) {
-  char buf[512];
+  char buf[768];
   const int n = std::snprintf(buf, sizeof(buf),
                               "scale=%d\nopacity=%d\nalwaysOnTop=%d\nshowHud=%d\nshowMenuButton=%d\n"
-                              "lockPosition=%d\ninputReactions=%d\nhidden=%d\nx=%d\ny=%d\n",
+                              "lockPosition=%d\ninputReactions=%d\nhidden=%d\n"
+                              "gazeFollow=%d\nfling=%d\nfollowCursor=%d\nbubbles=%d\nreminders=%d\n"
+                              "doNotDisturb=%d\nweatherMode=%d\nweatherCity=%d\nx=%d\ny=%d\n",
                               s.scale, s.opacity, s.alwaysOnTop, s.showHud, s.showMenuButton, s.lockPosition,
-                              s.inputReactions, s.hidden, s.x, s.y);
+                              s.inputReactions, s.hidden, s.gazeFollow, s.fling, s.followCursor, s.bubbles,
+                              s.reminders, s.doNotDisturb, s.weatherMode, s.weatherCity, s.x, s.y);
   if (n <= 0 || n >= int(sizeof(buf))) return false;
   return SDL_SaveFile(settingsPath().c_str(), buf, size_t(n));
 }

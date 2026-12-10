@@ -192,6 +192,12 @@ void drainEvents() {
         gui.toast("休息结束，准备下一轮专注", 4000);
         M5.Speaker.tone(1046, 150);
         break;
+      case GameEventKind::Say: {
+        char line[96];
+        formatLine(static_cast<LineId>(ev.value & 0xFF), ev.value >> 8, line, sizeof(line));
+        gui.toast(line, 3000);
+        break;
+      }
       default:
         break;
     }
@@ -235,6 +241,16 @@ void loop() {
   ui::Context ctx{engine, currentView(now()), now()};
   gui.handleTouch(ctx, M5.Touch.getDetail());
   handleSerial();
+  {
+    // The personality system reads the same weather the home scene shows.
+    WorldInfo w;
+    switch (ctx.view.weather) {
+      case Weather::Rain: w.weather = WeatherKind::Rain; break;
+      case Weather::Snow: w.weather = WeatherKind::Snow; break;
+      default: w.weather = WeatherKind::Clear; break;
+    }
+    engine.setWorld(w);
+  }
   engine.update(now());
   drainEvents();
 

@@ -366,6 +366,216 @@ static void test_save_v2_migration() {
   CHECK(e.sandbox());  // a test build turns sandbox on once
 }
 
+// ---------------------------------------------------------------- personality
+static Rules calmRules() {
+  Rules r;
+  r.randomEventsPerHour = 0;  // deterministic
+  r.utcOffsetSeconds = 0;     // T0 is 16:00 local: not bedtime
+  return r;
+}
+
+static bool saidLine(PetEngine& e, LineId id, uint32_t* value = nullptr) {
+  GameEvent ev;
+  bool found = false;
+  while (e.pollEvent(ev))
+    if (ev.kind == GameEventKind::Say && (ev.value & 0xFF) == static_cast<uint32_t>(id)) {
+      found = true;
+      if (value) *value = ev.value >> 8;
+    }
+  return found;
+}
+
+static void test_calendar() {
+  LocalDate d = localDate(T0, 0);  // 2025-12-09 16:00 UTC, a Tuesday
+  CHECK(d.year == 2025 && d.month == 12 && d.day == 9 && d.hour == 16 && d.weekday == 2);
+  d = localDate(T0, 8 * 3600);  // Beijing: past midnight
+  CHECK(d.day == 10 && d.hour == 0 && d.weekday == 3);
+  LocalDate x{2026, 2, 17, 2, 10, 0};
+  CHECK(festivalOn(x, nullptr) == Festival::SpringFestival);
+  x.day = 16;
+  CHECK(festivalOn(x, nullptr) == Festival::SpringEve);
+  x = LocalDate{2027, 12, 25, 6, 10, 0};
+  CHECK(festivalOn(x, nullptr) == Festival::Christmas);
+  x = LocalDate{2026, 9, 25, 5, 10, 0};
+  CHECK(festivalOn(x, nullptr) == Festival::MidAutumn);
+  const LocalDate born{2025, 6, 1, 0, 0, 0};
+  x = LocalDate{2026, 6, 1, 1, 9, 0};
+  CHECK(festivalOn(x, &born) == Festival::PetBirthday);
+  x.year = 2025;
+  CHECK(festivalOn(x, &born) == Festival::None);  // not on the hatch day itself
+  char buf[96];
+  formatLine(LineId::ColdOutside, static_cast<uint8_t>(int8_t(-3)), buf, sizeof(buf));
+  CHECK(std::strstr(buf, "-3") != nullptr);
+  formatLine(LineId::Craving, static_cast<uint32_t>(FoodId::Cheese), buf, sizeof(buf));
+  CHECK(std::strstr(buf, items::kFoods[static_cast<int>(FoodId::Cheese)].nameZh) != nullptr);
+}
+
+static void test_traits() {
+  PetEngine e(calmRules());
+  e.hatch({T0, 0});
+  const Traits base = speciesTraits(sprites::SpeciesId::Mochi);
+  auto near = [](int a, int b) { return a - b <= 10 && b - a <= 10; };
+  CHECK(near(e.traits().clingy, base.clingy) && near(e.traits().temper, base.temper));
+  e.setSandbox(true);
+  CHECK(e.equipSpecies(sprites::SpeciesId::RageFace));
+  e.update({T0, 100});
+  CHECK(e.traits().temper >= 85);  // temperament follows the species
+}
+
+static void test_mood_overwork_and_lonely() {
+  Rules r = calmRules();
+  PetEngine e(r);
+  e.hatch({T0, 0});
+  e.update({T0, 0});
+  drain(e);
+  // Owner types every 30 s for an hour without touching the pet.
+  uint32_t ms = 1000;
+  for (uint32_t t = 0; t <= 60 * 60; t += 30, ms += 30000) {
+    e.onInput({InputKind::KeyDown}, {T0 + t, ms});
+    e.update({T0 + t, ms + 10});
+  }
+  const Now n{T0 + 3600, ms};
+  CHECK(e.workStretchMinutes(n) >= 59);
+  CHECK(e.workMinutesToday(n) >= 59);
+  CHECK(e.mood() == Mood::Worried);
+  uint32_t mins = 0;
+  CHECK(saidLine(e, LineId::TakeABreak, &mins) && mins >= 55);  // said when it became worried
+  // A 6-minute break resets the stretch; still ignored -> lonely, then sulky.
+  const uint32_t back = T0 + 3600 + 6 * 60;
+  e.onInput({InputKind::KeyDown}, {back, ms + 400000});
+  e.update({back, ms + 400010});
+  CHECK(e.workStretchMinutes({back, ms + 400010}) == 0);
+  CHECK(e.mood() == Mood::Sulky || e.mood() == Mood::Lonely);
+}
+
+static void test_sulk_and_forgive() {
+  Rules r = calmRules();
+  r.overworkMin = 1000;  // only test being ignored
+  PetEngine e(r);
+  e.hatch({T0, 0});
+  uint32_t ms = 1000;
+  for (uint32_t t = 0; t <= 2 * 3600; t += 60, ms += 60000) {
+    e.onInput({InputKind::KeyDown}, {T0 + t, ms});
+    e.update({T0 + t, ms + 10});
+  }
+  CHECK(e.mood() == Mood::Sulky);
+  drain(e);
+  // Clicks: "hmph" until forgiven.
+  int clicks = 0;
+  const uint32_t t = T0 + 2 * 3600;
+  while (e.mood() == Mood::Sulky && clicks < 6) {
+    e.onInput({InputKind::Touch}, {t, ms + 2000u * uint32_t(++clicks)});
+  }
+  CHECK(clicks >= 1 && clicks <= 4);
+  CHECK(e.mood() != Mood::Sulky);
+  CHECK(e.frame({t, ms + 2000u * uint32_t(clicks) + 100}) == FrameId::Love);
+  CHECK(e.state().affection > 0);
+}
+
+static void test_gestures() {
+  PetEngine e(calmRules());
+  e.hatch({T0, 0});
+  e.update({T0, 0});
+  const uint16_t a0 = e.state().affection;
+  // Long press: patting, then a hug after 3 s.
+  e.onGesture({Gesture::LongPressStart}, {T0, 1000});
+  for (uint16_t h = 1; h <= 35; ++h) e.onGesture({Gesture::LongPressHold, 0, h}, {T0, 1000u + h * 100u});
+  CHECK(e.frame({T0, 4550}) == FrameId::Love);
+  CHECK(e.bubble({T0, 4550}).id == Bubble::Heart);
+  CHECK(e.state().affection > a0);
+  e.onGesture({Gesture::LongPressEnd}, {T0, 4600});
+  // Drag: dangling frame while held, dizzy after shaking.
+  e.onGesture({Gesture::DragStart}, {T0, 8000});
+  const FrameId held = e.frame({T0, 9000});
+  CHECK(held == FrameId::Happy || held == FrameId::Sweat);
+  e.onGesture({Gesture::DragShake, 0, 4}, {T0, 9100});
+  e.onGesture({Gesture::DragEnd}, {T0, 9200});
+  CHECK(e.frame({T0, 9300}) == FrameId::Dizzy);
+  // Wheel tickles: laugh, then too much.
+  for (int i = 0; i < 16; ++i) e.onGesture({Gesture::Tickle}, {T0, uint32_t(12000 + i * 100)});
+  CHECK(e.frame({T0, 13600}) == FrameId::Dizzy);
+  // Gaze: eyes follow the cursor when idle.
+  e.onGesture({Gesture::Gaze, -1}, {T0, 20000});
+  const FrameId g = e.frame({T0, 20100});
+  CHECK(g == FrameId::LookLeft || g == FrameId::IdleBlink || g == FrameId::IdleOpen);
+  // Double click: high five (or a lazy yawn).
+  e.onInput({InputKind::Touch}, {T0, 30000});
+  e.onGesture({Gesture::DoubleClick}, {T0, 30200});
+  const FrameId dc = e.frame({T0, 30300});
+  CHECK(dc == FrameId::Laugh || dc == FrameId::Yawn);
+}
+
+static void test_affection_cap_and_save() {
+  Rules r = calmRules();
+  r.dailyAffectionCap = 10;
+  PetEngine e(r);
+  e.hatch({T0, 0});
+  for (int i = 0; i < 40; ++i) e.onInput({InputKind::Touch}, {T0, uint32_t(i * 3000)});
+  CHECK(e.state().affection == 10);
+  e.onInput({InputKind::Touch}, {T0 + 86400, 200000});
+  CHECK(e.state().affection == 11);
+  char buf[kSaveBufferSize];
+  CHECK(encodeSave(e.state(), buf, sizeof(buf)) > 0);
+  PetState back;
+  CHECK(decodeSave(buf, back));
+  CHECK(back.affection == 11);
+}
+
+static void test_greeting_and_festival() {
+  Rules r = calmRules();
+  r.utcOffsetSeconds = 8 * 3600;
+  PetEngine e(r);
+  // 2026-12-25 09:00 Beijing (01:00 UTC)
+  const uint32_t xmas = 1798160400u;
+  e.hatch({xmas - 86400 * 30, 0});
+  drain(e);
+  e.onInput({InputKind::KeyDown}, {xmas, 100});
+  e.update({xmas, 200});
+  CHECK(e.festivalToday() == Festival::Christmas);
+  GameEvent ev;
+  bool hi = false, fest = false;
+  while (e.pollEvent(ev)) {
+    if (ev.kind != GameEventKind::Say) continue;
+    hi |= (ev.value & 0xFF) == static_cast<uint32_t>(LineId::MorningHi);
+    fest |= (ev.value & 0xFF) == static_cast<uint32_t>(LineId::FestChristmas);
+  }
+  CHECK(hi && fest);
+  // Only once a day.
+  e.update({xmas + 600, 600000});
+  CHECK(!saidLine(e, LineId::FestChristmas));
+}
+
+static void test_weather_and_activities() {
+  PetEngine e(calmRules());
+  e.hatch({T0, 0});
+  WorldInfo w;
+  w.weather = WeatherKind::Rain;
+  w.temperatureC = 12;
+  e.setWorld(w);
+  e.onInput({InputKind::KeyDown}, {T0, 100});
+  e.update({T0, 200});
+  CHECK(e.mood() == Mood::Cozy);
+  // Within a minute of quiet the pet starts doing its own thing.
+  bool sawActivity = false;
+  for (uint32_t ms = 1000; ms < 60000; ms += 250) {
+    e.update({T0 + ms / 1000, ms});
+    if (e.activityNameZh({T0 + ms / 1000, ms})) sawActivity = true;
+  }
+  CHECK(sawActivity);
+  w.temperatureC = 35;
+  w.weather = WeatherKind::Clear;
+  e.setWorld(w);
+  e.update({T0 + 61, 61000});
+  e.update({T0 + 66, 66000});
+  CHECK(e.mood() == Mood::Grumpy && e.moodReason() == MoodReason::HotDay);
+  CountingCanvas c;
+  drawBubble(c, BubbleView{Bubble::Heart, 0, 1}, 0, 0, 2);
+  const int heart = c.calls;
+  CHECK(heart > 10);
+  drawBubble(c, BubbleView{Bubble::Food, 3, 0}, 0, 0, 2);
+  CHECK(c.calls > heart);
+}
+
 int main() {
   test_hatch();
   test_input_xp_and_cap();
@@ -383,6 +593,14 @@ int main() {
   test_species_and_sandbox();
   test_reactions();
   test_save_v2_migration();
+  test_calendar();
+  test_traits();
+  test_mood_overwork_and_lonely();
+  test_sulk_and_forgive();
+  test_gestures();
+  test_affection_cap_and_save();
+  test_greeting_and_festival();
+  test_weather_and_activities();
   if (g_failures == 0) std::printf("all core tests passed\n");
   return g_failures == 0 ? 0 : 1;
 }

@@ -1,5 +1,6 @@
 #pragma once
 #include "pixelpetie/color.h"
+#include "pixelpetie/personality.h"
 #include "pixelpetie/pet_state.h"
 #include "pixelpetie/sprite_data.h"
 
@@ -28,5 +29,9 @@ void drawPet(Canvas& canvas, sprites::FrameId frame, const Outfit& outfit, int x
 void drawAccessoryIcon(Canvas& c, sprites::OverlayId acc, int x, int y, int scale, bool grey = false);
 void drawFoodIcon(Canvas& c, items::FoodId food, int x, int y, int scale, bool grey = false);
 void drawBadge(Canvas& c, items::BadgeId badge, int x, int y, int scale, bool grey = false);
+
+// Thought bubble (10x12 pixels at `scale`, incl. tail) and its bare 7x7 icon.
+void drawBubble(Canvas& c, const BubbleView& v, int x, int y, int scale);
+void drawBubbleIcon(Canvas& c, Bubble b, int x, int y, int scale, uint8_t food = 0);
 
 }  // namespace pixelpetie
