@@ -67,6 +67,7 @@ void PetEngine::hatch(const Now& now, const char* name) {
   grantFreeItems();
   unlock(AchievementId::HelloPetie);
   greetPending_ = true;
+  initPersonality(now);
   dirty_ = true;
 }
 
@@ -81,6 +82,7 @@ void PetEngine::load(const PetState& state, const Now& now) {
   }
   // Coming back after a while: say hello.
   greetPending_ = now.sec >= s_.lastInteractionUnix + 3600u;
+  initPersonality(now);
   applyElapsed(now.sec);
   grantFreeItems();
   // A focus phase that ended while we were off still counts.
@@ -137,6 +139,7 @@ void PetEngine::update(const Now& now) {
       now.sec >= s_.phaseStartUnix + s_.phaseDurationSec)
     completePhase(now);
   checkAchievements(now);
+  tickPersonality(now);
   if (celebratePending_) {
     celebratePending_ = false;
     react(FrameId::Celebrate, rules_.celebrateMs, now);
@@ -188,12 +191,44 @@ void PetEngine::onInput(const InputEvent& ev, const Now& now) {
   dirty_ = true;
 
   if (ev.kind == InputKind::Touch) {
+    activity_ = 0xFF;  // touching the pet interrupts its own business
     s_.totalPets++;
     s_.mood = clampAdd(s_.mood, 1);
     addXp(rules_.touchXp);
+    const Mood before = mood_;
+    attention(now, 1);
     if (wasAsleep) {  // poked awake
       tapsInWindow_ = 0;
       react(FrameId::Shock, 900, now);
+      return;
+    }
+    // Sulking: a few clicks of "hmph" before it forgives you.
+    if (sulkForgiveLeft_ > 0) {
+      if (--sulkForgiveLeft_ > 0) {
+        react(FrameId::Pout, 900, now);
+        showBubble(Bubble::Anger, 900);
+        if (now.ms >= lineCooldownMs_[static_cast<int>(LineId::SulkHmph)]) {
+          lineCooldownMs_[static_cast<int>(LineId::SulkHmph)] = now.ms + 20000;
+          say(LineId::SulkHmph);
+        }
+      } else {
+        react(FrameId::Love, 1500, now);
+        showBubble(Bubble::Heart, 1500);
+        say(LineId::SulkForgive);
+        wasSulky_ = false;
+        attention(now, 3);
+        evaluateMood(now);
+      }
+      tapsInWindow_ = 0;
+      return;
+    }
+    if (before == Mood::Lonely || before == Mood::Bored) {  // finally!
+      react(FrameId::Love, 1400, now);
+      showBubble(Bubble::Heart, 1400);
+      say(LineId::MissedYou);
+      wasSulky_ = false;
+      evaluateMood(now);
+      tapsInWindow_ = 0;
       return;
     }
     // Taps close together escalate: happy -> love -> dizzy -> angry.
@@ -231,6 +266,8 @@ void PetEngine::onInput(const InputEvent& ev, const Now& now) {
     react(FrameId::Sweat, 700, now);
   }
 
+  onOwnerActive(now);
+
   s_.totalInputs++;
   bool left;
   switch (ev.side) {
@@ -265,6 +302,7 @@ void PetEngine::onPat(const Now& now) {
     patAccumMs_ = 0;
     s_.mood = clampAdd(s_.mood, 2);
     s_.totalPets++;
+    attention(now, 1);
     dirty_ = true;
   }
 }
@@ -310,6 +348,14 @@ FeedResult PetEngine::feed(const Now& now, items::FoodId f) {
   eatingFood_ = static_cast<int>(f);
   react(FrameId::Eat, rules_.eatMs, now);
   if (favourite) celebrateAfterEat_ = true;
+  attention(now, favourite ? 4 : 2);
+  if (cravingUntilSec_ > now.sec && static_cast<uint8_t>(f) == cravingFood_) {
+    cravingUntilSec_ = 0;
+    s_.mood = clampAdd(s_.mood, 8);
+    attention(now, 3);
+    say(LineId::CravingMet);
+  }
+  activity_ = 0xFF;
   push(GameEventKind::Fed, static_cast<uint32_t>(f));
   addXp(food.xp);
   unlock(AchievementId::FirstBite);
@@ -550,6 +596,7 @@ void PetEngine::completePhase(const Now& now) {
   addXp(minutes * rules_.focusXpPerMinute);
   addCoins(minutes * rules_.focusCoinsPerMinute + rules_.focusSessionBonusCoins);
   if (minutes >= 25) unlock(AchievementId::DeepFocus);
+  attention(now, 3);
   react(FrameId::Celebrate, rules_.celebrateMs, now);
 
   if (++s_.cycleProgress >= s_.cycleLength) {
@@ -573,6 +620,16 @@ sprites::FrameId PetEngine::frame(const Now& now) const {
     return FrameId::Yawn;
   if (phase == FocusPhase::Idle && now.sec >= s_.lastInteractionUnix + rules_.sleepAfterIdleSeconds)
     return FrameId::Sleep;
+  if (dragging_) return traits_.playful >= 60 ? FrameId::Happy : FrameId::Sweat;  // dangling in the air
+  // Minding its own business.
+  bool busy = false;
+  const FrameId act = activityFrame(now, busy);
+  if (busy) return act;
+  // Eyes follow the cursor for a moment.
+  if (now.ms < gazeUntilMs_ && gazeDir_ != 0) {
+    if (now.ms % rules_.blinkEveryMs < rules_.blinkMs) return FrameId::IdleBlink;
+    return gazeDir_ < 0 ? FrameId::LookLeft : FrameId::LookRight;
+  }
   // Dozing off during the last 40% before sleep.
   if (phase == FocusPhase::Idle &&
       now.sec >= s_.lastInteractionUnix + rules_.sleepAfterIdleSeconds * 3 / 5 && now.ms % 9000 < 4000)

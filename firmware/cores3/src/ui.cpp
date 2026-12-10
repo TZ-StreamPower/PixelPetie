@@ -273,6 +273,10 @@ void Ui::drawHome(const Context& ctx) {
     const Rect r = petRectInScene(v, 0, 0, kScale);
     drawFoodIcon(a, static_cast<items::FoodId>(food), r.x + r.w - 20, r.y + 36, 3);
   }
+  {
+    const Rect r = petRectInScene(v, 0, 0, kScale);
+    drawBubble(a, ctx.engine.bubble(ctx.now), r.x + r.w - 22, r.y - 14, 3);  // thought bubble
+  }
   if (cacheOk_) fg_.pushSprite(0, 0, kTransparent);
   else drawSceneLayer(a, v, scenes::Layer::Front, 0, 0, kScale);
 
@@ -358,10 +362,27 @@ void Ui::touchHome(Context& ctx, const m5::touch_detail_t& t) {
   if (!onPet) return;
   if (t.wasPressed()) {
     pressStartMs_ = millis();
+    longPress_ = false;
     const InputSide side = t.x < r.x + r.w / 2 ? InputSide::Left : InputSide::Right;
     ctx.engine.onInput({InputKind::Touch, side}, ctx.now);
+    if (millis() - lastTapMs_ < 350) {
+      ctx.engine.onGesture({Gesture::DoubleClick}, ctx.now);  // double tap = high five
+      lastTapMs_ = 0;
+    } else {
+      lastTapMs_ = millis();
+    }
   } else if (t.isPressed() && millis() - pressStartMs_ > 450) {
-    ctx.engine.onPat(ctx.now);  // holding a finger on Petie = patting
+    // Holding a finger on Petie: patting, a hug after 3 s.
+    const uint32_t held = millis() - pressStartMs_;
+    if (!longPress_) {
+      longPress_ = true;
+      ctx.engine.onGesture({Gesture::LongPressStart}, ctx.now);
+    } else {
+      ctx.engine.onGesture({Gesture::LongPressHold, 0, static_cast<uint16_t>(held / 100)}, ctx.now);
+    }
+  } else if (t.wasReleased() && longPress_) {
+    longPress_ = false;
+    ctx.engine.onGesture({Gesture::LongPressEnd}, ctx.now);
   }
 }
 

@@ -35,6 +35,19 @@ struct Rules {
   uint32_t sleepAfterIdleSeconds = 5 * 60;
   uint8_t hungryBelow = 25;
 
+  // Personality (see personality.h). Minutes unless noted.
+  uint32_t moodEvalMs = 4000;          // how often the mood is re-evaluated
+  uint32_t ownerAwaySeconds = 120;     // no input for this long = owner is away
+  uint32_t workBreakSeconds = 5 * 60;  // a gap this long resets the work stretch
+  uint16_t lonelyAfterMin = 30;        // ignored while owner is busy (clingy pets sooner)
+  uint16_t sulkAfterMin = 75;
+  uint16_t overworkMin = 55;           // continuous work before "take a break"
+  uint16_t longDayMin = 8 * 60;
+  uint8_t bedtimeHour = 23;            // late-night nudges from here to 5:00
+  uint16_t nagEveryMin = 20;           // min spacing of reminders of one kind
+  uint16_t randomEventsPerHour = 3;    // 0 disables random events (tests)
+  uint16_t dailyAffectionCap = 60;
+
   // Test mode (unlimited coins, everything unlocked) for new pets / the first
   // boot of a build. Apps set this from PIXELPETIE_SANDBOX while the game is
   // being tuned; players can still toggle it.

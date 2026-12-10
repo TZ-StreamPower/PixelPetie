@@ -11,18 +11,29 @@
 // to the pet. Items are rebuilt by the owner every frame while it is open, so
 // labels always show live state.
 struct MenuItem {
-  enum class Kind { Title, Section, Action, Toggle, Choice };
+  enum class Kind { Title, Section, Action, Toggle, Choice, Card, Tabs };
   Kind kind = Kind::Action;
   std::string label;
   std::string value;  // Title: right-aligned info; Choice: current value
   bool on = false;    // Toggle state
   bool closes = false;  // Action: close the menu after running
   std::function<void(int dir)> act;  // dir = +1 / -1 for choices, +1 otherwise
+  // Visuals: a 16x16 icon left of the label (top-left corner given), and for
+  // Choice rows an optional 16x16 picture left of the value.
+  std::function<void(SDL_Renderer*, float x, float y)> icon;
+  std::function<void(SDL_Renderer*, float x, float y)> valueIcon;
+  // Card rows: custom drawing (header card with the pet's portrait).
+  int height = 0;
+  std::function<void(SDL_Renderer*, const SDL_FRect&, const pixel_font::Atlas&)> draw;
+  // Tabs rows: one tab per label; `on`-less, the selected tab is `tabSel`, act(index) selects.
+  std::vector<std::string> tabs;
+  int tabSel = 0;
+  std::function<void(SDL_Renderer*, int tab, float x, float y)> tabIcon;
 };
 
 class PopupMenu {
  public:
-  static constexpr int kWidth = 260;
+  static constexpr int kWidth = 284;
 
   bool isOpen() const { return window_ != nullptr; }
   // Opens at a global screen position, clamped to the display `parent` is on.

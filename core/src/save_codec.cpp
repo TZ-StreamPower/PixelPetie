@@ -76,6 +76,14 @@ const Field kFields[] = {
     PP_FIELD("lastSessionDay", lastSessionDay, U32),
     PP_FIELD("streakDays", streakDays, U16),
     PP_FIELD("bestStreak", bestStreak, U16),
+    PP_FIELD("affection", affection, U16),
+    PP_FIELD("lastAttentionUnix", lastAttentionUnix, U32),
+    PP_FIELD("workDay", workDay, U32),
+    PP_FIELD("workMinutesToday", workMinutesToday, U16),
+    PP_FIELD("greetedDay", greetedDay, U32),
+    PP_FIELD("festivalDay", festivalDay, U32),
+    PP_FIELD("affectionDay", affectionDay, U32),
+    PP_FIELD("affectionToday", affectionToday, U16),
 };
 #undef PP_FIELD
 #undef PP_ARRAY

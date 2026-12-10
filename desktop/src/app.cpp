@@ -4,6 +4,7 @@
 #include <ctime>
 
 #include "global_input.h"
+#include "menu_icons.h"
 #include "platform_services.h"
 #include "save_file.h"
 #include "sdl_canvas.h"
@@ -18,7 +19,6 @@ using namespace pixelpetie;
 
 namespace {
 constexpr uint64_t kAutosaveMs = 30'000;
-constexpr float kDragThreshold = 4.0f;
 constexpr int kScales[] = {4, 6, 8, 10, 12, 14, 16};
 constexpr int kOpacities[] = {30, 40, 50, 60, 70, 80, 90, 100};
 constexpr uint8_t kFocusLengths[] = {15, 25, 30, 45, 60};
@@ -142,6 +142,7 @@ bool App::init() {
   updateTrayLabels();
 
   // Debug / screenshot aid: open the menu right away.
+  if (const char* tab = SDL_getenv("PIXELPETIE_MENU_TAB")) menuTab_ = SDL_atoi(tab) % 5;
   if (SDL_getenv("PIXELPETIE_OPEN_MENU")) {
     openMenu();
     if (const char* shot = SDL_getenv("PIXELPETIE_MENU_SHOT")) menu_.requestScreenshot(shot);
@@ -207,6 +208,8 @@ void App::run() {
     while (SDL_PollEvent(&e)) handleEvent(e);
     if (takeHotkey()) toggleHidden();
     pumpGlobalInput();
+    tickPointer();
+    syncWorld();
     engine_.update(now());
     drainGameEvents();
     platform_services::runCallbacks();
@@ -283,52 +286,15 @@ void App::handleEvent(const SDL_Event& e) {
         default: break;
       }
       break;
-    case SDL_EVENT_MOUSE_BUTTON_DOWN: {
-      const SDL_FPoint p{e.button.x, e.button.y};
-      const SDL_FRect btn = menuButtonRect();
+    case SDL_EVENT_MOUSE_BUTTON_DOWN:
       if (e.button.button == SDL_BUTTON_RIGHT) {
         openMenu();  // right-click anywhere on the pet also opens the menu
         break;
       }
-      if (e.button.button == SDL_BUTTON_LEFT) {
-        const bool wasOpen = menu_.isOpen();
-        mouseDown_ = true;
-        dragging_ = false;
-        pressOnButton_ = settings_.showMenuButton && SDL_PointInRectFloat(&p, &btn);
-        if (wasOpen) {
-          menu_.close();
-          if (pressOnButton_) mouseDown_ = false;  // the button toggles: this click only closes
-        }
-        SDL_GetGlobalMouseState(&pressX_, &pressY_);
-        SDL_GetWindowPosition(window_, &winStartX_, &winStartY_);
-      }
-      break;
-    }
-    case SDL_EVENT_MOUSE_MOTION:
-      if (mouseDown_ && !settings_.lockPosition) {
-        float gx, gy;
-        SDL_GetGlobalMouseState(&gx, &gy);
-        const float dx = gx - pressX_, dy = gy - pressY_;
-        if (dragging_ || dx * dx + dy * dy > kDragThreshold * kDragThreshold) {
-          dragging_ = true;
-          SDL_SetWindowPosition(window_, winStartX_ + int(dx), winStartY_ + int(dy));
-        }
-      }
-      break;
-    case SDL_EVENT_MOUSE_BUTTON_UP:
-      if (e.button.button == SDL_BUTTON_LEFT && mouseDown_) {
-        if (dragging_) {
-          rememberPosition();
-        } else if (pressOnButton_) {
-          openMenu();
-        } else {
-          engine_.onInput({InputKind::Touch}, now());  // clicked = petting
-        }
-        mouseDown_ = false;
-        pressOnButton_ = false;
-      }
+      handlePointerEvent(e);
       break;
     default:
+      handlePointerEvent(e);
       break;
   }
 }
@@ -364,6 +330,11 @@ void App::drainGameEvents() {
         break;
       case GameEventKind::BreakCompleted:
         toast("休息结束");
+        break;
+      case GameEventKind::Say:
+        formatLine(static_cast<LineId>(ev.value & 0xFF), ev.value >> 8, buf, sizeof(buf));
+        if (SDL_getenv("PIXELPETIE_DEBUG_GESTURES")) SDL_Log("say: %s", buf);
+        say(buf);
         break;
       default:
         break;
@@ -531,94 +502,293 @@ void App::resetPosition() {
 
 std::vector<MenuItem> App::buildMenu() {
   using K = MenuItem::Kind;
+  using IconFn = std::function<void(SDL_Renderer*, float, float)>;
   const PetState& s = engine_.state();
   std::vector<MenuItem> m;
   char buf[96];
-  auto section = [&](const char* label) { m.push_back({K::Section, label, "", false, false, nullptr}); };
-  auto toggle = [&](const char* label, bool on, std::function<void(int)> act) {
-    m.push_back({K::Toggle, label, "", on, false, std::move(act)});
+  auto ico = [](menu_icons::Id id) -> IconFn {
+    return [id](SDL_Renderer* r, float x, float y) { menu_icons::draw(r, id, x, y); };
   };
-  auto choice = [&](const char* label, std::string value, std::function<void(int)> act) {
-    m.push_back({K::Choice, label, std::move(value), false, false, std::move(act)});
+  auto bubbleIco = [](Bubble b) -> IconFn {
+    return [b](SDL_Renderer* r, float x, float y) {
+      // On a tiny paper badge, like the bubbles over the pet's head.
+      SDL_SetRenderDrawColor(r, 255, 252, 250, 255);
+      const SDL_FRect h{x + 1, y, 14, 16}, v{x, y + 1, 16, 14};
+      SDL_RenderFillRect(r, &h);
+      SDL_RenderFillRect(r, &v);
+      SdlCanvas c(r);
+      drawBubbleIcon(c, b, int(x) + 1, int(y) + 1, 2);
+    };
   };
-  auto action = [&](const char* label, std::string value, bool closes, std::function<void(int)> act) {
-    m.push_back({K::Action, label, std::move(value), false, closes, std::move(act)});
+  // The pet itself as a 16x16 icon (sprites are 16x16), optionally in one accessory only.
+  auto petIco = [this](bool fullOutfit, int slot = -1) -> IconFn {
+    Outfit o = engine_.state().outfit;
+    if (!fullOutfit)
+      for (int i = 0; i < kOutfitSlots; ++i)
+        if (i != slot) o.slots[i] = sprites::OverlayId::None;
+    return [o](SDL_Renderer* r, float x, float y) {
+      SdlCanvas c(r);
+      drawPet(c, sprites::FrameId::IdleOpen, o, int(x), int(y), 1);
+    };
+  };
+  auto item = [](K kind, const char* label, std::string value, bool on, bool closes, std::function<void(int)> act) {
+    MenuItem it;
+    it.kind = kind;
+    it.label = label;
+    it.value = std::move(value);
+    it.on = on;
+    it.closes = closes;
+    it.act = std::move(act);
+    return it;
+  };
+  auto section = [&](const char* label, IconFn icon) {
+    MenuItem it = item(K::Section, label, "", false, false, nullptr);
+    it.icon = std::move(icon);
+    m.push_back(std::move(it));
+  };
+  auto toggle = [&](const char* label, bool on, IconFn icon, std::function<void(int)> act) {
+    MenuItem it = item(K::Toggle, label, "", on, false, std::move(act));
+    it.icon = std::move(icon);
+    m.push_back(std::move(it));
+  };
+  auto choice = [&](const char* label, std::string value, IconFn icon, std::function<void(int)> act,
+                    IconFn valueIcon = nullptr) {
+    MenuItem it = item(K::Choice, label, std::move(value), false, false, std::move(act));
+    it.icon = std::move(icon);
+    it.valueIcon = std::move(valueIcon);
+    m.push_back(std::move(it));
+  };
+  auto action = [&](const char* label, std::string value, bool closes, IconFn icon, std::function<void(int)> act) {
+    MenuItem it = item(K::Action, label, std::move(value), false, closes, std::move(act));
+    it.icon = std::move(icon);
+    m.push_back(std::move(it));
   };
 
-  if (engine_.sandbox()) std::snprintf(buf, sizeof(buf), "Lv.%u · 金币 无限", unsigned(s.level));
-  else std::snprintf(buf, sizeof(buf), "Lv.%u · 金币 %u", unsigned(s.level), unsigned(s.coins));
-  m.push_back({K::Title, s.name[0] ? s.name : "PixelPetie", buf, false, false, nullptr});
+  // Header card: live portrait, mood, affection, weather.
+  {
+    MenuItem card = item(K::Card, "", "", false, false, nullptr);
+    card.height = 84;
+    card.draw = [this](SDL_Renderer* r, const SDL_FRect& a, const pixel_font::Atlas& f) { drawTitleCard(r, a, f); };
+    m.push_back(std::move(card));
+  }
+  {
+    MenuItem tabs = item(K::Tabs, "", "", false, false, [this](int t) { menuTab_ = t; });
+    tabs.tabs = {"互动", "陪伴", "形象", "窗口", "其他"};
+    tabs.tabSel = menuTab_;
+    tabs.tabIcon = [](SDL_Renderer* r, int t, float x, float y) {
+      static constexpr menu_icons::Id kTabIcons[] = {menu_icons::kFeed, menu_icons::kNone, menu_icons::kPaw,
+                                                     menu_icons::kWindow, menu_icons::kSparkle};
+      if (t == 1) {  // 陪伴: a heart
+        SdlCanvas c(r);
+        drawBubbleIcon(c, Bubble::Heart, int(x) + 1, int(y) + 1, 2);
+      } else {
+        menu_icons::draw(r, kTabIcons[t], x, y);
+      }
+    };
+    m.push_back(std::move(tabs));
+  }
+  (void)section;
 
-  section("互动");
+  if (menuTab_ == 0) {
   const auto& food = items::kFoods[foodSel_];
   if (engine_.sandbox()) std::snprintf(buf, sizeof(buf), "%s ×无限", food.nameZh);
   else std::snprintf(buf, sizeof(buf), "%s ×%u", food.nameZh, unsigned(s.food[foodSel_]));
-  choice("食物", buf, [this](int d) { foodSel_ = wrap(foodSel_ + d, kFoodCount); });
-  action("喂食", "F", false, [this](int) { feed(); });
+  const int fsel = foodSel_;
+  choice("食物", buf, ico(menu_icons::kFeed), [this](int d) { foodSel_ = wrap(foodSel_ + d, kFoodCount); },
+         [fsel](SDL_Renderer* r, float x, float y) {
+           SdlCanvas c(r);
+           drawFoodIcon(c, static_cast<items::FoodId>(fsel), int(x), int(y), 2);
+         });
+  action("喂食", "F", false, ico(menu_icons::kFeed), [this](int) { feed(); });
   if (engine_.focusPhase() == FocusPhase::Idle) {
     std::snprintf(buf, sizeof(buf), "%u 分钟", unsigned(s.focusLengthMin));
-    action("开始专注", "P", false, [this](int) { toggleFocus(); });
-    choice("专注时长", buf, [this](int d) {
+    action("开始专注", "P", false, ico(menu_icons::kFocus), [this](int) { toggleFocus(); });
+    choice("专注时长", buf, ico(menu_icons::kTimer), [this](int d) {
       engine_.setFocusLength(stepIn(kFocusLengths, engine_.state().focusLengthMin, d));
     });
   } else {
     const uint32_t left = engine_.focusRemaining(now());
     std::snprintf(buf, sizeof(buf), "%02u:%02u", unsigned(left / 60), unsigned(left % 60));
-    action("停止专注", buf, false, [this](int) { toggleFocus(); });
+    action("停止专注", buf, false, ico(menu_icons::kFocus), [this](int) { toggleFocus(); });
   }
-  choice("表情", sprites::kFrameNamesZh[expression_], [this](int d) { cycleExpression(d); });
+  choice("表情", sprites::kFrameNamesZh[expression_], ico(menu_icons::kEmote), [this](int d) { cycleExpression(d); });
+  }
 
-  section("形象");
-  choice("角色", sprites::kSpecies[static_cast<int>(engine_.species())].nameZh, [this](int d) { cycleSpecies(d); });
-  choice("皮肤", sprites::kSkins[static_cast<int>(s.outfit.skin)].nameZh, [this](int d) { cycleSkin(d); });
+  if (menuTab_ == 1) {
+  toggle("视线跟随鼠标", settings_.gazeFollow, ico(menu_icons::kEye), [this](int) {
+    settings_.gazeFollow = !settings_.gazeFollow;
+    settingsDirty_ = true;
+  });
+  toggle("甩动与反弹", settings_.fling, ico(menu_icons::kFling), [this](int) {
+    settings_.fling = !settings_.fling;
+    settingsDirty_ = true;
+    if (settings_.fling) toast("拖着宠物快速松手试试");
+  });
+  toggle("小跟班（跟着鼠标走）", settings_.followCursor, ico(menu_icons::kFollow), [this](int) {
+    settings_.followCursor = !settings_.followCursor;
+    settingsDirty_ = true;
+  });
+  toggle("头顶小气泡", settings_.bubbles, bubbleIco(Bubble::Dots), [this](int) {
+    settings_.bubbles = !settings_.bubbles;
+    settingsDirty_ = true;
+  });
+  toggle("休息 / 睡觉提醒", settings_.reminders, bubbleIco(Bubble::Exclaim), [this](int) {
+    settings_.reminders = !settings_.reminders;
+    settingsDirty_ = true;
+  });
+  toggle("勿扰模式", settings_.doNotDisturb, bubbleIco(Bubble::Zzz), [this](int) {
+    settings_.doNotDisturb = !settings_.doNotDisturb;
+    if (settings_.doNotDisturb) sayQueue_.clear();
+    settingsDirty_ = true;
+  });
+  {
+    const WorldInfo w = engine_.world();
+    Bubble wb = Bubble::Sun;
+    if (w.weather == WeatherKind::Rain || w.weather == WeatherKind::Storm) wb = Bubble::Rain;
+    else if (w.weather == WeatherKind::Snow) wb = Bubble::Snow;
+    else if (w.weather == WeatherKind::Cloudy || w.weather == WeatherKind::Fog) wb = Bubble::Dots;
+    choice("天气", weather::modeNameZh(settings_.weatherMode), bubbleIco(wb), [this](int d) {
+      settings_.weatherMode = wrap(settings_.weatherMode + d, weather::kModeCount);
+      lastWorldSyncMs_ = 0;
+      settingsDirty_ = true;
+    });
+    if (settings_.weatherMode == weather::kLive) {
+      const int city = settings_.weatherCity < weather::kCityCount ? settings_.weatherCity : 0;
+      const char* st = weather_.statusZh();
+      std::snprintf(buf, sizeof(buf), "%s%s%s", weather::kCities[city].nameZh, *st ? " · " : "", st);
+      choice("城市", buf, ico(menu_icons::kCity), [this](int d) {
+        settings_.weatherCity = wrap(settings_.weatherCity + d, weather::kCityCount);
+        lastWorldSyncMs_ = 0;
+        settingsDirty_ = true;
+      });
+    }
+  }
+  }
+
+  if (menuTab_ == 2) {
+  choice("角色", sprites::kSpecies[static_cast<int>(engine_.species())].nameZh, ico(menu_icons::kPaw),
+         [this](int d) { cycleSpecies(d); }, petIco(false));
+  choice("皮肤", sprites::kSkins[static_cast<int>(s.outfit.skin)].nameZh, ico(menu_icons::kSkin),
+         [this](int d) { cycleSkin(d); }, petIco(false));
+  static constexpr menu_icons::Id kSlotIcons[] = {menu_icons::kHat, menu_icons::kGlasses, menu_icons::kScarf,
+                                                  menu_icons::kWing};
   for (int slot = 0; slot < static_cast<int>(sprites::Slot::Count); ++slot) {
     const int cur = static_cast<int>(s.outfit.slots[slot]);
-    choice(kSlotNamesZh[slot], cur ? sprites::kOverlays[cur].nameZh : "无",
-           [this, slot](int d) { cycleAccessory(static_cast<sprites::Slot>(slot), d); });
+    choice(kSlotNamesZh[slot], cur ? sprites::kOverlays[cur].nameZh : "无", ico(kSlotIcons[slot]),
+           [this, slot](int d) { cycleAccessory(static_cast<sprites::Slot>(slot), d); },
+           cur ? petIco(false, slot) : nullptr);
+  }
   }
 
-  section("窗口");
+  if (menuTab_ == 3) {
   std::snprintf(buf, sizeof(buf), "%d 倍", settings_.scale);
-  choice("大小", buf, [this](int d) {
+  choice("大小", buf, ico(menu_icons::kSize), [this](int d) {
     settings_.scale = stepIn(kScales, settings_.scale, d);
     applyWindowSize();
   });
   std::snprintf(buf, sizeof(buf), "%d%%", settings_.opacity);
-  choice("不透明度", buf, [this](int d) {
+  choice("不透明度", buf, ico(menu_icons::kOpacity), [this](int d) {
     settings_.opacity = stepIn(kOpacities, settings_.opacity, d);
     settingsDirty_ = true;
   });
-  toggle("总在最前", settings_.alwaysOnTop, [this](int) {
+  toggle("总在最前", settings_.alwaysOnTop, ico(menu_icons::kPin), [this](int) {
     settings_.alwaysOnTop = !settings_.alwaysOnTop;
     applySettings();
   });
-  toggle("状态栏", settings_.showHud, [this](int) {
+  toggle("状态栏", settings_.showHud, ico(menu_icons::kHud), [this](int) {
     settings_.showHud = !settings_.showHud;
     applyWindowSize();
   });
-  toggle("右下角菜单按钮", settings_.showMenuButton, [this](int) {
+  toggle("右下角菜单按钮", settings_.showMenuButton, ico(menu_icons::kButton), [this](int) {
     settings_.showMenuButton = !settings_.showMenuButton;
     settingsDirty_ = true;
     if (!settings_.showMenuButton) toast("右键宠物也能打开菜单");
   });
-  toggle("锁定位置", settings_.lockPosition, [this](int) {
+  toggle("锁定位置", settings_.lockPosition, ico(menu_icons::kLock), [this](int) {
     settings_.lockPosition = !settings_.lockPosition;
     settingsDirty_ = true;
   });
-  action("回到屏幕中间", "", false, [this](int) { resetPosition(); });
+  action("回到屏幕中间", "", false, ico(menu_icons::kCenter), [this](int) { resetPosition(); });
+  }
 
-  section("其他");
-  toggle("键鼠互动", settings_.inputReactions, [this](int) { setInputReactions(!settings_.inputReactions); });
-  toggle("无限金币（测试）", engine_.sandbox(), [this](int) { toggleSandbox(); });
-  action("隐藏宠物", tray_ ? "Ctrl+Alt+P" : "", true, [this](int) { setHidden(true); });
-  action("退出 PixelPetie", "Esc", true, [this](int) { requestQuit(); });
+  if (menuTab_ == 4) {
+  toggle("键鼠互动", settings_.inputReactions, ico(menu_icons::kKeyboard),
+         [this](int) { setInputReactions(!settings_.inputReactions); });
+  toggle("无限金币（测试）", engine_.sandbox(), bubbleIco(Bubble::Coin), [this](int) { toggleSandbox(); });
+  action("隐藏宠物", tray_ ? "Ctrl+Alt+P" : "", true, ico(menu_icons::kEye), [this](int) { setHidden(true); });
+  action("退出 PixelPetie", "Esc", true, ico(menu_icons::kExit), [this](int) { requestQuit(); });
+  }
   return m;
+}
+
+void App::drawTitleCard(SDL_Renderer* r, const SDL_FRect& a, const pixel_font::Atlas& font) {
+  const Now n = now();
+  const PetState& s = engine_.state();
+  auto fillc = [r](float x, float y, float w, float h, SDL_Color c) {
+    SDL_SetRenderDrawColor(r, c.r, c.g, c.b, c.a);
+    const SDL_FRect f{x, y, w, h};
+    SDL_RenderFillRect(r, &f);
+  };
+  fillc(a.x, a.y, a.w, a.h, SDL_Color{58, 48, 74, 255});
+  // Portrait frame: 16x16 sprite at 4x inside a soft "window" tinted by the time of day.
+  const float px = a.x + 8, py = a.y + 6, ps = 72;
+  fillc(px - 2, py, ps + 4, ps, SDL_Color{242, 167, 181, 255});
+  fillc(px, py - 2, ps, ps + 4, SDL_Color{242, 167, 181, 255});
+  const LocalDate d = localDate(n.sec, engine_.rules().utcOffsetSeconds);
+  const bool night = d.hour >= 19 || d.hour < 6;
+  fillc(px, py, ps, ps, night ? SDL_Color{44, 52, 96, 255} : SDL_Color{196, 226, 246, 255});
+  fillc(px, py + ps - 12, ps, 12, night ? SDL_Color{60, 70, 80, 255} : SDL_Color{168, 210, 140, 255});
+  SdlCanvas c(r);
+  drawPet(c, engine_.frame(n), s.outfit, int(px + 4), int(py + 4), 4);
+  drawBubble(c, engine_.bubble(n), int(px + ps - 22), int(py + 1), 2);
+
+  // Text column (uses the menu's own font atlas, bound to this renderer).
+  const pixel_font::Atlas* f = &font;
+  const float tx = px + ps + 10;
+  char buf[96];
+  const SDL_Color white{246, 242, 255, 255}, pink{255, 196, 206, 255}, dim{176, 166, 206, 255};
+  f->draw(tx, a.y + 4, s.name[0] ? s.name : "PixelPetie", white);
+  if (engine_.sandbox()) std::snprintf(buf, sizeof(buf), "Lv.%u · 金币 无限", unsigned(s.level));
+  else std::snprintf(buf, sizeof(buf), "Lv.%u · 金币 %u", unsigned(s.level), unsigned(s.coins));
+  f->draw(tx + float(pixel_font::textWidth(s.name[0] ? s.name : "PixelPetie")) + 8, a.y + 4, buf, dim);
+
+  const char* reason = moodReasonZh(engine_.moodReason());
+  std::snprintf(buf, sizeof(buf), "心情 %s%s%s", moodNameZh(engine_.mood()), *reason ? "·" : "", reason);
+  f->draw(tx, a.y + 23, buf, pink);
+
+  // Affection: five little hearts + tier name.
+  const uint8_t tier = affectionTier(s.affection);
+  for (int i = 0; i < 5; ++i) {
+    if (i < tier || (i == 0 && tier == 0)) drawBubbleIcon(c, Bubble::Heart, int(tx) + i * 14, int(a.y) + 44, 2);
+    else fillc(tx + float(i * 14) + 2, a.y + 48, 10, 6, SDL_Color{90, 86, 104, 255});
+  }
+  std::snprintf(buf, sizeof(buf), "%s %u", affectionTierNameZh(tier), unsigned(s.affection));
+  f->draw(tx + 74, a.y + 42, buf, dim);
+
+  // Weather / work today.
+  const WorldInfo w = engine_.world();
+  const uint16_t worked = engine_.workMinutesToday(n);
+  if (w.weather != WeatherKind::Unknown && w.temperatureC != kNoTemperature)
+    std::snprintf(buf, sizeof(buf), "%s %d°C · 已忙 %u:%02u", weatherNameZh(w.weather), int(w.temperatureC),
+                  unsigned(worked / 60), unsigned(worked % 60));
+  else if (w.weather != WeatherKind::Unknown)
+    std::snprintf(buf, sizeof(buf), "%s · 已忙 %u:%02u", weatherNameZh(w.weather), unsigned(worked / 60),
+                  unsigned(worked % 60));
+  else
+    std::snprintf(buf, sizeof(buf), "今天已忙 %u 小时 %u 分", unsigned(worked / 60), unsigned(worked % 60));
+  f->draw(tx, a.y + 62, buf, dim);
 }
 
 // ------------------------------------------------------------------ drawing
 void App::toast(const std::string& text) {
   toast_ = text;
   toastUntilMs_ = SDL_GetTicks() + 3000;
+}
+
+void App::say(const std::string& text) {
+  if (settings_.doNotDisturb) return;
+  if (sayQueue_.size() >= 4) sayQueue_.pop_front();
+  sayQueue_.push_back(text);
 }
 
 void App::render() {
@@ -633,6 +803,10 @@ void App::render() {
   drawPet(canvas, engine_.frame(n), s.outfit, 0, 0, scale);
   const int food = engine_.eatingFood(n);
   if (food >= 0) drawFoodIcon(canvas, static_cast<items::FoodId>(food), 10 * scale, 9 * scale, scale * 2 / 5);
+  if (settings_.bubbles) {
+    const int bs = scale * 2 / 5 > 0 ? scale * 2 / 5 : 1;
+    drawBubble(canvas, engine_.bubble(n), petPx() - 11 * bs, bs / 2, bs);
+  }
   if (settings_.showHud) drawHud();
   drawMenuButton();
   if (const char* shot = SDL_getenv("PIXELPETIE_PET_SHOT")) {  // debug / screenshot aid
@@ -690,7 +864,12 @@ void App::drawHud() {
                   unsigned(xpToNextLevel(s.level)));
   }
   font_.draw(4, top + 1, line, SDL_Color{255, 255, 255, 255});
+  drawMoodChip(w - 18, top + 2);
 
+  if (SDL_GetTicks() >= toastUntilMs_ && !sayQueue_.empty()) {
+    toast(sayQueue_.front());
+    sayQueue_.pop_front();
+  }
   if (SDL_GetTicks() < toastUntilMs_) {
     font_.draw(4, top + 18, toast_.c_str(), SDL_Color{255, 196, 206, 255});
   } else {
@@ -710,4 +889,15 @@ void App::drawHud() {
     bar.w = bw * float(s.satiety) / 100.0f;
     SDL_RenderFillRect(renderer_, &bar);
   }
+}
+
+void App::drawMoodChip(float x, float y) {
+  // Mood at a glance: the mood's bubble icon in a little frame at the HUD's right.
+  Bubble b = moodBubble(engine_.mood());
+  if (b == Bubble::None) b = engine_.mood() == Mood::Focused ? Bubble::Star : Bubble::Heart;
+  SDL_SetRenderDrawColor(renderer_, 58, 48, 74, 255);
+  const SDL_FRect bg{x - 1, y - 1, 16, 16};
+  SDL_RenderFillRect(renderer_, &bg);
+  SdlCanvas c(renderer_);
+  drawBubbleIcon(c, b, int(x), int(y), 2, static_cast<uint8_t>(engine_.favoriteFood()));
 }
