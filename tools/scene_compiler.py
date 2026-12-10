@@ -36,6 +36,20 @@ class Placement:
     h: int
     layer: str
     only: list[str]
+    slot: str | None = None  # decor slot id (prop then unused)
+
+
+@dataclass
+class Slot:
+    id: str
+    zh: str
+    kind: str
+    x: int
+    y: int
+    anchor: str
+    layer: str
+    default: str | None
+    scene: str = ""
 
 
 @dataclass
@@ -54,7 +68,9 @@ class Data:
     palette: list[tuple[str, str, str, set[str]]] = field(default_factory=list)
     lightings: list[tuple[str, str, dict[str, str], bool]] = field(default_factory=list)
     props: dict[str, tuple[str, list[str]]] = field(default_factory=dict)
+    prop_meta: dict[str, dict[str, str]] = field(default_factory=dict)
     scenes: list[Scene] = field(default_factory=list)
+    slots: list[Slot] = field(default_factory=list)
 
 
 def parse(path: Path, d: Data) -> None:
@@ -104,6 +120,18 @@ def parse(path: Path, d: Data) -> None:
                 if layer not in ("back", "front"):
                     raise err(f"layer must be back/front, got {layer!r}")
                 scene.items.append(Placement(name, x, y, w, h, layer, only))
+            elif kw == "slot":
+                if len(p) < 8:
+                    raise err("slot <id> <zh> <kind> x y <anchor> <layer> default=<prop|none>")
+                sid, zh, kind, x, y, anchor, layer = p[1], p[2], p[3], int(p[4]), int(p[5]), p[6], p[7]
+                default = None
+                for r in p[8:]:
+                    if r.startswith("default="):
+                        default = None if r[8:] == "none" else r[8:]
+                if anchor not in ("top", "center", "bottom") or layer not in ("back", "front"):
+                    raise err("bad slot anchor/layer")
+                d.slots.append(Slot(sid, zh, kind, x, y, anchor, layer, default, scene.name))
+                scene.items.append(Placement("", 0, 0, 0, 0, layer, [], sid))
             elif kw == "pet":
                 crop = 0
                 for r in p[3:]:
@@ -133,6 +161,7 @@ def parse(path: Path, d: Data) -> None:
             kv = dict(x.split("=", 1) for x in p[3:] if "=" in x)
             d.lightings.append((p[1], p[2], kv, "stars" in p[3:]))
         elif kw == "prop":
+            d.prop_meta[p[1]] = dict(x.split("=", 1) for x in p[3:] if "=" in x)
             d.props[p[1]] = (p[2], block())
         elif kw == "scene":
             scene = Scene(p[1], p[2])
@@ -162,10 +191,18 @@ def validate(d: Data) -> None:
         if s.pet is None:
             raise SceneError(f"scene {s.name}: missing pet position")
         for it in s.items:
+            if it.slot:
+                continue
             if it.prop not in d.props:
                 raise SceneError(f"scene {s.name}: unknown prop {it.prop!r}")
             if set(it.only) - lnames:
                 raise SceneError(f"scene {s.name}: unknown lighting in only= {it.only}")
+    kinds = {m["kind"] for m in d.prop_meta.values() if "kind" in m}
+    for sl in d.slots:
+        if sl.kind not in kinds:
+            raise SceneError(f"slot {sl.id}: no decor of kind {sl.kind!r}")
+        if sl.default and d.prop_meta.get(sl.default, {}).get("kind") != sl.kind:
+            raise SceneError(f"slot {sl.id}: default {sl.default!r} is not a {sl.kind} decor")
     if len(d.lightings) > 8:
         raise SceneError("at most 8 lightings (uint8_t mask)")
 
@@ -195,12 +232,31 @@ def generate(d: Data) -> tuple[str, str]:
          "enum class PropId : uint8_t {\n"] + [f"  {camel(n)},\n" for n in d.props] + ["  Count\n};\n\n"]
     h += ["enum class SceneId : uint8_t {\n"] + [f"  {camel(s.name)},\n" for s in d.scenes] + ["  Count\n};\n\n"]
     h += ["enum class LightingId : uint8_t {\n"] + [f"  {camel(n)},\n" for n in lnames] + ["  Count\n};\n\n"]
-    h += ["enum class Layer : uint8_t { Back, Front };\n\n",
+    kinds = []
+    for m in d.prop_meta.values():
+        if "kind" in m and m["kind"] not in kinds:
+            kinds.append(m["kind"])
+    decor = [n for n in d.props if "kind" in d.prop_meta.get(n, {})]
+    if len(decor) > 250:
+        raise SceneError("at most 250 decor items (uint8_t ids, 0xFE/0xFF reserved)")
+    h += ["enum class DecorKind : uint8_t {\n"] + [f"  {camel(k)},\n" for k in kinds] + ["  Count\n};\n\n"]
+    h += ["enum class DecorId : uint8_t {\n"] + [f"  {camel(n)},\n" for n in decor] + ["  Count\n};\n",
+          "constexpr uint8_t kNoDecor = 0xFF;  // empty slot\n\n"]
+    h += ["enum class SlotId : uint8_t {\n"] + [f"  {camel(sl.id)},\n" for sl in d.slots] + ["  Count\n};\n\n"]
+    h += ["enum class Layer : uint8_t { Back, Front };\n",
+          "enum class Anchor : uint8_t { Top, Center, Bottom };\n\n",
+          "struct Decor {\n  PropId prop;\n  DecorKind kind;\n  uint8_t level;   // unlock level\n"
+          "  uint16_t price;  // coins, 0 = owned from the start\n};\n\n",
+          "struct Slot {\n  const char* id;\n  const char* nameZh;\n  SceneId scene;\n  DecorKind kind;\n"
+          "  int16_t x, y;  // anchor point in scene pixels\n  Anchor anchor;\n  Layer layer;\n"
+          "  uint8_t defaultDecor;  // DecorId or kNoDecor\n};\n\n",
           "struct Prop {\n  const char* id;\n  const char* nameZh;\n  uint8_t w, h;\n  const uint8_t* pixels;\n};\n\n",
           "struct Placement {\n  PropId prop;\n  int16_t x, y;\n  int16_t w, h;  // 0 = prop size; larger = tiled\n"
-          "  Layer layer;\n  uint8_t lightingMask;  // bit per LightingId\n};\n\n",
+          "  Layer layer;\n  uint8_t lightingMask;  // bit per LightingId\n"
+          "  int8_t slot;  // >= 0: draw whatever decor the player put in this SlotId\n};\n\n",
           "struct Scene {\n  const char* id;\n  const char* nameZh;\n  bool sky;\n  bool indoor;\n"
-          "  const Placement* items;\n  uint8_t itemCount;\n  int16_t petX, petY;\n  uint8_t petCropBottom;\n};\n\n",
+          "  const Placement* items;\n  uint8_t itemCount;\n  int16_t petX, petY;\n  uint8_t petCropBottom;\n"
+          "  uint8_t firstSlot, slotCount;  // range in SlotId\n};\n\n",
           "struct Lighting {\n  const char* id;\n  const char* nameZh;\n  Rgb skyTop, skyBottom;\n"
           "  Rgb tint;        // multiply for outdoor scenes\n  Rgb indoorTint;  // multiply for indoor scenes\n"
           "  bool stars;\n};\n\n",
@@ -208,7 +264,10 @@ def generate(d: Data) -> tuple[str, str]:
           "extern const bool kEmissive[kPaletteSize];\n",
           "extern const Prop kProps[static_cast<int>(PropId::Count)];\n",
           "extern const Scene kScenes[static_cast<int>(SceneId::Count)];\n",
-          "extern const Lighting kLightings[static_cast<int>(LightingId::Count)];\n\n",
+          "extern const Lighting kLightings[static_cast<int>(LightingId::Count)];\n",
+          "extern const Decor kDecor[static_cast<int>(DecorId::Count)];\n",
+          "extern const char* const kDecorKindNamesZh[static_cast<int>(DecorKind::Count)];\n",
+          "extern const Slot kSlots[static_cast<int>(SlotId::Count)];\n\n",
           "}  // namespace scenes\n}  // namespace pixelpetie\n"]
 
     c = [banner, '#include "pixelpetie/scene_data.h"\n\n', "namespace pixelpetie {\nnamespace scenes {\n\n"]
@@ -232,19 +291,41 @@ def generate(d: Data) -> tuple[str, str]:
         c.append(f"static const Placement kScene{camel(s.name)}Items[] = {{\n")
         for it in s.items:
             mask = all_mask if not it.only else sum(1 << lnames.index(o) for o in it.only)
-            c.append(f"  {{PropId::{camel(it.prop)}, {it.x}, {it.y}, {it.w}, {it.h}, "
-                     f"Layer::{it.layer.capitalize()}, 0x{mask:02X}}},\n")
+            if it.slot:
+                si = [sl.id for sl in d.slots].index(it.slot)
+                c.append(f"  {{PropId::Count, 0, 0, 0, 0, Layer::{it.layer.capitalize()}, 0x{mask:02X}, {si}}},"
+                         f"  // slot {it.slot}\n")
+            else:
+                c.append(f"  {{PropId::{camel(it.prop)}, {it.x}, {it.y}, {it.w}, {it.h}, "
+                         f"Layer::{it.layer.capitalize()}, 0x{mask:02X}, -1}},\n")
         c.append("};\n\n")
     c.append("const Scene kScenes[static_cast<int>(SceneId::Count)] = {\n")
     for s in d.scenes:
         px, py, crop = s.pet
+        idxs = [i for i, sl in enumerate(d.slots) if sl.scene == s.name]
+        first, count = (idxs[0], len(idxs)) if idxs else (0, 0)
         c.append(f'  {{"{s.name}", "{s.zh}", {str(s.sky).lower()}, {str(not s.sky).lower()}, '
-                 f"kScene{camel(s.name)}Items, {len(s.items)}, {px}, {py}, {crop}}},\n")
+                 f"kScene{camel(s.name)}Items, {len(s.items)}, {px}, {py}, {crop}, {first}, {count}}},\n")
     c.append("};\n\nconst Lighting kLightings[static_cast<int>(LightingId::Count)] = {\n")
     for lid, zh, kv, stars in d.lightings:
         top, bot = kv["sky"].split(",")
         c.append(f'  {{"{lid}", "{zh}", {rgb(top)}, {rgb(bot)}, {rgb(kv["tint"])}, '
                  f"{rgb(kv['indoor'])}, {str(stars).lower()}}},\n")
+    c.append("};\n\n")
+    kind_zh = {"ceiling": "吊饰", "wall": "墙饰", "floor_tall": "立式家具", "rug": "地毯", "floor_small": "小摆件",
+               "garland": "彩饰", "tree": "树木", "ground_small": "花草"}
+    c.append("const char* const kDecorKindNamesZh[static_cast<int>(DecorKind::Count)] = {\n")
+    c += [f'  "{kind_zh.get(k, k)}",\n' for k in kinds]
+    c.append("};\n\nconst Decor kDecor[static_cast<int>(DecorId::Count)] = {\n")
+    for n in decor:
+        m = d.prop_meta[n]
+        c.append(f"  {{PropId::{camel(n)}, DecorKind::{camel(m['kind'])}, {int(m.get('level', 1))}, "
+                 f"{int(m.get('price', 0))}}},\n")
+    c.append("};\n\nconst Slot kSlots[static_cast<int>(SlotId::Count)] = {\n")
+    for sl in d.slots:
+        dflt = f"static_cast<uint8_t>(DecorId::{camel(sl.default)})" if sl.default else "kNoDecor"
+        c.append(f'  {{"{sl.id}", "{sl.zh}", SceneId::{camel(sl.scene)}, DecorKind::{camel(sl.kind)}, {sl.x}, {sl.y}, '
+                 f"Anchor::{sl.anchor.capitalize()}, Layer::{sl.layer.capitalize()}, {dflt}}},\n")
     c.append("};\n\n}  // namespace scenes\n}  // namespace pixelpetie\n")
     return "".join(h), "".join(c)
 
@@ -273,7 +354,9 @@ def main() -> int:
     OUT_HEADER.write_text(header, encoding="utf-8")
     OUT_SOURCE.write_text(source, encoding="utf-8")
     print(f"wrote {OUT_HEADER.relative_to(ROOT)} and {OUT_SOURCE.relative_to(ROOT)}")
-    print(f"{len(d.props)} props, {len(d.scenes)} scenes, {len(d.lightings)} lightings")
+    n_decor = sum("kind" in m for m in d.prop_meta.values())
+    print(f"{len(d.props)} props ({n_decor} decor), {len(d.slots)} slots, {len(d.scenes)} scenes, "
+          f"{len(d.lightings)} lightings")
     return 0
 
 

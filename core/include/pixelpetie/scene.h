@@ -13,6 +13,9 @@ struct SceneView {
   scenes::SceneId scene = scenes::SceneId::Indoor;
   scenes::LightingId lighting = scenes::LightingId::Day;
   Weather weather = Weather::Clear;
+  // Player's decor choice per scenes::SlotId (DecorId or kNoDecor).
+  // nullptr = each slot's default. Usually PetState::decor.
+  const uint8_t* decor = nullptr;
 };
 
 // Multiply blend, used for time-of-day lighting.
@@ -34,8 +37,12 @@ void drawSceneLayer(Canvas& c, const SceneView& v, scenes::Layer layer, int x, i
 void drawSceneEffects(Canvas& c, const SceneView& v, uint32_t ms, int x, int y, int scale);
 
 // Draw the pet where the scene wants it, lit by the scene.
-void drawPetInScene(Canvas& c, const SceneView& v, sprites::FrameId frame, sprites::SkinId skin,
-                    sprites::OverlayId accessory, int x, int y, int scale);
+void drawPetInScene(Canvas& c, const SceneView& v, sprites::FrameId frame, const Outfit& outfit, int x, int y,
+                    int scale);
+
+// Decor library thumbnails (daylight colours). `grey` = locked.
+void decorSize(scenes::DecorId d, int& w, int& h);
+void drawDecorIcon(Canvas& c, scenes::DecorId d, int x, int y, int scale, bool grey = false);
 
 // Pet bounding box in screen pixels (for touch hit-testing).
 struct Rect {

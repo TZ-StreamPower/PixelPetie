@@ -1,0 +1,546 @@
+# PixelPetie 物品图标（原创）：食物 8x8、成就徽章 12x12
+# 修改后运行: python3 tools/item_compiler.py --preview docs/images/items_preview.png
+
+palette
+k 3B2A2A outline
+w FFFFFF white
+s E6E6EE silver
+n 2E4A3A nori
+r E2483D red
+R A8323A red_dark
+g 5DBB63 green
+G 3F8A44 green_dark
+o F39A3B orange
+O C8702A orange_dark
+y FFD54F yellow
+Y D9A62E yellow_dark
+b A86A3D brown
+B 7A4A2A brown_dark
+p F7A8C4 pink
+P E06C9F pink_dark
+c FFF1D0 cream
+m CFE6F7 sky
+l 8EC5F0 light_blue
+u B79BE6 lilac
+t E8C08A tan
+end
+
+# food <id> <中文名> satiety= mood= xp= weight=(克) price=(金币) level=(解锁等级)
+food rice_ball 饭团 satiety=25 mood=2 xp=6 weight=50 price=6 level=1
+...kk...
+..kwwk..
+.kwwwwk.
+.kwwwwk.
+kwwwwwwk
+knnnnnnk
+knnnnnnk
+.kkkkkk.
+end
+
+food apple 苹果 satiety=15 mood=4 xp=5 weight=20 price=5 level=1
+....g...
+...kgg..
+.kkrkkk.
+krrrrwrk
+krrrrrrk
+krrrrrrk
+.kRrrRk.
+..kkkk..
+end
+
+food carrot 胡萝卜 satiety=12 mood=2 xp=5 weight=15 price=4 level=1
+.....g.g
+....kgg.
+...kokg.
+..koook.
+.kooOk..
+.koOk...
+kOok....
+.kk.....
+end
+
+food milk 牛奶 satiety=10 mood=6 xp=6 weight=30 price=6 level=2
+..kkkk..
+.kwwwwk.
+kkkkkkkk
+kwwwwwwk
+kwlllwwk
+kwlmlwwk
+kwwwwwwk
+kkkkkkkk
+end
+
+food cookie 曲奇 satiety=8 mood=10 xp=6 weight=40 price=8 level=3
+..kkkk..
+.ktttBk.
+ktBttttk
+kttttBtk
+ktBttttk
+kttBtttk
+.kttttk.
+..kkkk..
+end
+
+food egg 煎蛋 satiety=20 mood=3 xp=8 weight=35 price=8 level=4
+.kkkk...
+kwwwwkk.
+kwwyywwk
+kwyyyywk
+kwyyyywk
+kwwyywwk
+.kwwwwk.
+..kkkk..
+end
+
+food watermelon 西瓜 satiety=12 mood=10 xp=8 weight=25 price=10 level=6
+........
+kkkkkkkk
+krrkrrkk
+krrrrrrk
+.krrkrk.
+..kggk..
+...kk...
+........
+end
+
+food dango 三色团子 satiety=18 mood=12 xp=10 weight=45 price=14 level=8
+...kk...
+..kppk..
+..kppk..
+..kwwk..
+..kwwk..
+..kggk..
+..kGgk..
+...bb...
+end
+
+food honey 蜂蜜罐 satiety=6 mood=16 xp=12 weight=30 price=18 level=12
+..kkkk..
+.kbbbbk.
+..kwwk..
+.kyyyyk.
+kyyYyyyk
+kyYyyyyk
+kyyyyyyk
+.kkkkkk.
+end
+
+food cake 草莓蛋糕 satiety=20 mood=22 xp=16 weight=80 price=30 level=15
+...rr...
+..krrk..
+.kwwwwk.
+kppppppk
+kcccccck
+kppppppk
+kcccccck
+kkkkkkkk
+end
+
+food dried_fish 小鱼干 satiety=10 mood=8 xp=6 weight=15 price=6 level=1
+........
+........
+k..kkk..
+kkksssk.
+kssskwsk
+kkksssk.
+k..kkk..
+........
+end
+
+food bone_biscuit 骨头饼干 satiety=10 mood=8 xp=6 weight=20 price=6 level=1
+........
+kk....kk
+ktk..ktk
+.kttttk.
+.kttttk.
+ktk..ktk
+kk....kk
+........
+end
+
+food cheese 奶酪 satiety=12 mood=8 xp=6 weight=20 price=7 level=2
+........
+......kk
+....kkyk
+..kkyyyk
+.kyyYyyk
+kyyyyyYk
+kyYyyyyk
+kkkkkkkk
+end
+
+food bubble_tea 珍珠奶茶 satiety=10 mood=18 xp=10 weight=40 price=16 level=5
+....k...
+...k....
+.kkkkkk.
+.kttttk.
+.kttttk.
+.kBtBtk.
+.ktBtBk.
+..kkkk..
+end
+
+food spicy_strip 辣条 satiety=6 mood=14 xp=8 weight=10 price=5 level=3
+........
+.kkkkkk.
+.krrrrk.
+..krRrk.
+..krrRk.
+..kRrrk.
+..krrrk.
+..kkkkk.
+end
+
+food dumpling 饺子 satiety=22 mood=6 xp=9 weight=40 price=10 level=6
+........
+........
+..kkkk..
+.kwcwcwk
+kwwwwwwk
+kwwwwwwk
+.kkkkkk.
+........
+end
+
+food crayfish 小龙虾 satiety=14 mood=16 xp=12 weight=30 price=20 level=10
+r.r..r.r
+.rr..rr.
+..rkkr..
+..krrk..
+..krRk..
+..kRrk..
+...kk...
+..r..r..
+end
+
+# badge <成就 id>：与 core/src/achievements.cpp 中的 AchievementId 顺序一一对应
+badge hello_petie
+.kkkkkkkkkk.
+kcccccccccck
+kcmmgmmgmmck
+kcmgggmggmck
+kcmmggggmmck
+kcmmmmgmmmck
+kcmmmmgmmmck
+kcmmkkkkmmck
+kcmkbbbbkmck
+kcmmkkkkmmck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge first_bite
+.kkkkkkkkkk.
+kcccccccccck
+kclllkklllck
+kcllkwwkllck
+kclkwwwwklck
+kckwwwwwwkck
+kcknnnnnnkck
+kcknnnnnnkck
+kclkkkkkklck
+kcllllllllck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge gourmet
+.kkkkkkkkkk.
+kcccccccccck
+kcoooooooock
+kcookkkkoock
+kcokwssswkck
+kckwsrrswkck
+kckwsggswkck
+kckwsssskock
+kcokwwwwkock
+kcookkkkoock
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge food_critic
+.kkkkkkkkkk.
+kcccccccccck
+kcuuukkuuuck
+kcuuuykuuuck
+kckkkyykkkck
+kcukyyyykuck
+kcuukyykuuck
+kcukykkykuck
+kcukkuukkuck
+kcuuuuuuuuck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge thousand_taps
+.kkkkkkkkkk.
+kcccccccccck
+kckkkkkkkkck
+kckwwwwwwkck
+kckwwkkwwkck
+kckwkwwkwkck
+kckwkkkkwkck
+kckwwwwwwkck
+kcksssssklck
+kckkkkkkkkck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge keyboard_master
+.kkkkkkkkkk.
+kcccccccccck
+kcuuuuuuuuck
+kcyuuyyuuyck
+kcyyuyyuyyck
+kcyyyyyyyyck
+kcyyryyryyck
+kcyyyyyyyyck
+kcYYYYYYYYck
+kcuuuuuuuuck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge deep_focus
+.kkkkkkkkkk.
+kcccccccccck
+kckkkkkkkkck
+kcrkyyyykrck
+kcrrkyykrrck
+kcrrrkkrrrck
+kcrrrkkrrrck
+kcrrkwykrrck
+kcrkyyyykrck
+kckkkkkkkkck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge focus_marathon
+.kkkkkkkkkk.
+kcccccccccck
+kckroooobkck
+kcokroobkock
+kcookrbkoock
+kcoookkooock
+kcookyykoock
+kcokyYYykock
+kcokyYYykock
+kcookyykoock
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge pomodoro_set
+.kkkkkkkkkk.
+kcccccccccck
+kcggggggggck
+kcggggggggck
+kcgkrrrrkgck
+kckrrwrrrkck
+kckrrrrrrkck
+kckrrrrrRkck
+kcgkRrrRkgck
+kcggkkkkggck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge streak_three
+.kkkkkkkkkk.
+kcccccccccck
+kckkokkokkck
+kckkkkkkkkck
+kckwwwwwwkck
+kckwkkwwwkck
+kckwwwkwwkck
+kckwwkkwwkck
+kckwwwkwwkck
+kckkkkkkkkck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge streak_seven
+.kkkkkkkkkk.
+kcccccccccck
+kckkrkkrkkck
+kckkkkkkkkck
+kckwwwwwwkck
+kckwkkkkwkck
+kckwwwwkwkck
+kckwwwkwwkck
+kckwwkwwwkck
+kckkkkkkkkck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge level_ten
+.kkkkkkkkkk.
+kcccccccccck
+kclllgglllck
+kcllggggllck
+kclggGggglck
+kcllggggllck
+kclllbblllck
+kclllbblllck
+kcllbbbbllck
+kcllllllllck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge level_thirty
+.kkkkkkkkkk.
+kcccccccccck
+kcggggggggck
+kcgggGggggck
+kcgggggGggck
+kcggGgggggck
+kcggggggggck
+kcgggbbgggck
+kcgggbbgggck
+kcggbbbbggck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge one_week
+.kkkkkkkkkk.
+kcccccccccck
+kcmmmmmmmmck
+kcmkkmmkkmck
+kckppkkppkck
+kckppppwpkck
+kckppppppkck
+kcmkppppkmck
+kcmmkppkmmck
+kcmmmkkmmmck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge one_month
+.kkkkkkkkkk.
+kcccccccccck
+kcuuuyyyuuck
+kcuuyyyuuuck
+kcuyyyuuuuck
+kcuyyyuuuuck
+kcuyyyuuuuck
+kcuyyyuuuuck
+kcuuyyyuuuck
+kcuuuyyyuuck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge fashionista
+.kkkkkkkkkk.
+kcccccccccck
+kcmmmmmmmmck
+kckkmmmmkkck
+kckpkmmkpkck
+kckppkkppkck
+kckppkkppkck
+kckpkmmkpkck
+kckkmmmmkkck
+kcmmmmmmmmck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge decorator
+.kkkkkkkkkk.
+kcccccccccck
+kcgggkkgggck
+kcggkrrkggck
+kcgkrrrrkgck
+kckrrrrrrkck
+kcgkwwwwkgck
+kcgkwbbwkgck
+kcgkwbbwkgck
+kcgkkkkkkgck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge pet_lover
+.kkkkkkkkkk.
+kcccccccccck
+kclklkllllck
+kckpkpklllck
+kckpppklklck
+kclkpklkpkck
+kcllklkpppck
+kcllllkppkck
+kcllllkpklck
+kclllllkllck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge piggy_bank
+.kkkkkkkkkk.
+kcccccccccck
+kcookkkkoock
+kcokyyyykock
+kckyyYYyykck
+kckyYyyyykck
+kckyyYYyykck
+kckyyyyYykck
+kcokyYYykock
+kcookkkkoock
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge shapeshifter
+.kkkkkkkkkk.
+kcccccccccck
+kckkkuuuuuck
+kckwwkukkkck
+kckkwkukppck
+kckwwkukpkck
+kcukkuukppck
+kcuuuukkkkck
+kcuuuuuuuuck
+kcuuuuuuuuck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge meme_lord
+.kkkkkkkkkk.
+kcccccccccck
+kcmmkkkkmmck
+kcmkyyyykmck
+kckykyykykck
+kckyyyyyykck
+kckykyykykck
+kckyykkyykck
+kcmkyyyykmck
+kcmmkkkkmmck
+kcccccccccck
+.kkkkkkkkkk.
+end
+
+badge globetrotter
+.kkkkkkkkkk.
+kcccccccccck
+kckkkkkkkkck
+kcklllgglkck
+kckllggglkck
+kcklgglllkck
+kcklllllgkck
+kckrllgglkck
+kckllgglrkck
+kckkkkkkkkck
+kcccccccccck
+.kkkkkkkkkk.
+end
+

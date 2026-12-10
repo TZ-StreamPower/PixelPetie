@@ -11,6 +11,6 @@ namespace pixelpetie {
 size_t encodeSave(const PetState& s, char* buf, size_t bufSize);
 bool decodeSave(const char* text, PetState& out);
 
-constexpr size_t kSaveBufferSize = 1024;
+constexpr size_t kSaveBufferSize = 4096;
 
 }  // namespace pixelpetie

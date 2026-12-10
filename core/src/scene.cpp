@@ -105,6 +105,24 @@ void drawPlacement(Canvas& c, const Placement& p, Rgb tint, Rgb skyTop,
   }
 }
 
+// Resolve a slot placement to a concrete prop + top-left position.
+bool resolveSlot(const Placement& p, const SceneView& v, Placement& out) {
+  const Slot& slot = kSlots[p.slot];
+  const uint8_t d = v.decor ? v.decor[p.slot] : slot.defaultDecor;
+  if (d == kNoDecor || d >= static_cast<uint8_t>(DecorId::Count)) return false;
+  const Prop& prop = kProps[static_cast<int>(kDecor[d].prop)];
+  out = p;
+  out.prop = kDecor[d].prop;
+  out.w = out.h = 0;
+  out.x = static_cast<int16_t>(slot.x - prop.w / 2);
+  switch (slot.anchor) {
+    case Anchor::Top: out.y = slot.y; break;
+    case Anchor::Center: out.y = static_cast<int16_t>(slot.y - prop.h / 2); break;
+    default: out.y = static_cast<int16_t>(slot.y - prop.h); break;
+  }
+  return true;
+}
+
 bool visible(const Placement& p, const SceneView& v) {
   return (p.lightingMask >> static_cast<uint8_t>(v.lighting)) & 1u;
 }
@@ -113,7 +131,7 @@ bool visible(const Placement& p, const SceneView& v) {
 bool showsSky(const Scene& sc, const SceneView& v, int x, int y) {
   for (int i = sc.itemCount - 1; i >= 0; --i) {
     const Placement& p = sc.items[i];
-    if (p.layer != Layer::Back || !visible(p, v)) continue;
+    if (p.layer != Layer::Back || !visible(p, v) || p.slot >= 0) continue;
     const Prop& prop = kProps[static_cast<int>(p.prop)];
     const int w = p.w ? p.w : prop.w, h = p.h ? p.h : prop.h;
     if (x < p.x || y < p.y || x >= p.x + w || y >= p.y + h) continue;
@@ -141,7 +159,13 @@ void drawSceneLayer(Canvas& c, const SceneView& v, Layer layer, int x, int y, in
   const Rgb tint = sceneTint(v);
   for (int i = 0; i < sc.itemCount; ++i) {
     const Placement& p = sc.items[i];
-    if (p.layer == layer && visible(p, v)) drawPlacement(c, p, tint, top, bottom, x, y, scale);
+    if (p.layer != layer || !visible(p, v)) continue;
+    if (p.slot >= 0) {
+      Placement resolved;
+      if (resolveSlot(p, v, resolved)) drawPlacement(c, resolved, tint, top, bottom, x, y, scale);
+    } else {
+      drawPlacement(c, p, tint, top, bottom, x, y, scale);
+    }
   }
 }
 
@@ -188,11 +212,27 @@ void drawSceneEffects(Canvas& c, const SceneView& v, uint32_t ms, int ox, int oy
   }
 }
 
-void drawPetInScene(Canvas& c, const SceneView& v, sprites::FrameId frame, sprites::SkinId skin,
-                    sprites::OverlayId accessory, int x, int y, int scale) {
+void drawPetInScene(Canvas& c, const SceneView& v, sprites::FrameId frame, const Outfit& outfit, int x, int y,
+                    int scale) {
   const Scene& sc = sceneOf(v);
-  drawPet(c, frame, skin, accessory, x + sc.petX * scale, y + sc.petY * scale, scale, sceneTint(v),
-          sc.petCropBottom);
+  drawPet(c, frame, outfit, x + sc.petX * scale, y + sc.petY * scale, scale, sceneTint(v), sc.petCropBottom);
+}
+
+void decorSize(DecorId d, int& w, int& h) {
+  const Prop& p = kProps[static_cast<int>(kDecor[static_cast<int>(d)].prop)];
+  w = p.w;
+  h = p.h;
+}
+
+void drawDecorIcon(Canvas& c, DecorId d, int x, int y, int scale, bool grey) {
+  if (d >= DecorId::Count) return;
+  const Prop& p = kProps[static_cast<int>(kDecor[static_cast<int>(d)].prop)];
+  Rgb pal[kPaletteSize];
+  for (int i = 0; i < kPaletteSize; ++i) pal[i] = kPalette[i];
+  const Lighting& day = kLightings[static_cast<int>(LightingId::Day)];
+  pal[kSkyTopIndex] = day.skyTop;
+  pal[kSkyBottomIndex] = day.skyBottom;
+  drawIndexed(c, p.pixels, p.w, p.h, pal, x, y, scale, kNoTint, grey);
 }
 
 Rect petRectInScene(const SceneView& v, int x, int y, int scale) {
