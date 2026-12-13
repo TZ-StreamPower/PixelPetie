@@ -2,18 +2,39 @@ import SwiftUI
 
 @main
 struct CubiclingsApp: App {
+    private static let args = ProcessInfo.processInfo.arguments
     @StateObject private var store: OfficeStore = {
-        let args = ProcessInfo.processInfo.arguments
-        if args.contains("-demo") { return OfficeStore.demo(focusing: args.contains("-focus")) }
+        if args.contains("-demo") || args.contains("-widgets") {
+            return OfficeStore.demo(focusing: args.contains("-focus") || args.contains("-widgets"))
+        }
         return OfficeStore()
     }()
+    private let system = SystemIntegration()
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environmentObject(store)
-                .onAppear { store.startTicking() }
+            Group {
+                if Self.args.contains("-widgets") {
+                    WidgetGalleryView()
+                } else {
+                    ContentView()
+                }
+            }
+            .environmentObject(store)
+            .onAppear {
+                if !Self.args.contains("-demo") && !Self.args.contains("-widgets") {
+                    store.hooks = system
+                    system.focusChanged(store)  // pick up a session that was running before a relaunch
+                }
+                store.startTicking()
+            }
+            .onOpenURL { url in
+                // Widget "Clock in" button.
+                guard url.host == "clockin", !store.focusing, store.tutorial >= .meetCat else { return }
+                let minutes = UserDefaults.standard.integer(forKey: "focusMinutes")
+                store.startFocus(minutes: minutes > 0 ? minutes : 25)
+            }
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {

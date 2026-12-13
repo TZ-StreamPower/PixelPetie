@@ -77,8 +77,8 @@ struct TutorialBanner: View {
             return L.t("Shift done! Your first coworker just walked in. Hire them, it's on the house.",
                        "下班了！第一位同事剛好走進來，免費雇用吧。")
         case .payslipHint, .done:
-            return L.t("Welcome to the team! Pick a shift length and clock in whenever you need to focus. While you're away the office keeps earning a little.",
-                       "歡迎新同事！需要專注時選好時長就上班。你不在時，辦公室也會慢慢賺錢。")
+            return L.t("Welcome to the team! Clock in whenever you need to focus; the office earns a little while you're away. Want a payslip reminder at clock-out time?",
+                       "歡迎新同事！需要專注就上班，你不在時辦公室也會慢慢賺錢。要不要在下班時間提醒你看工資條？")
         }
     }
 
@@ -90,9 +90,19 @@ struct TutorialBanner: View {
             VStack(alignment: .leading, spacing: 8) {
                 Text(text).font(.callout)
                 if store.tutorial == .payslipHint {
-                    Button(L.t("Got it", "知道了")) { store.setTutorial(.done) }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
+                    HStack {
+                        Button(L.t("Remind me at 18:30", "18:30 提醒我")) {
+                            Task {
+                                _ = await (store.hooks as? SystemIntegration)?.enableReminders()
+                                store.setTutorial(.done)
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .tint(Theme.accent)
+                        Button(L.t("Not now", "先不用")) { store.setTutorial(.done) }
+                            .buttonStyle(.bordered)
+                    }
+                    .controlSize(.small)
                 }
             }
             Spacer(minLength: 0)

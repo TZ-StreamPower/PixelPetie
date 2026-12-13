@@ -74,4 +74,25 @@ final class OfficeStoreTests: XCTestCase {
         }
         XCTAssertEqual(Coworker.all.filter(\.isFree).count, 3)
     }
+
+    func testWidgetSnapshotProjectsFocusThenIdlePay() {
+        let store = makeStore()
+        store.hire()
+        store.startFocus(minutes: 10)
+        let snap = store.widgetSnapshot()
+        XCTAssertEqual(snap.desks, [0, 11])
+        XCTAssertNotNil(snap.focusEnd)
+        XCTAssertEqual(snap.featured, 11)
+        // Ten focused minutes, then twenty idle ones.
+        let later = snap.savedAt.addingTimeInterval(30 * 60)
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        let est = snap.estimate(at: later, calendar: utc)
+        let expected = snap.wallet + 10 * snap.focusPerMin + 20 * snap.idlePerMin
+        XCTAssertEqual(est.wallet, expected, accuracy: 0.001)
+        XCTAssertTrue(snap.isFocusing(at: snap.savedAt.addingTimeInterval(60)))
+        XCTAssertFalse(snap.isFocusing(at: later))
+        // The Live Activity's pay estimate covers the whole session plus the bonus.
+        XCTAssertEqual(store.activityState().estimatedPay, 10 * store.focusRate * 1.1, accuracy: 0.01)
+    }
 }
