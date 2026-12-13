@@ -26,12 +26,14 @@ struct ContentView: View {
         }
         .foregroundStyle(Theme.ink)
         .sheet(isPresented: $purchases.showingUnlock) { UnlockView() }
+        .sheet(isPresented: $store.showingPayslip) { PayslipSheet() }
     }
 }
 
 struct HeaderView: View {
     @EnvironmentObject private var store: OfficeStore
     @State private var showingSettings = false
+    @State private var showingRoster = false
 
     var body: some View {
         VStack(spacing: 6) {
@@ -40,6 +42,16 @@ struct HeaderView: View {
                     .font(Theme.pixelFont(15))
                 Spacer()
                 if store.supporter { Text("♥").font(.caption).foregroundStyle(Theme.accent) }
+                if store.tutorial == .done {
+                    Button { showingRoster = true } label: {
+                        Image(systemName: "person.3.fill").font(.body)
+                    }
+                    .accessibilityLabel(L.t("Roster", "同事名冊"))
+                    Button { store.showingPayslip = true } label: {
+                        Image(systemName: "doc.text.fill").font(.body)
+                    }
+                    .accessibilityLabel(L.t("Today's payslip", "今日工資條"))
+                }
                 Button { showingSettings = true } label: {
                     Image(systemName: "gearshape.fill").font(.body)
                 }
@@ -64,6 +76,7 @@ struct HeaderView: View {
             .opacity(0.75)
         }
         .sheet(isPresented: $showingSettings) { SettingsView() }
+        .sheet(isPresented: $showingRoster) { RosterView() }
     }
 }
 

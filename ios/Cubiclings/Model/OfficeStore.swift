@@ -81,6 +81,7 @@ final class OfficeStore: ObservableObject {
     /// Coins from the session that just ended (clocked out or ran out), until the next clock-in.
     @Published var lastSession: Double?
     @Published private(set) var tutorial: TutorialStep = .welcome
+    @Published var showingPayslip = false
     /// Live Activity, notifications and widgets; nil in tests and the demo office.
     weak var hooks: OfficeStoreHooks?
 
@@ -366,10 +367,16 @@ final class OfficeStore: ObservableObject {
 
     // MARK: - Payslip
 
-    var payslip: (focusMinutes: Int, sessions: Int, earned: Double, best: Coworker?) {
+    func payslipData() -> PayslipData {
         _ = revision
         let p = ppo_get_payslip(office)
-        return (Int(p.focus_min), Int(p.sessions), p.earned, Coworker(index: p.best_today))
+        let crew = (0..<deskCount).compactMap { coworker(atDesk: $0) }
+        let best = Coworker(index: p.best_month) ?? Coworker(index: p.best_today) ?? crew.first ?? Coworker(index: 0)!
+        let date = clock()
+        let roast = Roasts.line(for: .init(focusMinutes: Int(p.focus_min), sessions: Int(p.sessions), date: date),
+                                bestName: best.name)
+        return PayslipData(date: date, focusMinutes: Int(p.focus_min), sessions: Int(p.sessions), earned: p.earned,
+                           lifetime: p.lifetime, best: best, companyName: company.name, crew: crew, roast: roast)
     }
 
     // MARK: - Widgets and Live Activity

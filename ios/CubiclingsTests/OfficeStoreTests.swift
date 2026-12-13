@@ -111,4 +111,44 @@ final class OfficeStoreTests: XCTestCase {
         // Survives a restart with no network (read back from the save).
         XCTAssertTrue(makeStore().fullGame)
     }
+
+    func testRoastLibraryCoversEveryDayAndIsStable() {
+        XCTAssertGreaterThanOrEqual(Roasts.lines.count, 60)
+        for when in Roasts.When.allCases {
+            XCTAssertFalse(Roasts.lines.filter { $0.when == when }.isEmpty, "no lines for \(when)")
+        }
+        for line in Roasts.lines {
+            XCTAssertFalse(line.en.isEmpty)
+            XCTAssertFalse(line.zh.isEmpty)
+            XCTAssertEqual(line.en.contains("{name}"), line.zh.contains("{name}"), line.en)
+        }
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        // 2025-12-09 was a Tuesday; 22:00 counts as working late.
+        let late = Roasts.Day(focusMinutes: 40, sessions: 2, date: Date(timeIntervalSince1970: 1_765_317_600), calendar: utc)
+        XCTAssertEqual(Roasts.conditions(for: late), [.lateNight, .any])
+        let none = Roasts.Day(focusMinutes: 0, sessions: 0, date: date, calendar: utc)
+        XCTAssertTrue(Roasts.conditions(for: none).contains(.zeroFocus))
+        let a = Roasts.line(for: late, bestName: "Kitty")
+        XCTAssertEqual(a, Roasts.line(for: late, bestName: "Kitty"))
+        XCTAssertFalse(a.contains("{name}"))
+    }
+
+    func testPayslipAndSounds() {
+        let store = makeStore()
+        store.hire()
+        store.startFocus(minutes: 10)
+        date += 600
+        store.tick()
+        let slip = store.payslipData()
+        XCTAssertEqual(slip.focusMinutes, 10)
+        XCTAssertEqual(slip.sessions, 1)
+        XCTAssertGreaterThan(slip.earned, 0)
+        XCTAssertEqual(slip.crew.map(\.key), ["mochi", "office_cat"])
+        XCTAssertFalse(slip.roast.isEmpty)
+
+        let wav = Sound.wav(Sound.notes(.hire))
+        XCTAssertEqual(String(decoding: wav.prefix(4), as: UTF8.self), "RIFF")
+        XCTAssertGreaterThan(wav.count, 44)
+    }
 }

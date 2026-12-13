@@ -15,9 +15,13 @@ protocol OfficeStoreHooks: AnyObject {
 final class SystemIntegration: OfficeStoreHooks {
     private let notifications = UNUserNotificationCenter.current()
     private let foregroundBanners = ForegroundBanners()
+    weak var store: OfficeStore?
 
     init() {
         notifications.delegate = foregroundBanners
+        foregroundBanners.onOpenPayslip = { [weak self] in
+            Task { @MainActor in self?.store?.showingPayslip = true }
+        }
     }
 
     func focusChanged(_ store: OfficeStore) {
@@ -54,7 +58,7 @@ final class SystemIntegration: OfficeStoreHooks {
     // MARK: - Notifications
 
     private static let shiftEndID = "shift-end"
-    fileprivate static let payslipID = "daily-payslip"
+    nonisolated static let payslipID = "daily-payslip"
 
     private func syncShiftEndReminder(_ store: OfficeStore) {
         notifications.removePendingNotificationRequests(withIdentifiers: [Self.shiftEndID])
@@ -94,6 +98,15 @@ extension SystemIntegration {
 
 /// Shows our notifications as banners even while the app is open.
 private final class ForegroundBanners: NSObject, UNUserNotificationCenterDelegate {
+    var onOpenPayslip: (() -> Void)?
+
+    /// Tapping the daily reminder opens today's payslip.
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                                withCompletionHandler completionHandler: @escaping () -> Void) {
+        if response.notification.request.identifier == SystemIntegration.payslipID { onOpenPayslip?() }
+        completionHandler()
+    }
+
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification,
                                 withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
         completionHandler([.banner, .sound])
