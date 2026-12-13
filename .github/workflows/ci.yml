@@ -75,3 +75,26 @@ jobs:
         with:
           name: pixelpetie-cores3-firmware
           path: firmware/cores3/.pio/build/m5stack-cores3/firmware.bin
+
+  ios:
+    name: iOS app (simulator build + tests)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+      - name: Build and test on an iPhone simulator
+        working-directory: ios
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          echo "Simulator: $UDID"
+          set +e
+          xcodebuild test -project Cubiclings.xcodeproj -scheme Cubiclings \
+            -destination "id=$UDID" CODE_SIGNING_ALLOWED=NO > build.log 2>&1
+          status=$?
+          grep -E "error:|Test Case .*(passed|failed)|Executed [0-9]+ test|\*\* .* \*\*" build.log | head -200
+          [ $status -ne 0 ] && tail -60 build.log
+          exit $status

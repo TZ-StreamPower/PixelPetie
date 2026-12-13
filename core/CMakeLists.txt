@@ -5,6 +5,7 @@ add_library(pixelpetie_core STATIC
   src/pet_engine.cpp
   src/personality.cpp
   src/office.cpp
+  src/office_c.cpp
   src/bubbles.cpp
   src/save_codec.cpp
   src/scene.cpp
