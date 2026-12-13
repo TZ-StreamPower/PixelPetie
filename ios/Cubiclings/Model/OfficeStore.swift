@@ -78,7 +78,7 @@ final class OfficeStore: ObservableObject {
     private var dirtyTicks = 0
     private let clock: () -> Date
 
-    static var defaultSaveURL: URL {
+    nonisolated static var defaultSaveURL: URL {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
             .appendingPathComponent("Cubiclings", isDirectory: true)
         return dir.appendingPathComponent("office.txt")
