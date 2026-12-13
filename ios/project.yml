@@ -39,6 +39,7 @@ targets:
         SWIFT_OBJC_BRIDGING_HEADER: Cubiclings/Bridging/Cubiclings-Bridging-Header.h
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     dependencies:
       - target: CubiclingsWidgets
     entitlements:

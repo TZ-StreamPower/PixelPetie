@@ -148,3 +148,29 @@ jobs:
         with:
           name: cubiclings-ios-screenshots
           path: ios/screenshots/*.png
+      - name: App Store screenshots (6.9-inch, no captions)
+        if: success()
+        working-directory: ios
+        run: |
+          # Newest "Pro Max" simulator: 1320x2868 on iPhone 16/17 Pro Max.
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next((x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if 'Pro Max' in x['name']), ''))")
+          if [ -z "$UDID" ]; then echo "No Pro Max simulator; skipping"; exit 0; fi
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+          xcrun simctl install "$UDID" dd/Build/Products/Debug-iphonesimulator/Cubiclings.app
+          mkdir -p store
+          shoot() { xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings "$@"; sleep 6; }
+          for lang in en zh-Hant; do
+            shoot -demo -focus -hour 10 -AppleLanguages "($lang)"; xcrun simctl io "$UDID" screenshot "store/1-focus-$lang.png"
+            shoot -demo -hour 15 -AppleLanguages "($lang)";        xcrun simctl io "$UDID" screenshot "store/2-office-$lang.png"
+            shoot -demo -payslip -AppleLanguages "($lang)";        xcrun simctl io "$UDID" screenshot "store/4-payslip-$lang.png"
+            shoot -widgets -hour 15 -AppleLanguages "($lang)";     xcrun simctl io "$UDID" screenshot "store/5-widgets-$lang.png"
+            shoot -demo -hour 22 -AppleLanguages "($lang)";        xcrun simctl io "$UDID" screenshot "store/3-night-$lang.png"
+          done
+          sips -g pixelWidth -g pixelHeight store/1-focus-en.png
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: store-screenshots
+          path: ios/store/*.png
