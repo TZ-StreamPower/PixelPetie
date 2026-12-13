@@ -23,6 +23,7 @@ targets:
     platform: iOS
     sources:
       - path: Cubiclings
+      - path: Shared
       - path: ../core/src
         group: Core
       - path: ../core/include
@@ -35,6 +36,12 @@ targets:
         SWIFT_OBJC_BRIDGING_HEADER: Cubiclings/Bridging/Cubiclings-Bridging-Header.h
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - target: CubiclingsWidgets
+    entitlements:
+      path: Cubiclings/Cubiclings.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.pixelpetie.cubiclings]
     info:
       path: Cubiclings/Info.plist
       properties:
@@ -48,6 +55,42 @@ targets:
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         ITSAppUsesNonExemptEncryption: false
+        NSSupportsLiveActivities: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.pixelpetie.cubiclings
+            CFBundleURLSchemes: [cubiclings]
+  CubiclingsWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widgets
+      - path: Shared
+      - path: Cubiclings/Model/Coworker.swift
+      - path: Cubiclings/Model/L.swift
+      - path: Cubiclings/Views/Theme.swift
+      - path: Cubiclings/Views/OfficeBackdrop.swift
+      - path: ../core/src
+        group: Core
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pixelpetie.cubiclings.widgets
+        PRODUCT_NAME: CubiclingsWidgets
+        SWIFT_OBJC_BRIDGING_HEADER: Widgets/Widgets-Bridging-Header.h
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+    entitlements:
+      path: Widgets/CubiclingsWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.pixelpetie.cubiclings]
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: Cubiclings
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
   CubiclingsTests:
     type: bundle.unit-test
     platform: iOS

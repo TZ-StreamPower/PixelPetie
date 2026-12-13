@@ -30,3 +30,9 @@ every push (`ios` job in `.github/workflows/ci.yml`).
 
 Debug builds show a `DEV` button in the header that toggles the full-game unlock
 until StoreKit arrives in M4.
+
+## Widgets and Live Activity (M3)
+
+- Target `CubiclingsWidgets` (WidgetKit extension) holds the home-screen widgets, the lock-screen widget and the focus Live Activity. It compiles the shared core too, so sprites render the same way.
+- App and extension share `group.com.pixelpetie.cubiclings`: the save file and `widget.json` (the snapshot widgets project forward). Register this App Group for both bundle ids in the developer portal before the first device build.
+- Launch with `-widgets` to see every widget and the Live Activity laid out at real sizes (CI screenshots this). `-hour N` pins the office window's sky.

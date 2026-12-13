@@ -81,6 +81,8 @@ final class OfficeStore: ObservableObject {
     /// Coins from the session that just ended (clocked out or ran out), until the next clock-in.
     @Published var lastSession: Double?
     @Published private(set) var tutorial: TutorialStep = .welcome
+    /// Live Activity, notifications and widgets; nil in tests and the demo office.
+    weak var hooks: OfficeStoreHooks?
 
     private let office: OpaquePointer
     private let saveURL: URL
@@ -90,10 +92,17 @@ final class OfficeStore: ObservableObject {
     private let defaults: UserDefaults
     private static let tutorialKey = "tutorialStep"
 
+    /// In the app group when the build has one (so widgets can share it), else Application Support.
+    /// A save from before the app group existed is moved across once.
     nonisolated static var defaultSaveURL: URL {
-        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Cubiclings", isDirectory: true)
-        return dir.appendingPathComponent("office.txt")
+        let legacy = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Cubiclings/office.txt")
+        guard let group = AppGroup.container else { return legacy }
+        let url = group.appendingPathComponent("office.txt")
+        if !FileManager.default.fileExists(atPath: url.path), FileManager.default.fileExists(atPath: legacy.path) {
+            try? FileManager.default.moveItem(at: legacy, to: url)
+        }
+        return url
     }
 
     init(saveURL: URL = OfficeStore.defaultSaveURL, clock: @escaping () -> Date = Date.init,
@@ -169,6 +178,7 @@ final class OfficeStore: ObservableObject {
         timer?.invalidate()
         timer = nil
         save()
+        hooks?.officeChanged(self)
     }
 
     func tick() {
@@ -178,6 +188,7 @@ final class OfficeStore: ObservableObject {
         if wasFocusing && ppo_focusing(office) == 0 {
             lastSession = max(coinsBefore, ppo_session_coins(office))
             save()
+            hooks?.focusChanged(self)
         }
         syncTutorial()
         dirtyTicks += 1
@@ -212,6 +223,7 @@ final class OfficeStore: ObservableObject {
         if ppo_start_focus(office, now, 1) != 0 { save() }
         setTutorial(.trial)
         changed()
+        hooks?.focusChanged(self)
     }
 
     // MARK: - Persistence
@@ -288,14 +300,20 @@ final class OfficeStore: ObservableObject {
     func hire() -> HireOutcome {
         let outcome = HireOutcome(ppo_hire(office, now))
         lastHire = outcome
-        if outcome.succeeded { save() }
+        if outcome.succeeded {
+            save()
+            hooks?.officeChanged(self)
+        }
         syncTutorial()
         changed()
         return outcome
     }
 
     func sendHome(desk: Int) {
-        if ppo_dismiss(office, UInt8(desk)) != 0 { save() }
+        if ppo_dismiss(office, UInt8(desk)) != 0 {
+            save()
+            hooks?.officeChanged(self)
+        }
         changed()
     }
 
@@ -304,7 +322,10 @@ final class OfficeStore: ObservableObject {
     @discardableResult
     func hop() -> Bool {
         let ok = HopStatus(ppo_hop(office)) == .ready
-        if ok { save() }
+        if ok {
+            save()
+            hooks?.officeChanged(self)
+        }
         changed()
         return ok
     }
@@ -321,12 +342,14 @@ final class OfficeStore: ObservableObject {
         lastSession = nil
         if ppo_start_focus(office, now, UInt8(clamping: minutes)) != 0 { save() }
         changed()
+        hooks?.focusChanged(self)
     }
 
     func togglePause() {
         if paused { ppo_resume_focus(office, now) } else { ppo_pause_focus(office, now) }
         save()
         changed()
+        hooks?.focusChanged(self)
     }
 
     @discardableResult
@@ -336,6 +359,7 @@ final class OfficeStore: ObservableObject {
         save()
         syncTutorial()
         changed()
+        hooks?.focusChanged(self)
         return earned
     }
 
@@ -345,5 +369,37 @@ final class OfficeStore: ObservableObject {
         _ = revision
         let p = ppo_get_payslip(office)
         return (Int(p.focus_min), Int(p.sessions), p.earned, Coworker(index: p.best_today))
+    }
+
+    // MARK: - Widgets and Live Activity
+
+    var deskCoworkers: [Int] {
+        (0..<deskCount).compactMap { coworker(atDesk: $0) }.map { Int($0.index) }
+    }
+
+    func widgetSnapshot() -> WidgetSnapshot {
+        let date = Date(timeIntervalSince1970: TimeInterval(now))
+        let running = focusing && !paused
+        let c = company
+        return WidgetSnapshot(
+            savedAt: date, wallet: wallet, today: today, idlePerMin: idleRate, focusPerMin: focusRate,
+            companyEn: c.nameEn, companyZh: c.nameZhHant, desks: deskCoworkers,
+            focusStart: running ? date : nil,
+            focusEnd: running ? date.addingTimeInterval(TimeInterval(focusRemaining)) : nil,
+            pausedRemaining: focusing && paused ? focusRemaining : nil)
+    }
+
+    func activityAttributes() -> FocusActivityAttributes {
+        let c = company
+        return FocusActivityAttributes(coworker: WidgetSnapshot.featured(desks: deskCoworkers),
+                                       companyEn: c.nameEn, companyZh: c.nameZhHant)
+    }
+
+    func activityState() -> FocusActivityAttributes.ContentState {
+        let date = Date(timeIntervalSince1970: TimeInterval(now))
+        let left = focusRemaining
+        let pay = (sessionCoins + focusRate * Double(left) / 60) * 1.1  // full-attendance bonus
+        return .init(start: date, end: date.addingTimeInterval(TimeInterval(left)),
+                     pausedRemaining: paused ? left : nil, estimatedPay: pay)
     }
 }

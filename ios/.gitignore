@@ -2,3 +2,5 @@
 Cubiclings/Info.plist
 build/
 DerivedData/
+Widgets/Info.plist
+*.entitlements
