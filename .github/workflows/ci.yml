@@ -120,6 +120,13 @@ jobs:
           xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings -AppleLanguages "(en)"
           sleep 6
           xcrun simctl io "$UDID" screenshot "screenshots/first-launch-en.png"
+          # Also print small copies into the log, for reviewers who can only read logs.
+          for f in screenshots/*.png; do
+            sips -Z 900 "$f" --out "/tmp/$(basename "$f")" >/dev/null
+            echo "SCREENSHOT-BEGIN $(basename "$f")"
+            base64 -i "/tmp/$(basename "$f")" | fold -w 76
+            echo "SCREENSHOT-END"
+          done
       - uses: actions/upload-artifact@v4
         if: success()
         with:
