@@ -13,6 +13,11 @@ struct DeskGridView: View {
                     .onTapGesture { if store.coworker(atDesk: desk) != nil { selectedDesk = desk } }
             }
         }
+        .padding(.horizontal, 10)
+        .padding(.top, OfficeBackdrop.wallHeight + 6)
+        .padding(.bottom, 10)
+        .background(OfficeBackdrop())
+        .clipShape(RoundedRectangle(cornerRadius: 14))
         .sheet(item: Binding(get: { selectedDesk.map { DeskSelection(desk: $0) } },
                              set: { selectedDesk = $0?.desk })) { selection in
             CoworkerSheet(desk: selection.desk)
@@ -45,7 +50,7 @@ struct DeskView: View {
     var body: some View {
         VStack(spacing: 2) {
             ZStack(alignment: .bottom) {
-                RoundedRectangle(cornerRadius: 6).fill(Theme.desk.opacity(0.25))
+                RoundedRectangle(cornerRadius: 6).fill(.white.opacity(0.18))
                 if let c = coworker {
                     SpriteView(coworker: c, frame: frame, size: 64)
                         .padding(.bottom, 10)

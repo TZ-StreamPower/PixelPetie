@@ -9,10 +9,12 @@ struct ContentView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     HeaderView()
-                    if store.tutorialPending { TutorialBanner() }
+                    if store.tutorial < .done { TutorialBanner() }
                     DeskGridView()
-                    CandidateCard()
-                    HopCard()
+                    if store.tutorial >= .meetCat {
+                        CandidateCard()
+                        HopCard()
+                    }
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
@@ -61,12 +63,39 @@ struct HeaderView: View {
 }
 
 struct TutorialBanner: View {
+    @EnvironmentObject private var store: OfficeStore
+
+    private var text: String {
+        switch store.tutorial {
+        case .welcome:
+            return L.t("Welcome aboard! I'm Petie. Clock in for a 1-minute trial shift and watch the coins roll in.",
+                       "歡迎入職！我是麻糬 Petie。先上一分鐘試用班，看看薪水怎麼進帳。")
+        case .trial:
+            return L.t("Focus mode pays full wages. Stay with it, someone is on their way in…",
+                       "專注時薪水全額發放。撐住，好像有人要來報到了……")
+        case .meetCat:
+            return L.t("Shift done! Your first coworker just walked in. Hire them, it's on the house.",
+                       "下班了！第一位同事剛好走進來，免費雇用吧。")
+        case .payslipHint, .done:
+            return L.t("Welcome to the team! Pick a shift length and clock in whenever you need to focus. While you're away the office keeps earning a little.",
+                       "歡迎新同事！需要專注時選好時長就上班。你不在時，辦公室也會慢慢賺錢。")
+        }
+    }
+
     var body: some View {
-        HStack(spacing: 12) {
-            if let petie = Coworker(index: 0) { SpriteView(coworker: petie, frame: .wave, size: 48) }
-            Text(L.t("Welcome aboard! Your first coworker is walking in below. Hire them, it's on the house.",
-                     "歡迎入職！第一位同事正從下面走來，免費雇用吧。"))
-                .font(.callout)
+        HStack(alignment: .top, spacing: 12) {
+            if let petie = Coworker(index: 0) {
+                SpriteView(coworker: petie, frame: store.tutorial == .trial ? .workLeft : .happy, size: 48)
+            }
+            VStack(alignment: .leading, spacing: 8) {
+                Text(text).font(.callout)
+                if store.tutorial == .payslipHint {
+                    Button(L.t("Got it", "知道了")) { store.setTutorial(.done) }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
+                }
+            }
+            Spacer(minLength: 0)
         }
         .padding(12)
         .background(RoundedRectangle(cornerRadius: 12).fill(.white.opacity(0.7)))

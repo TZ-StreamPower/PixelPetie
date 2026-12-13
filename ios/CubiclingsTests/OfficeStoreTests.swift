@@ -6,14 +6,17 @@ final class OfficeStoreTests: XCTestCase {
     private var url: URL!
     private var date = Date(timeIntervalSince1970: 1_765_296_000)
 
+    private var defaults: UserDefaults!
+
     override func setUp() async throws {
+        defaults = UserDefaults(suiteName: UUID().uuidString)
         url = FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString)
             .appendingPathComponent("office.txt")
     }
 
     private func makeStore() -> OfficeStore {
-        OfficeStore(saveURL: url, clock: { [unowned self] in self.date })
+        OfficeStore(saveURL: url, clock: { [unowned self] in self.date }, defaults: defaults)
     }
 
     func testNewOfficeStartsWithPetieAndAFreeHire() {
@@ -27,6 +30,26 @@ final class OfficeStoreTests: XCTestCase {
         XCTAssertEqual(store.hire(), .hired)
         XCTAssertEqual(store.coworker(atDesk: 1)?.key, "office_cat")
         XCTAssertFalse(store.tutorialPending)
+    }
+
+    func testTutorialWalksThroughTrialShiftAndFreeHire() {
+        let store = makeStore()
+        XCTAssertEqual(store.tutorial, .welcome)
+        store.startTrialShift()
+        XCTAssertEqual(store.tutorial, .trial)
+        XCTAssertEqual(store.focusPlanned, 60)
+        date += 61
+        store.tick()
+        XCTAssertFalse(store.focusing)
+        XCTAssertEqual(store.tutorial, .meetCat)
+        XCTAssertNotNil(store.lastSession)
+        XCTAssertGreaterThan(store.lastSession ?? 0, 0)
+        XCTAssertEqual(store.candidate.coworker?.key, "office_cat")
+        XCTAssertEqual(store.hire(), .hired)
+        XCTAssertEqual(store.tutorial, .payslipHint)
+        store.setTutorial(.done)
+        // The step survives a restart.
+        XCTAssertEqual(makeStore().tutorial, .done)
     }
 
     func testFocusPaysAndSurvivesReload() {
