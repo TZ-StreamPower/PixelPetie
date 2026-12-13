@@ -97,6 +97,40 @@ final class OfficeStore: ObservableObject {
         ppo_settle(office, now)
     }
 
+    /// A filled-in office for screenshots and previews (launch argument `-demo`, plus `-focus`).
+    static func demo(focusing: Bool = false) -> OfficeStore {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("cubiclings-demo/office.txt")
+        try? FileManager.default.removeItem(at: url)
+        let store = OfficeStore(saveURL: url)
+        let now = store.now
+        var levels = [Int](repeating: 0, count: Int(PPO_COWORKERS))
+        for (i, lv) in [(0, 2), (11, 3), (12, 1), (3, 2), (4, 1)] { levels[i] = lv }
+        let desks = [0, 11, 12, 3, 4] + [Int](repeating: Int(PPO_NONE), count: Int(PPO_MAX_DESKS) - 5)
+        let text = """
+        company=1
+        entitlements=1
+        tutorialHireUsed=1
+        wallet=1846500
+        lifetime=5230000
+        today=312000
+        day=\(now / 86400)
+        todayFocusMin=95
+        todaySessions=3
+        hops=1
+        lastSettle=\(now)
+        desks=\(desks.map(String.init).joined(separator: ","))
+        level=\(levels.map(String.init).joined(separator: ","))
+
+        """
+        _ = text.withCString { ppo_load(store.office, $0) }
+        ppo_set_utc_offset(store.office, 0)
+        if focusing {
+            _ = ppo_start_focus(store.office, now - 7 * 60 - 12, 25)
+        }
+        store.changed()
+        return store
+    }
+
     deinit {
         ppo_destroy(office)
     }

@@ -98,3 +98,30 @@ jobs:
           grep -E "error:|Test Case .*(passed|failed)|Executed [0-9]+ test|\*\* .* \*\*" build.log | head -200
           [ $status -ne 0 ] && tail -60 build.log
           exit $status
+      - name: Screenshots for review
+        if: success()
+        working-directory: ios
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          xcodebuild build -project Cubiclings.xcodeproj -scheme Cubiclings -destination "id=$UDID" \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -quiet
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" dd/Build/Products/Debug-iphonesimulator/Cubiclings.app
+          mkdir -p screenshots
+          for lang in en zh-Hant; do
+            xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings -demo -AppleLanguages "($lang)"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "screenshots/office-$lang.png"
+            xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings -demo -focus -AppleLanguages "($lang)"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "screenshots/focus-$lang.png"
+          done
+          xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings -AppleLanguages "(en)"
+          sleep 6
+          xcrun simctl io "$UDID" screenshot "screenshots/first-launch-en.png"
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: cubiclings-ios-screenshots
+          path: ios/screenshots/*.png
