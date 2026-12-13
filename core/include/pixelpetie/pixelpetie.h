@@ -6,6 +6,7 @@
 #include "pixelpetie/color.h"
 #include "pixelpetie/input.h"
 #include "pixelpetie/item_data.h"
+#include "pixelpetie/office.h"
 #include "pixelpetie/personality.h"
 #include "pixelpetie/pet_engine.h"
 #include "pixelpetie/pet_state.h"
