@@ -45,6 +45,17 @@
 - [x] `core/` 新增工作经济模块 `office.h/.cpp`：专注计时按墙钟结算工时、18 个同事（卷王/均衡/摸鱼 × N/R/SR/SSR）、离线收益（上限 8 小时）、人才传送带（概率公开、免费版只能雇 3 个免费同事）、雇佣/升级/调离、5 档公司与跳槽、每日工资条与本月最佳员工、内购权益位、独立存档格式
 - [x] 单元测试 `core/tests/test_office.cpp`；数值模拟器 `tools/office_sim.cpp`，第一轮校准结果见 [PRD 第 6 节](prd/cubiclings-ios-v1.md#6-数值初稿)
 
+## Cubiclings M4 内购（模拟器上完成，待沙盒）
+
+- [x] StoreKit 2：完整版 `com.pixelpetie.cubiclings.full`（4.99 美元）、支持者包 `com.pixelpetie.cubiclings.supporter`（2.99 美元），本地校验，无服务器
+- [x] 已购项目写入存档的权益位，断网照常可用；启动时和交易更新时以 Apple 的记录为准（退款会收回）
+- [x] 解锁页：列出完整版内容与价格，无倒计时；人才市场的剪影和跳槽按钮都能打开
+- [x] 设置页（PRD 4.10）：默认时长、下班提醒与时间、音效开关、语言（跟随系统 / English / 繁中）、恢复购买、隐私政策、联系我们
+- [x] 去掉 DEV 开关；本地测试用 `Cubiclings.storekit`（Xcode 运行时自动加载）
+- [x] 隐私清单 `PrivacyInfo.xcprivacy`、隐私政策初稿 `docs/legal/privacy-policy.md`
+- [ ] App Store Connect 建好两个商品 + 沙盒账号验收（PRD 4.9 验收）
+- [ ] 上架前把隐私政策和联系方式换成公开网页（仓库转私有后 GitHub 链接会失效）
+
 ## Cubiclings M3 系统集成（模拟器上完成，待真机）
 
 - [x] 实时活动：锁屏显示剩余时间、本轮薪水估算、正在工作的同事；暂停时冻结

@@ -9,6 +9,8 @@ struct CubiclingsApp: App {
         }
         return OfficeStore()
     }()
+    @StateObject private var purchases = Purchases()
+    @AppStorage(L.languageKey) private var language = ""
     private let system = SystemIntegration()
     @Environment(\.scenePhase) private var scenePhase
 
@@ -21,9 +23,13 @@ struct CubiclingsApp: App {
                     ContentView()
                 }
             }
+            .id(language)  // rebuild every string when the language setting changes
             .environmentObject(store)
+            .environmentObject(purchases)
             .onAppear {
+                if Self.args.contains("-unlock") { purchases.showingUnlock = true }
                 if !Self.args.contains("-demo") && !Self.args.contains("-widgets") {
+                    purchases.attach(store)
                     store.hooks = system
                     system.focusChanged(store)  // pick up a session that was running before a relaunch
                 }
