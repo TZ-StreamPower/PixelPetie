@@ -1,0 +1,54 @@
+import XCTest
+@testable import Cubiclings
+
+@MainActor
+final class OfficeStoreTests: XCTestCase {
+    private var url: URL!
+    private var date = Date(timeIntervalSince1970: 1_765_296_000)
+
+    override func setUp() async throws {
+        url = FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString)
+            .appendingPathComponent("office.txt")
+    }
+
+    private func makeStore() -> OfficeStore {
+        OfficeStore(saveURL: url, clock: { [unowned self] in self.date })
+    }
+
+    func testNewOfficeStartsWithPetieAndAFreeHire() {
+        let store = makeStore()
+        XCTAssertEqual(store.deskCount, 3)
+        XCTAssertEqual(store.coworker(atDesk: 0)?.key, "mochi")
+        XCTAssertTrue(store.tutorialPending)
+        let candidate = store.candidate
+        XCTAssertEqual(candidate.coworker?.key, "office_cat")
+        XCTAssertEqual(candidate.price, 0)
+        XCTAssertEqual(store.hire(), .hired)
+        XCTAssertEqual(store.coworker(atDesk: 1)?.key, "office_cat")
+        XCTAssertFalse(store.tutorialPending)
+    }
+
+    func testFocusPaysAndSurvivesReload() {
+        let store = makeStore()
+        store.hire()
+        store.startFocus(minutes: 10)
+        date += 600
+        store.tick()
+        XCTAssertFalse(store.focusing)  // finished sessions close themselves
+        XCTAssertEqual(store.wallet, 27.5, accuracy: 0.001)  // 10 min × 2.5 + 10% bonus
+        XCTAssertTrue(store.save())
+
+        let reloaded = makeStore()
+        XCTAssertEqual(reloaded.wallet, 27.5, accuracy: 0.001)
+        XCTAssertEqual(reloaded.coworker(atDesk: 1)?.key, "office_cat")
+    }
+
+    func testSpritesRender() {
+        for coworker in Coworker.all {
+            XCTAssertNotNil(PixelSprite.image(coworker, frame: .idle), coworker.key)
+            XCTAssertFalse(coworker.name.isEmpty)
+        }
+        XCTAssertEqual(Coworker.all.filter(\.isFree).count, 3)
+    }
+}

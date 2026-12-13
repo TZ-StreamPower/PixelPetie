@@ -1,0 +1,4 @@
+*.xcodeproj/
+Cubiclings/Info.plist
+build/
+DerivedData/

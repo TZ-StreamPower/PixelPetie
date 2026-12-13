@@ -1,0 +1,70 @@
+# Cubiclings iOS app. Generate the Xcode project with XcodeGen:
+#   brew install xcodegen && cd ios && xcodegen
+# The .xcodeproj is generated, not committed.
+name: Cubiclings
+options:
+  bundleIdPrefix: com.pixelpetie
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CLANG_CXX_LANGUAGE_STANDARD: c++17
+    CLANG_CXX_LIBRARY: libc++
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    # Both the app and the unit tests (which import the app's bridging header) need this.
+    HEADER_SEARCH_PATHS: $(SRCROOT)/../core/include
+targets:
+  Cubiclings:
+    type: application
+    platform: iOS
+    sources:
+      - path: Cubiclings
+      - path: ../core/src
+        group: Core
+      - path: ../core/include
+        group: Core
+        buildPhase: none
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pixelpetie.cubiclings
+        PRODUCT_NAME: Cubiclings
+        SWIFT_OBJC_BRIDGING_HEADER: Cubiclings/Bridging/Cubiclings-Bridging-Header.h
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+    info:
+      path: Cubiclings/Info.plist
+      properties:
+        CFBundleDisplayName: Cubiclings
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, zh-Hant]
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        ITSAppUsesNonExemptEncryption: false
+  CubiclingsTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CubiclingsTests
+    dependencies:
+      - target: Cubiclings
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.pixelpetie.cubiclings.tests
+schemes:
+  Cubiclings:
+    build:
+      targets:
+        Cubiclings: all
+        CubiclingsTests: [test]
+    test:
+      targets:
+        - CubiclingsTests

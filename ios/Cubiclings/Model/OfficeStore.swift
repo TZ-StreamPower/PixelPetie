@@ -1,0 +1,295 @@
+import Foundation
+import SwiftUI
+
+/// Swift-side view of a conveyor candidate (keeps the C types out of the UI and tests).
+struct CandidateInfo: Equatable {
+    var slot: UInt32
+    var coworker: Coworker?
+    var locked: Bool
+    var rehire: Bool
+    var atDesk: Bool
+    var price: Double
+    var secondsLeft: Int
+}
+
+enum HireOutcome: Equatable {
+    case hired, leveledUp, rehired, gone, locked, noDesk, tooPoor, maxLevel
+
+    init(_ raw: Int32) {
+        switch Int(raw) {
+        case PPO_HIRED: self = .hired
+        case PPO_LEVELED_UP: self = .leveledUp
+        case PPO_REHIRED: self = .rehired
+        case PPO_GONE: self = .gone
+        case PPO_LOCKED: self = .locked
+        case PPO_NO_DESK: self = .noDesk
+        case PPO_TOO_POOR: self = .tooPoor
+        default: self = .maxLevel
+        }
+    }
+
+    var succeeded: Bool { self == .hired || self == .leveledUp || self == .rehired }
+}
+
+enum HopStatus: Equatable {
+    case ready, lastCompany, locked, tooPoor, missingCoworkers
+
+    init(_ raw: Int32) {
+        switch Int(raw) {
+        case PPO_HOPPED: self = .ready
+        case PPO_LAST_COMPANY: self = .lastCompany
+        case PPO_HOP_LOCKED: self = .locked
+        case PPO_HOP_TOO_POOR: self = .tooPoor
+        default: self = .missingCoworkers
+        }
+    }
+}
+
+struct Company {
+    let index: Int
+    let desks: Int
+    let multiplier: Int
+    let hopCost: Double
+    let requiredRarity: Rarity
+    let requiredCount: Int
+    let nameEn: String
+    let nameZhHant: String
+
+    var name: String { L.t(nameEn, nameZhHant) }
+
+    static func at(_ index: Int) -> Company {
+        let c = ppo_company_info_at(UInt8(index))
+        return Company(index: index, desks: Int(c.desks), multiplier: Int(c.multiplier), hopCost: c.hop_cost,
+                       requiredRarity: Rarity(rawValue: Int(c.req_rarity)) ?? .n, requiredCount: Int(c.req_count),
+                       nameEn: String(cString: c.name_en), nameZhHant: String(cString: c.name_zh_hant))
+    }
+}
+
+/// Owns the shared C++ office, keeps it settled against the wall clock and saves it.
+@MainActor
+final class OfficeStore: ObservableObject {
+    /// Bumped on every change so SwiftUI re-reads the computed properties below.
+    @Published private(set) var revision = 0
+    @Published var lastHire: HireOutcome?
+
+    private let office: OpaquePointer
+    private let saveURL: URL
+    private var timer: Timer?
+    private var dirtyTicks = 0
+    private let clock: () -> Date
+
+    nonisolated static var defaultSaveURL: URL {
+        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Cubiclings", isDirectory: true)
+        return dir.appendingPathComponent("office.txt")
+    }
+
+    init(saveURL: URL = OfficeStore.defaultSaveURL, clock: @escaping () -> Date = Date.init) {
+        self.office = ppo_create()!
+        self.saveURL = saveURL
+        self.clock = clock
+        ppo_set_utc_offset(office, Int32(TimeZone.current.secondsFromGMT()))
+        if !load() {
+            ppo_start(office, now, UInt32.random(in: 1...UInt32.max))
+            save()
+        }
+        ppo_set_utc_offset(office, Int32(TimeZone.current.secondsFromGMT()))
+        ppo_settle(office, now)
+    }
+
+    /// A filled-in office for screenshots and previews (launch argument `-demo`, plus `-focus`).
+    static func demo(focusing: Bool = false) -> OfficeStore {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("cubiclings-demo/office.txt")
+        try? FileManager.default.removeItem(at: url)
+        let store = OfficeStore(saveURL: url)
+        let now = store.now
+        var levels = [Int](repeating: 0, count: Int(PPO_COWORKERS))
+        for (i, lv) in [(0, 2), (11, 3), (12, 1), (3, 2), (4, 1)] { levels[i] = lv }
+        let desks = [0, 11, 12, 3, 4] + [Int](repeating: Int(PPO_NONE), count: Int(PPO_MAX_DESKS) - 5)
+        let text = """
+        company=1
+        entitlements=1
+        tutorialHireUsed=1
+        wallet=1846500
+        lifetime=5230000
+        today=312000
+        day=\(now / 86400)
+        todayFocusMin=95
+        todaySessions=3
+        hops=1
+        lastSettle=\(now)
+        desks=\(desks.map(String.init).joined(separator: ","))
+        level=\(levels.map(String.init).joined(separator: ","))
+
+        """
+        _ = text.withCString { ppo_load(store.office, $0) }
+        ppo_set_utc_offset(store.office, 0)
+        if focusing {
+            _ = ppo_start_focus(store.office, now - 7 * 60 - 12, 25)
+        }
+        store.changed()
+        return store
+    }
+
+    deinit {
+        ppo_destroy(office)
+    }
+
+    var now: UInt32 { UInt32(max(0, clock().timeIntervalSince1970)) }
+
+    // MARK: - Lifecycle
+
+    func startTicking() {
+        guard timer == nil else { return }
+        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.tick() }
+        }
+    }
+
+    func stopTicking() {
+        timer?.invalidate()
+        timer = nil
+        save()
+    }
+
+    func tick() {
+        ppo_settle(office, now)
+        dirtyTicks += 1
+        if dirtyTicks >= 10 {
+            save()
+            dirtyTicks = 0
+        }
+        changed()
+    }
+
+    private func changed() { revision &+= 1 }
+
+    // MARK: - Persistence
+
+    @discardableResult
+    func save() -> Bool {
+        var buffer = [CChar](repeating: 0, count: ppo_save_size())
+        let written = ppo_save(office, &buffer, buffer.count)
+        guard written > 0 else { return false }
+        let text = String(cString: buffer)
+        do {
+            try FileManager.default.createDirectory(at: saveURL.deletingLastPathComponent(),
+                                                    withIntermediateDirectories: true)
+            try text.write(to: saveURL, atomically: true, encoding: .utf8)
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    private func load() -> Bool {
+        guard let text = try? String(contentsOf: saveURL, encoding: .utf8) else { return false }
+        return text.withCString { ppo_load(office, $0) } == 1
+    }
+
+    // MARK: - Money
+
+    var wallet: Double { _ = revision; return ppo_wallet(office) }
+    var today: Double { _ = revision; return ppo_today(office) }
+    var lifetime: Double { _ = revision; return ppo_lifetime(office) }
+    var focusRate: Double { _ = revision; return ppo_focus_rate(office) }
+    var idleRate: Double { _ = revision; return ppo_idle_rate(office) }
+
+    // MARK: - Office
+
+    var company: Company { _ = revision; return Company.at(Int(ppo_company(office))) }
+    var deskCount: Int { _ = revision; return Int(ppo_desk_count(office)) }
+
+    func coworker(atDesk desk: Int) -> Coworker? {
+        _ = revision
+        return Coworker(index: ppo_desk(office, Int32(desk)))
+    }
+
+    func level(of coworker: Coworker) -> Int { _ = revision; return Int(ppo_level(office, coworker.index)) }
+
+    func rate(of coworker: Coworker, focus: Bool) -> Double {
+        ppo_coworker_rate(office, coworker.index, focus ? 1 : 0)
+    }
+
+    var tutorialPending: Bool { _ = revision; return ppo_tutorial_pending(office) != 0 }
+
+    var fullGame: Bool {
+        get { _ = revision; return ppo_entitlements(office) & UInt8(PPO_ENT_FULL_GAME) != 0 }
+        set {
+            var bits = ppo_entitlements(office)
+            if newValue { bits |= UInt8(PPO_ENT_FULL_GAME) } else { bits &= ~UInt8(PPO_ENT_FULL_GAME) }
+            ppo_set_entitlements(office, bits)
+            save()
+            changed()
+        }
+    }
+
+    // MARK: - Conveyor
+
+    var candidate: CandidateInfo {
+        _ = revision
+        let c = ppo_get_candidate(office, now)
+        return CandidateInfo(slot: c.slot, coworker: Coworker(index: c.coworker), locked: c.locked != 0,
+                             rehire: c.rehire != 0, atDesk: c.at_desk != 0, price: c.price,
+                             secondsLeft: Int(c.seconds_left))
+    }
+
+    @discardableResult
+    func hire() -> HireOutcome {
+        let outcome = HireOutcome(ppo_hire(office, now))
+        lastHire = outcome
+        if outcome.succeeded { save() }
+        changed()
+        return outcome
+    }
+
+    func sendHome(desk: Int) {
+        if ppo_dismiss(office, UInt8(desk)) != 0 { save() }
+        changed()
+    }
+
+    var hopStatus: HopStatus { _ = revision; return HopStatus(ppo_can_hop(office)) }
+
+    @discardableResult
+    func hop() -> Bool {
+        let ok = HopStatus(ppo_hop(office)) == .ready
+        if ok { save() }
+        changed()
+        return ok
+    }
+
+    // MARK: - Focus
+
+    var focusing: Bool { _ = revision; return ppo_focusing(office) != 0 }
+    var paused: Bool { _ = revision; return ppo_paused(office) != 0 }
+    var focusRemaining: Int { _ = revision; return Int(ppo_focus_remaining(office, now)) }
+    var focusPlanned: Int { _ = revision; return Int(ppo_focus_planned(office)) }
+    var sessionCoins: Double { _ = revision; return ppo_session_coins(office) }
+
+    func startFocus(minutes: Int) {
+        if ppo_start_focus(office, now, UInt8(clamping: minutes)) != 0 { save() }
+        changed()
+    }
+
+    func togglePause() {
+        if paused { ppo_resume_focus(office, now) } else { ppo_pause_focus(office, now) }
+        save()
+        changed()
+    }
+
+    @discardableResult
+    func endFocus() -> Double {
+        let earned = ppo_end_focus(office, now)
+        save()
+        changed()
+        return earned
+    }
+
+    // MARK: - Payslip
+
+    var payslip: (focusMinutes: Int, sessions: Int, earned: Double, best: Coworker?) {
+        _ = revision
+        let p = ppo_get_payslip(office)
+        return (Int(p.focus_min), Int(p.sessions), p.earned, Coworker(index: p.best_today))
+    }
+}

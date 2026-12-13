@@ -75,3 +75,60 @@ jobs:
         with:
           name: pixelpetie-cores3-firmware
           path: firmware/cores3/.pio/build/m5stack-cores3/firmware.bin
+
+  ios:
+    name: iOS app (simulator build + tests)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+      - name: Build and test on an iPhone simulator
+        working-directory: ios
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          echo "Simulator: $UDID"
+          set +e
+          xcodebuild test -project Cubiclings.xcodeproj -scheme Cubiclings \
+            -destination "id=$UDID" CODE_SIGNING_ALLOWED=NO > build.log 2>&1
+          status=$?
+          grep -E "error:|Test Case .*(passed|failed)|Executed [0-9]+ test|\*\* .* \*\*" build.log | head -200
+          [ $status -ne 0 ] && tail -60 build.log
+          exit $status
+      - name: Screenshots for review
+        if: success()
+        working-directory: ios
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in sorted(d.items(), reverse=True) if 'iOS' in k for x in v if x['name'].startswith('iPhone')))")
+          xcodebuild build -project Cubiclings.xcodeproj -scheme Cubiclings -destination "id=$UDID" \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO -quiet
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" dd/Build/Products/Debug-iphonesimulator/Cubiclings.app
+          mkdir -p screenshots
+          for lang in en zh-Hant; do
+            xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings -demo -AppleLanguages "($lang)"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "screenshots/office-$lang.png"
+            xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings -demo -focus -AppleLanguages "($lang)"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "screenshots/focus-$lang.png"
+          done
+          xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings -AppleLanguages "(en)"
+          sleep 6
+          xcrun simctl io "$UDID" screenshot "screenshots/first-launch-en.png"
+          # Also print small copies into the log, for reviewers who can only read logs.
+          for f in screenshots/*.png; do
+            sips -Z 900 "$f" --out "/tmp/$(basename "$f")" >/dev/null
+            echo "SCREENSHOT-BEGIN $(basename "$f")"
+            base64 -i "/tmp/$(basename "$f")" | fold -w 76
+            echo "SCREENSHOT-END"
+          done
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: cubiclings-ios-screenshots
+          path: ios/screenshots/*.png

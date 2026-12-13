@@ -3,6 +3,7 @@
 #include <cstring>
 
 #include "pixelpetie/office.h"
+#include "pixelpetie/office_c.h"
 #include "pixelpetie/sprite_data.h"
 
 using namespace pixelpetie;
@@ -275,6 +276,34 @@ static void test_save_roundtrip() {
   CHECK(encodeOffice(o.state(), buf, 16) == 0);
 }
 
+static void test_c_api() {
+  ppo_office* o = ppo_create();
+  ppo_set_utc_offset(o, 0);
+  ppo_start(o, T0, 3);
+  CHECK(ppo_desk_count(o) == 3 && ppo_desk(o, 0) == kMochi);
+  CHECK(ppo_tutorial_pending(o));
+  ppo_candidate c = ppo_get_candidate(o, T0);
+  CHECK(c.coworker == kOfficeCat && c.price == 0.0);
+  CHECK(ppo_hire(o, T0) == PPO_HIRED);
+  CHECK(!ppo_tutorial_pending(o));
+  CHECK(ppo_start_focus(o, T0, 10));
+  CHECK(ppo_end_focus(o, T0 + 600) == 27.5);  // 10 min * 2.5 + 10%
+  char buf[4096];
+  CHECK(ppo_save(o, buf, sizeof(buf)) > 0);
+  ppo_office* o2 = ppo_create();
+  CHECK(ppo_load(o2, buf));
+  CHECK(ppo_wallet(o2) == 27.5);
+  CHECK(std::strcmp(ppo_coworker(kLazyBear).id, "lazy_bear") == 0);
+  CHECK(ppo_company_info_at(4).desks == 12);
+  static uint8_t px[32 * 32 * 4];
+  ppo_render_coworker(kMochi, 0, 2, 0, px);
+  int opaque = 0;
+  for (int i = 0; i < 32 * 32; ++i) opaque += px[i * 4 + 3] == 255;
+  CHECK(opaque > 100 && opaque < 32 * 32);
+  ppo_destroy(o);
+  ppo_destroy(o2);
+}
+
 int main() {
   test_tables();
   test_start();
@@ -287,6 +316,7 @@ int main() {
   test_job_hop();
   test_payslip_and_calendar();
   test_save_roundtrip();
+  test_c_api();
   if (g_failures == 0) std::printf("all office tests passed\n");
   return g_failures == 0 ? 0 : 1;
 }

@@ -1,0 +1,56 @@
+import SwiftUI
+
+/// Clock in / clock out. Focus minutes are the only thing that pays full wages.
+struct FocusBar: View {
+    @EnvironmentObject private var store: OfficeStore
+    @AppStorage("focusMinutes") private var minutes = 25
+    @State private var lastEarned: Double?
+
+    private let choices = [15, 25, 45, 60]
+
+    var body: some View {
+        VStack(spacing: 10) {
+            if store.focusing {
+                HStack {
+                    VStack(alignment: .leading) {
+                        Text(L.clock(store.focusRemaining)).font(Theme.pixelFont(32))
+                        Text(L.t("This session 🪙 \(L.coins(store.sessionCoins))", "本輪 🪙 \(L.coins(store.sessionCoins))"))
+                            .font(.caption.monospaced())
+                    }
+                    Spacer()
+                    Button(store.paused ? L.t("Resume", "繼續") : L.t("Pause", "暫停")) { store.togglePause() }
+                        .buttonStyle(.bordered)
+                    Button { lastEarned = store.endFocus() } label: {
+                        // The screen sets ink as its foreground; force white or the label vanishes on the ink tint.
+                        Text(L.t("Clock out", "下班")).foregroundStyle(.white)
+                    }
+                        .buttonStyle(.borderedProminent)
+                        .tint(Theme.ink)
+                }
+            } else {
+                if let earned = lastEarned {
+                    Text(L.t("Session done: +🪙 \(L.coins(earned))", "本輪結束：+🪙 \(L.coins(earned))"))
+                        .font(.callout.monospaced())
+                }
+                Picker(L.t("Minutes", "分鐘"), selection: $minutes) {
+                    ForEach(choices, id: \.self) { Text(L.t("\($0) min", "\($0) 分")).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                Button {
+                    lastEarned = nil
+                    store.startFocus(minutes: minutes)
+                } label: {
+                    Text(L.t("Clock in", "上班")).font(Theme.pixelFont(20)).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(Theme.accent)
+                .controlSize(.large)
+            }
+        }
+        .padding(16)
+        .background(.ultraThinMaterial)
+        .clipShape(RoundedRectangle(cornerRadius: 18))
+        .padding(.horizontal, 12)
+        .padding(.bottom, 8)
+    }
+}
