@@ -15,6 +15,8 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_TEAM: ""
+    # Both the app and the unit tests (which import the app's bridging header) need this.
+    HEADER_SEARCH_PATHS: $(SRCROOT)/../core/include
 targets:
   Cubiclings:
     type: application
@@ -31,7 +33,6 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.pixelpetie.cubiclings
         PRODUCT_NAME: Cubiclings
         SWIFT_OBJC_BRIDGING_HEADER: Cubiclings/Bridging/Cubiclings-Bridging-Header.h
-        HEADER_SEARCH_PATHS: $(SRCROOT)/../core/include
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
     info:
