@@ -11,21 +11,21 @@
 
 | # | 问题 | 为什么重要 | 建议 |
 |---|---|---|---|
-| Q1 | **仓库现在是公开的，且没有 LICENSE 文件。** 商业化后还公开吗？ | 公开仓库里有全部代码和原创美术，任何人都能克隆出一个免费版 | 改为私有（GitHub 手机 App 改不了，要用浏览器进仓库 Settings → Danger Zone → Change visibility）。注意：私有仓库的 GitHub Actions 免费额度有限，macOS 和 Windows 任务按倍数计分钟，CI 可能需要精简 |
-| Q2 | 英文产品名叫什么？ | 影响 App Store 名称、商标检索、社媒账号名 | 候选见下表；PixelPetie 可以保留为工作室/品牌名 |
+| Q1 | **仓库现在是公开的，且没有 LICENSE 文件。** 商业化后还公开吗？ | 公开仓库里有全部代码和原创美术，任何人都能克隆出一个免费版 | 改为私有（GitHub 手机 App 改不了，要用浏览器进仓库 Settings → Danger Zone → Change visibility）。注意：公开仓库用 GitHub 自带的 Actions 机器跑 CI 不限分钟；改成私有后免费账户每月约 2,000 分钟，Windows 按 2 倍、macOS 按 10 倍计，现在每次推送都跑 macOS 和 Windows，需要改成只在合并前或手动触发时跑 |
+| Q2 | ✅ 已定：英文名 Cubiclings，繁中名卷王小崽 | 影响 App Store 名称、商标检索、社媒账号名 | 还要做美国、英国、台湾、香港的商标检索；PixelPetie 保留为工作室名 |
 | Q3 | ✅ 已定：首发不选欧盟 | 避免公开个人地址电话（DSA trader 要求） | 见 [07](07-ios-launch-plan.md#3-市场) |
-| Q4 | ✅ 已定：收款用苏格兰银行（首选）或 Wise | 银行要能在 App Store Connect 里搜到 | 见 [07](07-ios-launch-plan.md#4-账号与收款流程) |
+| Q4 | ✅ 已定：收款用苏格兰银行英镑账户（首选）或 Wise 美元账户 | 银行要能在 App Store Connect 里搜到 | 见 [07](07-ios-launch-plan.md#4-账号与收款流程) |
 | Q5 | 最低支持 iOS 版本？ | 可交互小组件需要 iOS 17；实时活动需要 iOS 16.1 | iOS 17 起 |
 | Q6 | 要不要接入匿名统计？ | 没有数据就看不到留存与付费转化；接了就要在隐私标签里申报 | 接一个不追踪个人、不需要 ATT 弹窗的轻量统计，只统计时长与功能使用 |
 | Q7 | 桌面版什么时候做？ | 共享核心的工资规则会先在 iOS 阶段完成 | iOS 上线后再做，作为伴侣端 |
 
-### 英文名候选（「workaholic」的软化造词）
+### 英文名候选（「workaholic」的软化造词；已选 Cubiclings）
 
 2026-12-13 在 App Store 与网页上做过粗略检索，下面几个都没有找到同名 App；正式定名前还要做商标检索。
 
 | 候选 | 构词 | 感觉 | 繁中名建议 |
 |---|---|---|---|
-| **Cubiclings**（推荐） | cubicle 工位 + -lings（小家伙，如 duckling） | 「工位上的小家伙」，直接对应扩建工位的玩法，最独特 | 工位小夥伴 |
+| **Cubiclings**（推荐） | cubicle 工位 + -lings（小家伙，如 duckling） | 「工位上的小家伙」，直接对应扩建工位的玩法，最独特 | 卷王小崽（已定） |
 | Workaholipets | workaholic + pets | 最接近 workaholic 原意，一看就懂，但偏长 | 工作狂寵物 |
 | Busybuns | busy + buns（团子） | 最软萌，呼应麻薯团子 Petie，但「上班」感弱一些 | 忙碌小糰子 |
 | Hustlings | hustle 打拼 + -lings | 「卷王小崽」，有冲劲；hustle 在英文里偶尔也指「骗」 | 打拼小夥伴 |

@@ -17,7 +17,8 @@
 | 收费 | 免费下载 + 内购，只卖买了永久有效的项目 |
 | 内购价格 | 完整版解锁 4.99 美元、同事包每包 1.99 美元、支持者包 2.99 美元 |
 | 开发者账号 | 个人 Apple Developer 账号，99 美元/年 |
-| 收款银行 | Wise 或苏格兰银行（Bank of Scotland），见第 4 节 |
+| 收款银行 | 苏格兰银行（Bank of Scotland）英镑账户为首选，Wise 美元账户为备选，见第 4 节 |
+| 产品名 | 英文 **Cubiclings**，繁中 **卷王小崽**；PixelPetie 保留为工作室名 |
 
 ## 1. 玩法怎么从电脑搬到手机
 
@@ -86,9 +87,11 @@ iPhone 不能在后台读键盘，所以 iOS 上的「工时」只来自专注�
 
 1. **注册 Apple Developer Program（个人）**：99 美元/年。个人账号在 App Store 上显示的卖家名是你的法定姓名；公司账号需要 D-U-N-S 编号，显示公司名。
 2. **签《付费 App 协议》（Paid Apps Agreement）**：在 App Store Connect →「协议、税务和银行业务」里签。不签就不能上架内购。
-3. **填银行信息**：账户持有人名用英文字母填写，必须与银行开户名完全一致；账户币种就是收款币种，大多数账户只收一种货币，不确定就不要选；如果在 App Store Connect 里搜不到你的银行，说明苹果可能无法向这家银行付款。[^bank] 已定用 Wise 或苏格兰银行：
-   - **首选苏格兰银行的英镑账户**：英国本地普通银行账户，在 App Store Connect 里按 sort code 找得到的可能性最高，收款币种选 GBP。
-   - **Wise 作为备选**：Wise 提供英国本地账户信息，也能开美元收款账户，能省一次换汇；但苹果是否能付款到 Wise 账户以 App Store Connect 里能否搜到为准（**待核实**），搜不到就用苏格兰银行。
+3. **填银行信息**：账户持有人名用英文字母填写，必须与银行开户名完全一致；账户币种就是收款币种，大多数账户只收一种货币，不确定就不要选；如果在 App Store Connect 里搜不到你的银行，说明苹果可能无法向这家银行付款。[^bank]
+   已定用苏格兰银行或 Wise，二选一：
+   - **多币种对苹果收款没有帮助**：苹果把所有地区（包括港澳台）的收入合并，换成你银行账户的币种，每个财务月只付一笔，也不支持分到多个账户。[^payments] 所以港币、新台币不会直接进你的账户，Wise 的多币种只在之后你自己花钱或转账时有用。
+   - **苏格兰银行英镑账户（首选）**：英国普通银行，在 App Store Connect 里按 sort code 一定搜得到，收款币种选 GBP，苹果按付款日汇率直接换成英镑。
+   - **Wise 美元账户（可选）**：苹果付美元，你可以留着美元，或之后按 Wise 的汇率再换，可能比苹果换汇略省；但苹果开发者论坛里问「能不能收到 Wise」的帖子一直没有确定答复（**待核实**）。先在 App Store Connect 里搜 Wise 给你的银行信息，搜得到再用。
 4. **填税务信息**：非美国个人填 W-8BEN。英国税务居民可以按美英税收协定申报，美国来源收入的预扣税通常可以降为 0（填写时按表格提示选协定条款）。App 收入在英国要按自雇收入申报（Self Assessment），**具体以英国税务局 HMRC 或会计师意见为准**。
 5. **加入小型企业计划**：上一年收入不超过 100 万美元，佣金从 30% 降到 15%，需要主动申请。
 6. **配置销售范围**：取消中国大陆和欧盟 27 国。
@@ -102,3 +105,4 @@ iPhone 不能在后台读键盘，所以 iOS 上的「工时」只来自专注�
 [^dsa-apple]: Apple, *Manage European Union Digital Services Act compliance information* — <https://developer.apple.com/help/app-store-connect/manage-compliance-information/manage-european-union-digital-services-act-compliance-information>
 [^dsa-mr]: MacRumors（2024-10-17）— <https://www.macrumors.com/2024/10/17/developers-eu-app-store-trader-requirements/>
 [^bank]: Apple, *Banking information* — <https://developer.apple.com/help/app-store-connect/reference/banking-information>
+[^payments]: Apple, *Overview of receiving payments* — <https://developer.apple.com/help/app-store-connect/getting-paid/overview-of-receiving-payments>
