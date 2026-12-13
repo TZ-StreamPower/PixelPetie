@@ -16,12 +16,10 @@ struct ContentView: View {
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 8)
-                .padding(.bottom, 140)
+                .padding(.bottom, 16)
             }
-            VStack {
-                Spacer()
-                FocusBar()
-            }
+            // Inset instead of overlay so the last card can always scroll clear of the bar.
+            .safeAreaInset(edge: .bottom) { FocusBar() }
         }
         .foregroundStyle(Theme.ink)
     }

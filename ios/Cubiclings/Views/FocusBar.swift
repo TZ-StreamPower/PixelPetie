@@ -20,7 +20,10 @@ struct FocusBar: View {
                     Spacer()
                     Button(store.paused ? L.t("Resume", "繼續") : L.t("Pause", "暫停")) { store.togglePause() }
                         .buttonStyle(.bordered)
-                    Button(L.t("Clock out", "下班")) { lastEarned = store.endFocus() }
+                    Button { lastEarned = store.endFocus() } label: {
+                        // The screen sets ink as its foreground; force white or the label vanishes on the ink tint.
+                        Text(L.t("Clock out", "下班")).foregroundStyle(.white)
+                    }
                         .buttonStyle(.borderedProminent)
                         .tint(Theme.ink)
                 }
