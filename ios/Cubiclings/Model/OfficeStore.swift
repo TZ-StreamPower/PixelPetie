@@ -65,18 +65,30 @@ struct Company {
     }
 }
 
+/// First-run guide (PRD 4.12): welcome, 1-minute trial shift, free first hire, payslip hint.
+enum TutorialStep: Int, Comparable {
+    case welcome = 0, trial, meetCat, payslipHint, done
+
+    static func < (a: TutorialStep, b: TutorialStep) -> Bool { a.rawValue < b.rawValue }
+}
+
 /// Owns the shared C++ office, keeps it settled against the wall clock and saves it.
 @MainActor
 final class OfficeStore: ObservableObject {
     /// Bumped on every change so SwiftUI re-reads the computed properties below.
     @Published private(set) var revision = 0
     @Published var lastHire: HireOutcome?
+    /// Coins from the session that just ended (clocked out or ran out), until the next clock-in.
+    @Published var lastSession: Double?
+    @Published private(set) var tutorial: TutorialStep = .welcome
 
     private let office: OpaquePointer
     private let saveURL: URL
     private var timer: Timer?
     private var dirtyTicks = 0
     private let clock: () -> Date
+    private let defaults: UserDefaults
+    private static let tutorialKey = "tutorialStep"
 
     nonisolated static var defaultSaveURL: URL {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -84,10 +96,12 @@ final class OfficeStore: ObservableObject {
         return dir.appendingPathComponent("office.txt")
     }
 
-    init(saveURL: URL = OfficeStore.defaultSaveURL, clock: @escaping () -> Date = Date.init) {
+    init(saveURL: URL = OfficeStore.defaultSaveURL, clock: @escaping () -> Date = Date.init,
+         defaults: UserDefaults = .standard) {
         self.office = ppo_create()!
         self.saveURL = saveURL
         self.clock = clock
+        self.defaults = defaults
         ppo_set_utc_offset(office, Int32(TimeZone.current.secondsFromGMT()))
         if !load() {
             ppo_start(office, now, UInt32.random(in: 1...UInt32.max))
@@ -95,13 +109,17 @@ final class OfficeStore: ObservableObject {
         }
         ppo_set_utc_offset(office, Int32(TimeZone.current.secondsFromGMT()))
         ppo_settle(office, now)
+        var step = TutorialStep(rawValue: defaults.integer(forKey: Self.tutorialKey)) ?? .welcome
+        if ppo_tutorial_pending(office) == 0 && step < .payslipHint { step = .done }  // older saves
+        tutorial = step
+        syncTutorial()
     }
 
     /// A filled-in office for screenshots and previews (launch argument `-demo`, plus `-focus`).
     static func demo(focusing: Bool = false) -> OfficeStore {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("cubiclings-demo/office.txt")
         try? FileManager.default.removeItem(at: url)
-        let store = OfficeStore(saveURL: url)
+        let store = OfficeStore(saveURL: url, defaults: UserDefaults(suiteName: "cubiclings-demo")!)
         let now = store.now
         var levels = [Int](repeating: 0, count: Int(PPO_COWORKERS))
         for (i, lv) in [(0, 2), (11, 3), (12, 1), (3, 2), (4, 1)] { levels[i] = lv }
@@ -127,6 +145,7 @@ final class OfficeStore: ObservableObject {
         if focusing {
             _ = ppo_start_focus(store.office, now - 7 * 60 - 12, 25)
         }
+        store.setTutorial(.done)
         store.changed()
         return store
     }
@@ -153,7 +172,14 @@ final class OfficeStore: ObservableObject {
     }
 
     func tick() {
+        let wasFocusing = ppo_focusing(office) != 0
+        let coinsBefore = ppo_session_coins(office)
         ppo_settle(office, now)
+        if wasFocusing && ppo_focusing(office) == 0 {
+            lastSession = max(coinsBefore, ppo_session_coins(office))
+            save()
+        }
+        syncTutorial()
         dirtyTicks += 1
         if dirtyTicks >= 10 {
             save()
@@ -163,6 +189,30 @@ final class OfficeStore: ObservableObject {
     }
 
     private func changed() { revision &+= 1 }
+
+    // MARK: - Tutorial
+
+    func setTutorial(_ step: TutorialStep) {
+        tutorial = step
+        defaults.set(step.rawValue, forKey: Self.tutorialKey)
+    }
+
+    /// Moves the guide on when the office has moved past the current step.
+    private func syncTutorial() {
+        if tutorial == .trial && ppo_focusing(office) == 0 { setTutorial(.meetCat) }
+        if tutorial < .payslipHint && tutorial != .welcome && ppo_tutorial_pending(office) == 0 {
+            setTutorial(.payslipHint)
+        }
+    }
+
+    /// The trial shift: one minute, first launch only.
+    func startTrialShift() {
+        guard tutorial == .welcome else { return }
+        lastSession = nil
+        if ppo_start_focus(office, now, 1) != 0 { save() }
+        setTutorial(.trial)
+        changed()
+    }
 
     // MARK: - Persistence
 
@@ -239,6 +289,7 @@ final class OfficeStore: ObservableObject {
         let outcome = HireOutcome(ppo_hire(office, now))
         lastHire = outcome
         if outcome.succeeded { save() }
+        syncTutorial()
         changed()
         return outcome
     }
@@ -267,6 +318,7 @@ final class OfficeStore: ObservableObject {
     var sessionCoins: Double { _ = revision; return ppo_session_coins(office) }
 
     func startFocus(minutes: Int) {
+        lastSession = nil
         if ppo_start_focus(office, now, UInt8(clamping: minutes)) != 0 { save() }
         changed()
     }
@@ -280,7 +332,9 @@ final class OfficeStore: ObservableObject {
     @discardableResult
     func endFocus() -> Double {
         let earned = ppo_end_focus(office, now)
+        lastSession = earned
         save()
+        syncTutorial()
         changed()
         return earned
     }
