@@ -1,0 +1,97 @@
+import StoreKit
+import SwiftUI
+
+/// StoreKit 2 purchases (PRD 4.9). Verified on device, no server. The resulting entitlement bits
+/// are written into the office save, so purchases keep working offline.
+@MainActor
+final class Purchases: ObservableObject {
+    enum ID {
+        static let fullGame = "com.pixelpetie.cubiclings.full"
+        static let supporter = "com.pixelpetie.cubiclings.supporter"
+        static let all = [fullGame, supporter]
+    }
+
+    @Published private(set) var products: [String: Product] = [:]
+    @Published private(set) var busy = false
+    @Published var message: String?
+    @Published var showingUnlock = false
+
+    private weak var store: OfficeStore?
+    private var updates: Task<Void, Never>?
+
+    /// Pure mapping from owned product ids to the core's entitlement bits.
+    nonisolated static func bits(for owned: Set<String>) -> UInt8 {
+        var bits: UInt8 = 0
+        if owned.contains(ID.fullGame) { bits |= UInt8(PPO_ENT_FULL_GAME) }
+        if owned.contains(ID.supporter) { bits |= UInt8(PPO_ENT_SUPPORTER) }
+        return bits
+    }
+
+    func attach(_ store: OfficeStore) {
+        self.store = store
+        updates?.cancel()
+        updates = Task { [weak self] in
+            for await result in Transaction.updates {
+                if case .verified(let transaction) = result { await transaction.finish() }
+                await self?.refreshEntitlements()
+            }
+        }
+        Task {
+            await loadProducts()
+            await refreshEntitlements()
+        }
+    }
+
+    func loadProducts() async {
+        guard let list = try? await Product.products(for: ID.all) else { return }
+        products = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
+    }
+
+    /// Reads what the Apple ID owns (works offline from StoreKit's cache) into the save.
+    func refreshEntitlements() async {
+        var owned = Set<String>()
+        for await result in Transaction.currentEntitlements {
+            if case .verified(let t) = result, t.revocationDate == nil { owned.insert(t.productID) }
+        }
+        store?.setEntitlements(Self.bits(for: owned))
+    }
+
+    func buy(_ id: String) async {
+        guard let product = products[id] else {
+            message = L.t("The App Store isn't reachable right now.", "暫時連不上 App Store。")
+            return
+        }
+        busy = true
+        defer { busy = false }
+        do {
+            switch try await product.purchase() {
+            case .success(.verified(let transaction)):
+                await transaction.finish()
+                await refreshEntitlements()
+                message = L.t("Thank you! Unlocked.", "謝謝支持！已解鎖。")
+            case .success(.unverified):
+                message = L.t("Apple couldn't verify that purchase.", "Apple 無法驗證這筆購買。")
+            case .pending:
+                message = L.t("Waiting for approval.", "等待批准中。")
+            case .userCancelled:
+                break
+            @unknown default:
+                break
+            }
+        } catch {
+            message = L.t("Purchase failed. Please try again.", "購買失敗，請再試一次。")
+        }
+    }
+
+    func restore() async {
+        busy = true
+        defer { busy = false }
+        try? await AppStore.sync()
+        await refreshEntitlements()
+        message = store?.fullGame == true || store?.supporter == true
+            ? L.t("Purchases restored.", "已恢復購買。")
+            : L.t("No purchases found for this Apple ID.", "這個 Apple ID 沒有購買紀錄。")
+    }
+
+    func price(_ id: String, fallback: String) -> String { products[id]?.displayPrice ?? fallback }
+}

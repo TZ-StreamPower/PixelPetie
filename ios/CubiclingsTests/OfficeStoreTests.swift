@@ -95,4 +95,20 @@ final class OfficeStoreTests: XCTestCase {
         // The Live Activity's pay estimate covers the whole session plus the bonus.
         XCTAssertEqual(store.activityState().estimatedPay, 10 * store.focusRate * 1.1, accuracy: 0.01)
     }
+
+    func testPurchasesMapToEntitlementsAndPersist() {
+        XCTAssertEqual(Purchases.bits(for: []), 0)
+        XCTAssertEqual(Purchases.bits(for: [Purchases.ID.fullGame]), UInt8(PPO_ENT_FULL_GAME))
+        XCTAssertEqual(Purchases.bits(for: Set(Purchases.ID.all)), UInt8(PPO_ENT_FULL_GAME | PPO_ENT_SUPPORTER))
+
+        let store = makeStore()
+        XCTAssertFalse(store.fullGame)
+        XCTAssertEqual(store.hopStatus, .locked)
+        store.setEntitlements(Purchases.bits(for: [Purchases.ID.fullGame]))
+        XCTAssertTrue(store.fullGame)
+        XCTAssertFalse(store.supporter)
+        XCTAssertNotEqual(store.hopStatus, .locked)
+        // Survives a restart with no network (read back from the save).
+        XCTAssertTrue(makeStore().fullGame)
+    }
 }

@@ -3,6 +3,7 @@ import SwiftUI
 /// The conveyor: a job seeker walks past every 90 seconds.
 struct CandidateCard: View {
     @EnvironmentObject private var store: OfficeStore
+    @EnvironmentObject private var purchases: Purchases
 
     var body: some View {
         let c = store.candidate
@@ -63,7 +64,7 @@ struct CandidateCard: View {
     @ViewBuilder
     private func hireButton(_ c: CandidateInfo) -> some View {
         Button {
-            store.hire()
+            if c.locked { purchases.showingUnlock = true } else { store.hire() }
         } label: {
             HStack {
                 if c.locked {
@@ -78,7 +79,7 @@ struct CandidateCard: View {
         }
         .buttonStyle(.borderedProminent)
         .tint(c.locked ? .gray : Theme.accent)
-        .disabled(c.locked || c.price > store.wallet)
+        .disabled(!c.locked && c.price > store.wallet)
     }
 
     private func message(_ outcome: HireOutcome) -> String {
@@ -95,6 +96,7 @@ struct CandidateCard: View {
 
 struct HopCard: View {
     @EnvironmentObject private var store: OfficeStore
+    @EnvironmentObject private var purchases: Purchases
 
     var body: some View {
         let company = store.company
@@ -108,10 +110,10 @@ struct HopCard: View {
                     .font(.caption)
                 Button(status == .locked ? L.t("Unlock the full game to job hop", "解鎖完整版即可跳槽")
                                          : L.t("Job hop", "跳槽")) {
-                    store.hop()
+                    if status == .locked { purchases.showingUnlock = true } else { store.hop() }
                 }
                 .buttonStyle(.bordered)
-                .disabled(status != .ready)
+                .disabled(status != .ready && status != .locked)
             }
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)

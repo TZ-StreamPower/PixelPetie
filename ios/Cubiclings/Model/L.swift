@@ -3,10 +3,16 @@ import Foundation
 /// Two-language strings (English and Traditional Chinese). Kept in code for v0.x;
 /// move to a String Catalog before the App Store submission.
 enum L {
-    static var isChinese: Bool = {
-        guard let first = Locale.preferredLanguages.first else { return false }
-        return first.hasPrefix("zh")
-    }()
+    /// "en", "zh-Hant", or empty to follow the system (Settings → Language).
+    static let languageKey = "language"
+
+    static var isChinese: Bool {
+        switch UserDefaults.standard.string(forKey: languageKey) ?? "" {
+        case "en": return false
+        case "zh-Hant": return true
+        default: return Locale.preferredLanguages.first?.hasPrefix("zh") ?? false
+        }
+    }
 
     static func t(_ en: String, _ zhHant: String) -> String { isChinese ? zhHant : en }
 

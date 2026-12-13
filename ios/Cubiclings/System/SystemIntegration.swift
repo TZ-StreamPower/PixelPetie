@@ -54,7 +54,7 @@ final class SystemIntegration: OfficeStoreHooks {
     // MARK: - Notifications
 
     private static let shiftEndID = "shift-end"
-    private static let payslipID = "daily-payslip"
+    fileprivate static let payslipID = "daily-payslip"
 
     private func syncShiftEndReminder(_ store: OfficeStore) {
         notifications.removePendingNotificationRequests(withIdentifiers: [Self.shiftEndID])
@@ -83,6 +83,12 @@ final class SystemIntegration: OfficeStoreHooks {
         let trigger = UNCalendarNotificationTrigger(dateMatching: when, repeats: true)
         try? await notifications.add(UNNotificationRequest(identifier: Self.payslipID, content: content, trigger: trigger))
         return true
+    }
+}
+
+extension SystemIntegration {
+    func disableReminders() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [Self.payslipID])
     }
 }
 

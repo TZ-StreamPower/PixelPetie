@@ -2,6 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject private var store: OfficeStore
+    @EnvironmentObject private var purchases: Purchases
 
     var body: some View {
         ZStack {
@@ -24,11 +25,13 @@ struct ContentView: View {
             .safeAreaInset(edge: .bottom) { FocusBar() }
         }
         .foregroundStyle(Theme.ink)
+        .sheet(isPresented: $purchases.showingUnlock) { UnlockView() }
     }
 }
 
 struct HeaderView: View {
     @EnvironmentObject private var store: OfficeStore
+    @State private var showingSettings = false
 
     var body: some View {
         VStack(spacing: 6) {
@@ -36,10 +39,11 @@ struct HeaderView: View {
                 Text(store.company.name)
                     .font(Theme.pixelFont(15))
                 Spacer()
-                #if DEBUG
-                Button(store.fullGame ? "DEV: full ✓" : "DEV: free") { store.fullGame.toggle() }
-                    .font(.caption2.monospaced())
-                #endif
+                if store.supporter { Text("♥").font(.caption).foregroundStyle(Theme.accent) }
+                Button { showingSettings = true } label: {
+                    Image(systemName: "gearshape.fill").font(.body)
+                }
+                .accessibilityLabel(L.t("Settings", "設定"))
             }
             HStack(alignment: .firstTextBaseline) {
                 Text("🪙").font(.title2)
@@ -59,6 +63,7 @@ struct HeaderView: View {
             .font(.footnote.monospaced())
             .opacity(0.75)
         }
+        .sheet(isPresented: $showingSettings) { SettingsView() }
     }
 }
 

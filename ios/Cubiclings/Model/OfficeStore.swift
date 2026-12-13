@@ -275,15 +275,16 @@ final class OfficeStore: ObservableObject {
 
     var tutorialPending: Bool { _ = revision; return ppo_tutorial_pending(office) != 0 }
 
-    var fullGame: Bool {
-        get { _ = revision; return ppo_entitlements(office) & UInt8(PPO_ENT_FULL_GAME) != 0 }
-        set {
-            var bits = ppo_entitlements(office)
-            if newValue { bits |= UInt8(PPO_ENT_FULL_GAME) } else { bits &= ~UInt8(PPO_ENT_FULL_GAME) }
-            ppo_set_entitlements(office, bits)
-            save()
-            changed()
-        }
+    var fullGame: Bool { _ = revision; return ppo_entitlements(office) & UInt8(PPO_ENT_FULL_GAME) != 0 }
+    var supporter: Bool { _ = revision; return ppo_entitlements(office) & UInt8(PPO_ENT_SUPPORTER) != 0 }
+
+    /// Set from verified StoreKit transactions only (see Purchases).
+    func setEntitlements(_ bits: UInt8) {
+        guard bits != ppo_entitlements(office) else { return }
+        ppo_set_entitlements(office, bits)
+        save()
+        changed()
+        hooks?.officeChanged(self)
     }
 
     // MARK: - Conveyor
