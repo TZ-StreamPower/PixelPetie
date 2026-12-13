@@ -45,6 +45,15 @@
 - [x] `core/` 新增工作经济模块 `office.h/.cpp`：专注计时按墙钟结算工时、18 个同事（卷王/均衡/摸鱼 × N/R/SR/SSR）、离线收益（上限 8 小时）、人才传送带（概率公开、免费版只能雇 3 个免费同事）、雇佣/升级/调离、5 档公司与跳槽、每日工资条与本月最佳员工、内购权益位、独立存档格式
 - [x] 单元测试 `core/tests/test_office.cpp`；数值模拟器 `tools/office_sim.cpp`，第一轮校准结果见 [PRD 第 6 节](prd/cubiclings-ios-v1.md#6-数值初稿)
 
+## Cubiclings 上架准备
+
+- [x] App 图标：像素 Petie 在工位敲键盘（`tools/make_app_icon.py` 用核心精灵生成，1024×1024）
+- [x] 商店页文案（英 / 繁中）、内购商品、审核备注：`docs/store/app-store-listing.md`
+- [x] CI 在 6.9 英寸模拟器上拍商店截图（`store-screenshots` 产物，无文字原图）
+- [ ] 截图加标题
+- [ ] 隐私政策与技术支持的公开网页
+- [ ] 开发者账号、App Store Connect、TestFlight
+
 ## Cubiclings M5 打磨（进行中）
 
 - [x] 今日工资条（PRD 4.7）：日期、工时、轮次、今日工资、本月最佳员工、同事吐槽、累计；9:16 与 3:4；系统分享面板（含存到相册）
