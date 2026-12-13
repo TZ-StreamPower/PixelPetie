@@ -59,6 +59,7 @@ targets:
           UIApplicationSupportsMultipleScenes: false
         ITSAppUsesNonExemptEncryption: false
         NSSupportsLiveActivities: true
+        NSPhotoLibraryAddUsageDescription: Save your payslip to Photos so you can share it.
         CFBundleURLTypes:
           - CFBundleURLName: com.pixelpetie.cubiclings
             CFBundleURLSchemes: [cubiclings]

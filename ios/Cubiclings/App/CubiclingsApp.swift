@@ -28,9 +28,11 @@ struct CubiclingsApp: App {
             .environmentObject(purchases)
             .onAppear {
                 if Self.args.contains("-unlock") { purchases.showingUnlock = true }
+                if Self.args.contains("-payslip") { store.showingPayslip = true }
                 if !Self.args.contains("-demo") && !Self.args.contains("-widgets") {
                     purchases.attach(store)
                     store.hooks = system
+                    system.store = store
                     system.focusChanged(store)  // pick up a session that was running before a relaunch
                 }
                 store.startTicking()

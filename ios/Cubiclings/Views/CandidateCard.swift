@@ -64,7 +64,7 @@ struct CandidateCard: View {
     @ViewBuilder
     private func hireButton(_ c: CandidateInfo) -> some View {
         Button {
-            if c.locked { purchases.showingUnlock = true } else { store.hire() }
+            if c.locked { purchases.showingUnlock = true } else if store.hire().succeeded { Sound.play(.hire) }
         } label: {
             HStack {
                 if c.locked {
@@ -110,7 +110,7 @@ struct HopCard: View {
                     .font(.caption)
                 Button(status == .locked ? L.t("Unlock the full game to job hop", "解鎖完整版即可跳槽")
                                          : L.t("Job hop", "跳槽")) {
-                    if status == .locked { purchases.showingUnlock = true } else { store.hop() }
+                    if status == .locked { purchases.showingUnlock = true } else if store.hop() { Sound.play(.hop) }
                 }
                 .buttonStyle(.bordered)
                 .disabled(status != .ready && status != .locked)

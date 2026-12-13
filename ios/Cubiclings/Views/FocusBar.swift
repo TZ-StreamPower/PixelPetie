@@ -19,7 +19,11 @@ struct FocusBar: View {
                     Spacer()
                     Button(store.paused ? L.t("Resume", "繼續") : L.t("Pause", "暫停")) { store.togglePause() }
                         .buttonStyle(.bordered)
-                    Button { store.endFocus() } label: {
+                    Button {
+                        store.endFocus()
+                        Sound.play(.coins)
+                        if store.tutorial == .done { store.showingPayslip = true }
+                    } label: {
                         // The screen sets ink as its foreground; force white or the label vanishes on the ink tint.
                         Text(L.t("Clock out", "下班")).foregroundStyle(.white)
                     }
@@ -39,6 +43,7 @@ struct FocusBar: View {
                 }
                 Button {
                     if store.tutorial == .welcome { store.startTrialShift() } else { store.startFocus(minutes: minutes) }
+                    Sound.play(.clockIn)
                 } label: {
                     Text(store.tutorial == .welcome ? L.t("Clock in · 1 min", "上班 · 1 分鐘") : L.t("Clock in", "上班"))
                         .font(Theme.pixelFont(20)).frame(maxWidth: .infinity)
