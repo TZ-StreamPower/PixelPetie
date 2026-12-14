@@ -28,6 +28,7 @@ final class OfficeStoreTests: XCTestCase {
         XCTAssertEqual(candidate.coworker?.key, "office_cat")
         XCTAssertEqual(candidate.price, 0)
         XCTAssertEqual(store.hire(), .hired)
+        XCTAssertEqual(store.lastHired?.key, "office_cat")
         XCTAssertEqual(store.coworker(atDesk: 1)?.key, "office_cat")
         XCTAssertFalse(store.tutorialPending)
     }
@@ -161,6 +162,8 @@ final class OfficeStoreTests: XCTestCase {
             XCTAssertFalse(intro?.0.isEmpty ?? true, c.key)
             XCTAssertFalse(intro?.1.isEmpty ?? true, c.key)
             XCTAssertNotNil(PixelSprite.image(c, frame: .idle), c.key)
+            XCTAssertFalse(c.hireLine.isEmpty, c.key)
+            XCTAssertFalse(c.boast.isEmpty, c.key)
         }
     }
 }

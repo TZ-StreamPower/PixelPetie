@@ -43,6 +43,12 @@ struct CandidateCard: View {
                     Spacer(minLength: 0)
                 }
                 hireButton(c)
+                if let hired = store.lastHired, store.lastHire == .hired || store.lastHire == .rehired {
+                    HStack(alignment: .top, spacing: 6) {
+                        SpriteView(coworker: hired, frame: .happy, size: 24)
+                        Text("\(hired.name): \u{201C}\(hired.hireLine)\u{201D}").font(.caption.italic())
+                    }
+                }
                 if let outcome = store.lastHire, !outcome.succeeded {
                     Text(message(outcome)).font(.caption).foregroundStyle(Theme.accent)
                 }
