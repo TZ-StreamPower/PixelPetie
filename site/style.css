@@ -1,0 +1,12 @@
+:root { --paper:#f5edd9; --ink:#332b38; --accent:#ed6b5c; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 -apple-system, "PingFang TC", "Noto Sans TC", system-ui, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+header { display:flex; gap:16px; align-items:center; margin-bottom: 24px; }
+header img { width:88px; height:88px; border-radius:20px; image-rendering: pixelated; }
+h1 { font-size: 30px; margin: 0; }
+h2 { margin-top: 36px; border-bottom: 2px dashed rgba(51,43,56,.25); padding-bottom: 6px; }
+a { color: var(--accent); }
+nav a { margin-right: 16px; font-weight: 600; }
+.lang { opacity: .7; font-size: 14px; }
+footer { margin-top: 48px; font-size: 14px; opacity: .7; }

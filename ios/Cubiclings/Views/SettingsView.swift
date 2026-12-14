@@ -1,9 +1,10 @@
 import SwiftUI
 
 enum Links {
-    // Replace with the studio's public site before submission (the repo may go private).
-    static let privacy = URL(string: "https://github.com/TZ-StreamPower/PixelPetie/blob/main/docs/legal/privacy-policy.md")!
-    static let contact = URL(string: "https://github.com/TZ-StreamPower/PixelPetie/issues")!
+    // Served by GitHub Pages from site/ (.github/workflows/pages.yml). If the repo goes private
+    // on a free plan, Pages stops: move site/ to another host and update these.
+    static let privacy = URL(string: "https://tz-streampower.github.io/PixelPetie/privacy.html")!
+    static let contact = URL(string: "https://tz-streampower.github.io/PixelPetie/support.html")!
 }
 
 /// PRD 4.10: shift length, clock-out reminder, sound, language, purchases, policies.

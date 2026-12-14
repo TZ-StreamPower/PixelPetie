@@ -94,9 +94,12 @@ jobs:
           echo "Simulator: $UDID"
           set +e
           set -o pipefail
+          # Ad-hoc "sign to run locally": the local StoreKit test session refuses unsigned apps
+          # (notEntitled), and it also gives the simulator a real App Group container.
           # Stream test progress live (so a hang shows where it is); keep the full log for failures.
           xcodebuild test -project Cubiclings.xcodeproj -scheme Cubiclings \
-            -destination "id=$UDID" CODE_SIGNING_ALLOWED=NO \
+            -destination "id=$UDID" \
+            CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 180 2>&1 \
             | tee build.log | grep --line-buffered -E "error:|Test Case .*(started|passed|failed)|Executed [0-9]+ test|\*\* .* \*\*"
           status=$?
