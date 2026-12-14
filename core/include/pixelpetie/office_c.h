@@ -12,8 +12,8 @@ extern "C" {
 
 typedef struct ppo_office ppo_office;
 
-enum { PPO_NONE = 0xFF, PPO_COWORKERS = 18, PPO_COMPANIES = 5, PPO_MAX_DESKS = 12 };
-enum { PPO_ENT_FULL_GAME = 1, PPO_ENT_SUPPORTER = 2 };
+enum { PPO_NONE = 0xFF, PPO_COWORKERS = 21, PPO_COMPANIES = 5, PPO_MAX_DESKS = 12 };
+enum { PPO_ENT_FULL_GAME = 1, PPO_ENT_SUPPORTER = 2, PPO_ENT_PACK1 = 4 };
 
 /* office::HireResult */
 enum { PPO_HIRED, PPO_LEVELED_UP, PPO_REHIRED, PPO_GONE, PPO_LOCKED, PPO_NO_DESK, PPO_TOO_POOR, PPO_MAX_LEVEL };
@@ -35,6 +35,7 @@ typedef struct {
   uint8_t style;  /* 0 grinder, 1 balanced, 2 slacker */
   uint8_t rarity; /* 0 N, 1 R, 2 SR, 3 SSR */
   uint8_t is_free;
+  uint8_t pack;  /* 0 = base game, 1 = Pantry Pals pack (PPO_ENT_PACK1) */
 } ppo_coworker_info;
 
 typedef struct {
@@ -68,6 +69,8 @@ size_t ppo_save_size(void);
 void ppo_set_utc_offset(ppo_office* o, int32_t seconds);
 void ppo_set_entitlements(ppo_office* o, uint8_t bits);
 uint8_t ppo_entitlements(const ppo_office* o);
+/* 1 if the coworker can be hired with the current entitlements. */
+int ppo_available(const ppo_office* o, uint8_t c);
 
 void ppo_settle(ppo_office* o, uint32_t now);
 

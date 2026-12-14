@@ -292,6 +292,9 @@ final class OfficeStore: ObservableObject {
 
     var fullGame: Bool { _ = revision; return ppo_entitlements(office) & UInt8(PPO_ENT_FULL_GAME) != 0 }
     var supporter: Bool { _ = revision; return ppo_entitlements(office) & UInt8(PPO_ENT_SUPPORTER) != 0 }
+    var pantryPack: Bool { _ = revision; return ppo_entitlements(office) & UInt8(PPO_ENT_PACK1) != 0 }
+    /// Whether this coworker can be hired with what you own.
+    func available(_ coworker: Coworker) -> Bool { _ = revision; return ppo_available(office, coworker.index) != 0 }
 
     /// Set from verified StoreKit transactions only (see Purchases).
     func setEntitlements(_ bits: UInt8) {

@@ -10,27 +10,31 @@ namespace office {
 using W = WorkStyle;
 using R = Rarity;
 
-// Index = sprites::SpeciesId. Style follows the temperament table in
+// Index < kBaseCoworkerCount = sprites::SpeciesId. Style follows the temperament table in
 // personality.cpp (lazy >= 60 -> slacker) with a few role-flavoured picks.
 const CoworkerDef kCoworkers[kCoworkerCount] = {
-    {"mochi", "Intern", "實習生", W::Balanced, R::N, true},
-    {"daifuku", "Receptionist", "前台", W::Slacker, R::N, false},
-    {"sakuramochi", "Copywriter", "文案", W::Balanced, R::N, false},
-    {"cat", "Designer", "設計師", W::Slacker, R::R, false},
-    {"dog", "Sales", "業務", W::Grinder, R::R, false},
-    {"mouse", "Accountant", "會計", W::Grinder, R::R, false},
-    {"bunny", "Office Admin", "行政", W::Balanced, R::N, false},
-    {"frog", "Support", "客服", W::Grinder, R::N, false},
-    {"penguin", "DevOps", "維運", W::Balanced, R::R, false},
-    {"duck", "QA (rubber duck)", "測試（小黃鴨除錯法）", W::Balanced, R::R, false},
-    {"ghost", "Night Shift", "夜班", W::Grinder, R::SR, false},
-    {"office_cat", "Programmer", "工程師", W::Grinder, R::N, true},
-    {"lazy_bear", "Chief Slacking Officer", "帶薪摸魚專員", W::Slacker, R::N, true},
-    {"rage_face", "Product Manager", "產品經理", W::Grinder, R::SR, false},
-    {"jinx", "Scapegoat", "背鍋俠", W::Balanced, R::R, false},
-    {"silly_bean", "The Boss", "老闆", W::Balanced, R::SSR, false},
-    {"panda", "Team Lead", "主管", W::Slacker, R::SR, false},
-    {"capybara", "HR", "人資", W::Slacker, R::SR, false},
+    {"mochi", "Intern", "實習生", W::Balanced, R::N, true, 0},
+    {"daifuku", "Receptionist", "前台", W::Slacker, R::N, false, 0},
+    {"sakuramochi", "Copywriter", "文案", W::Balanced, R::N, false, 0},
+    {"cat", "Designer", "設計師", W::Slacker, R::R, false, 0},
+    {"dog", "Sales", "業務", W::Grinder, R::R, false, 0},
+    {"mouse", "Accountant", "會計", W::Grinder, R::R, false, 0},
+    {"bunny", "Office Admin", "行政", W::Balanced, R::N, false, 0},
+    {"frog", "Support", "客服", W::Grinder, R::N, false, 0},
+    {"penguin", "DevOps", "維運", W::Balanced, R::R, false, 0},
+    {"duck", "QA (rubber duck)", "測試（小黃鴨除錯法）", W::Balanced, R::R, false, 0},
+    {"ghost", "Night Shift", "夜班", W::Grinder, R::SR, false, 0},
+    {"office_cat", "Programmer", "工程師", W::Grinder, R::N, true, 0},
+    {"lazy_bear", "Chief Slacking Officer", "帶薪摸魚專員", W::Slacker, R::N, true, 0},
+    {"rage_face", "Product Manager", "產品經理", W::Grinder, R::SR, false, 0},
+    {"jinx", "Scapegoat", "背鍋俠", W::Balanced, R::R, false, 0},
+    {"silly_bean", "The Boss", "老闆", W::Balanced, R::SSR, false, 0},
+    {"panda", "Team Lead", "主管", W::Slacker, R::SR, false, 0},
+    {"capybara", "HR", "人資", W::Slacker, R::SR, false, 0},
+    // Pack 1 "Pantry Pals" (茶水間): alternate skins of base species, see office_c.cpp.
+    {"barista", "Barista", "咖啡師", W::Grinder, R::R, false, 1},
+    {"friday_cat", "Events Planner", "活動企劃", W::Slacker, R::SR, false, 1},
+    {"onsen_capybara", "Wellness Coach", "健康顧問", W::Balanced, R::SR, false, 1},
 };
 
 const CompanyDef kCompanies[kCompanyCount] = {
@@ -256,7 +260,12 @@ uint64_t Office::endFocus(Now now) {
   return earned;
 }
 
-bool Office::available(uint8_t c) const { return c < kCoworkerCount && (fullGame() || kCoworkers[c].free); }
+bool Office::available(uint8_t c) const {
+  if (c >= kCoworkerCount) return false;
+  const CoworkerDef& d = kCoworkers[c];
+  if (d.pack) return (s_.entitlements & packEntitlement(d.pack)) != 0;  // a pack works on its own
+  return fullGame() || d.free;
+}
 
 int Office::freeDesk() const {
   for (int i = 0; i < deskCount(); ++i)
@@ -306,8 +315,13 @@ Candidate Office::candidate(Now now) const {
   int n = 0;
   h = mix(h + 0x68E31DA4u);
   const bool freePick = !fullGame() && (h % 100) < 60;
+  // Pack coworkers you don't own only walk past now and then, as a teaser.
+  const bool teaser = (mix(h + 0x2545F491u) % 100) < 10;
   for (int i = 0; i < kCoworkerCount; ++i) {
-    if (freePick ? kCoworkers[i].free : ri(kCoworkers[i].rarity) == rarity) pool[n++] = static_cast<uint8_t>(i);
+    const CoworkerDef& d = kCoworkers[i];
+    if (d.pack && !available(static_cast<uint8_t>(i)) && !teaser) continue;
+    if (freePick ? (d.free || (d.pack && available(static_cast<uint8_t>(i)))) : ri(d.rarity) == rarity)
+      pool[n++] = static_cast<uint8_t>(i);
   }
   if (n == 0) return c;
   c.coworker = pool[mix(h) % n];

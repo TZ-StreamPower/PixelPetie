@@ -23,9 +23,15 @@ static const uint32_t T0 = 1765296000;  // 2025-12-09 16:00 UTC
 static Now at(uint32_t sec) { return Now{sec, sec * 1000}; }
 
 static void test_tables() {
-  CHECK(kCoworkerCount == sprites::kSpeciesCount);
+  CHECK(kBaseCoworkerCount == sprites::kSpeciesCount);
   int freeCount = 0;
   for (const CoworkerDef& c : kCoworkers) freeCount += c.free ? 1 : 0;
+  for (int i = 0; i < kCoworkerCount; ++i) {
+    CHECK((kCoworkers[i].pack == 0) == (i < kBaseCoworkerCount));  // packs come after the base cast
+    CHECK(!(kCoworkers[i].pack && kCoworkers[i].free));
+    CHECK(kCoworkers[i].rarity != Rarity::SSR || kCoworkers[i].pack == 0);
+    for (int j = 0; j < i; ++j) CHECK(std::strcmp(kCoworkers[i].id, kCoworkers[j].id) != 0);
+  }
   CHECK(freeCount == 3);
   CHECK(kCoworkers[kMochi].free && kCoworkers[kOfficeCat].free && kCoworkers[kLazyBear].free);
   CHECK(kCoworkers[kOfficeCat].style == WorkStyle::Grinder);
@@ -276,6 +282,44 @@ static void test_save_roundtrip() {
   CHECK(encodeOffice(o.state(), buf, 16) == 0);
 }
 
+static int SpeciesIndexOfBean() { return static_cast<int>(sprites::SpeciesId::SillyBean); }
+
+static void test_coworker_pack() {
+  Office o;
+  o.start(at(T0), 5);
+  const uint8_t barista = kBaseCoworkerCount;
+  CHECK(std::strcmp(kCoworkers[barista].id, "barista") == 0);
+  // The full game does not include the pack; the pack works without the full game.
+  o.setEntitlements(kFullGame);
+  CHECK(o.available(kOfficeCat + 1) && !o.available(barista));
+  o.setEntitlements(kPack1);
+  CHECK(o.available(barista) && o.available(kMochi) && !o.available(kOfficeCat + 2));
+  CHECK(o.hire(at(T0)) == HireResult::Hired);  // use up the tutorial hire
+  // Without the pack, its coworkers only walk past now and then (locked);
+  // with it they show up like anyone else of their rarity.
+  int teased = 0, seen = 0;
+  for (int owned = 0; owned < 2; ++owned) {
+    o.setEntitlements(owned ? (kFullGame | kPack1) : kFullGame);
+    for (uint32_t slot = 1; slot < 3000; ++slot) {
+      Candidate k = o.candidate(at(T0 + slot * 90));
+      if (k.coworker == kNone || kCoworkers[k.coworker].pack == 0) continue;
+      CHECK(k.locked == !owned);
+      (owned ? seen : teased) += 1;
+    }
+  }
+  CHECK(teased > 0 && seen > teased * 4);
+  // A save from before the pack (18-entry arrays) still loads; pack coworkers start unmet.
+  OfficeState s;
+  CHECK(decodeOffice("level=1,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0\nentitlements=1\n", s));
+  CHECK(s.level[kOfficeCat] == 2 && s.level[barista] == 0 && s.level[kCoworkerCount - 1] == 0);
+  // Pack coworkers render in their own skin and work clothes.
+  static uint8_t a[16 * 16 * 4], b[16 * 16 * 4];
+  ppo_render_coworker(barista, 0, 1, 0, a);
+  ppo_render_coworker(static_cast<uint8_t>(SpeciesIndexOfBean()), 0, 1, 0, b);
+  CHECK(std::memcmp(a, b, sizeof a) != 0);
+  CHECK(ppo_coworker(barista).pack == 1 && ppo_coworker(kMochi).pack == 0);
+}
+
 static void test_c_api() {
   ppo_office* o = ppo_create();
   ppo_set_utc_offset(o, 0);
@@ -316,6 +360,7 @@ int main() {
   test_job_hop();
   test_payslip_and_calendar();
   test_save_roundtrip();
+  test_coworker_pack();
   test_c_api();
   if (g_failures == 0) std::printf("all office tests passed\n");
   return g_failures == 0 ? 0 : 1;

@@ -34,6 +34,13 @@ class RgbaCanvas : public Canvas {
   int w_, h_;
 };
 
+// Base coworkers wear their species' first skin; pack coworkers wear an alternate skin.
+sprites::SkinId coworkerSkin(uint8_t c) {
+  using K = sprites::SkinId;
+  static const K kPackSkins[kCoworkerCount - kBaseCoworkerCount] = {K::CoffeeBean, K::FridayCat, K::OnsenCapybara};
+  return c < kBaseCoworkerCount ? sprites::kSpecies[c].firstSkin : kPackSkins[c - kBaseCoworkerCount];
+}
+
 // Each coworker's work clothes: one accessory that says what they do (see office.cpp for jobs).
 Outfit workOutfit(uint8_t c) {
   using O = sprites::OverlayId;
@@ -58,9 +65,12 @@ Outfit workOutfit(uint8_t c) {
       {{S::Head, O::Crown}, {S::Back, O::Cape}},         // silly bean: the boss
       {{S::Face, O::Sunglasses}, {S::Back, O::None}},    // panda: team lead
       {{S::Neck, O::PearlNecklace}, {S::Back, O::None}}, // capybara: HR
+      {{S::Neck, O::Bib}, {S::Back, O::None}},           // barista: apron
+      {{S::Head, O::PartyHat}, {S::Back, O::Balloon}},   // friday cat: events planner
+      {{S::Head, O::FlowerCrown}, {S::Back, O::None}},   // onsen capybara: wellness coach
   };
   Outfit o;
-  o.skin = sprites::kSpecies[c].firstSkin;
+  o.skin = coworkerSkin(c);
   for (const Item& it : kWork[c]) o.slots[static_cast<int>(it.slot)] = it.id;
   return o;
 }
@@ -84,6 +94,7 @@ size_t ppo_save_size(void) { return kOfficeSaveSize; }
 void ppo_set_utc_offset(ppo_office* o, int32_t s) { o->office.setUtcOffset(s); }
 void ppo_set_entitlements(ppo_office* o, uint8_t bits) { o->office.setEntitlements(bits); }
 uint8_t ppo_entitlements(const ppo_office* o) { return o->office.state().entitlements; }
+int ppo_available(const ppo_office* o, uint8_t c) { return o->office.available(c) ? 1 : 0; }
 
 void ppo_settle(ppo_office* o, uint32_t now) { o->office.settle(at(now)); }
 
@@ -157,6 +168,7 @@ ppo_coworker_info ppo_coworker(uint8_t c) {
   r.style = static_cast<uint8_t>(d.style);
   r.rarity = static_cast<uint8_t>(d.rarity);
   r.is_free = d.free ? 1 : 0;
+  r.pack = d.pack;
   return r;
 }
 
@@ -183,7 +195,7 @@ void ppo_render_coworker(uint8_t c, int frame, int scale, int grey, uint8_t* rgb
   std::memset(rgba, 0, static_cast<size_t>(side) * side * 4);
   if (c >= kCoworkerCount || frame < 0 || frame >= sprites::kFrameCount) return;
   RgbaCanvas canvas(rgba, side, side);
-  const sprites::SkinId skin = sprites::kSpecies[c].firstSkin;
+  const sprites::SkinId skin = coworkerSkin(c);
   if (grey) {  // job seekers you can't hire yet: a plain silhouette, no work clothes
     drawIndexed(canvas, sprites::framePixels(skin, static_cast<sprites::FrameId>(frame)), sprites::kWidth,
                 sprites::kHeight, sprites::kSkins[static_cast<int>(skin)].palette, 0, 0, scale, kNoTint, true);

@@ -31,6 +31,21 @@
       "productID": "com.pixelpetie.cubiclings.supporter",
       "referenceName": "Supporter Pack",
       "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6740000003",
+      "localizations": [
+        {
+          "description": "Three new coworkers from the pantry: Bean Barista, Friday Cat and Onsen Capy.",
+          "displayName": "Pantry Pals",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.pack1",
+      "referenceName": "Coworker Pack 1: Pantry Pals",
+      "type": "NonConsumable"
     }
   ],
   "settings": {

@@ -101,7 +101,8 @@ final class OfficeStoreTests: XCTestCase {
     func testPurchasesMapToEntitlementsAndPersist() {
         XCTAssertEqual(Purchases.bits(for: []), 0)
         XCTAssertEqual(Purchases.bits(for: [Purchases.ID.fullGame]), UInt8(PPO_ENT_FULL_GAME))
-        XCTAssertEqual(Purchases.bits(for: Set(Purchases.ID.all)), UInt8(PPO_ENT_FULL_GAME | PPO_ENT_SUPPORTER))
+        XCTAssertEqual(Purchases.bits(for: Set(Purchases.ID.all)), UInt8(PPO_ENT_FULL_GAME | PPO_ENT_SUPPORTER | PPO_ENT_PACK1))
+        XCTAssertEqual(Purchases.bits(for: [Purchases.ID.pantryPack]), UInt8(PPO_ENT_PACK1))
 
         let store = makeStore()
         XCTAssertFalse(store.fullGame)
@@ -155,7 +156,7 @@ final class OfficeStoreTests: XCTestCase {
     }
 
     func testEveryCoworkerHasNamesIntroAndWorkClothes() {
-        XCTAssertEqual(Coworker.all.count, 18)
+        XCTAssertEqual(Coworker.all.count, 21)
         for c in Coworker.all {
             XCTAssertNotNil(Coworker.names[c.key], c.key)
             let intro = Coworker.intros[c.key]
@@ -190,5 +191,19 @@ final class OfficeStoreTests: XCTestCase {
         XCTAssertEqual(shown, frog.signature.frames)
         let focused = (0..<period * 2).compactMap { DeskView.signatureFrame(for: frog, beat: $0, focusing: true) }
         XCTAssertEqual(focused, frog.signature.frames)
+    }
+
+    func testPantryPalsPackUnlocksItsThreeCoworkers() {
+        let store = makeStore()
+        let pack = Coworker.all.filter { $0.inPack }
+        XCTAssertEqual(pack.map(\.key), ["barista", "friday_cat", "onsen_capybara"])
+        XCTAssertTrue(pack.allSatisfy { !$0.isFree && $0.pack == 1 })
+        store.setEntitlements(Purchases.bits(for: [Purchases.ID.fullGame]))
+        XCTAssertFalse(store.pantryPack)
+        XCTAssertTrue(pack.allSatisfy { !store.available($0) })
+        store.setEntitlements(Purchases.bits(for: [Purchases.ID.pantryPack]))
+        XCTAssertTrue(store.pantryPack && !store.fullGame)
+        XCTAssertTrue(pack.allSatisfy { store.available($0) })
+        for c in pack { XCTAssertFalse(c.signature.frames.isEmpty, c.key) }
     }
 }

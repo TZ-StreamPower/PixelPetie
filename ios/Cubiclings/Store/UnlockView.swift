@@ -6,7 +6,8 @@ struct UnlockView: View {
     @EnvironmentObject private var purchases: Purchases
     @Environment(\.dismiss) private var dismiss
 
-    private let paidCrew: [Coworker] = Coworker.all.filter { !$0.isFree }
+    private let paidCrew: [Coworker] = Coworker.all.filter { !$0.isFree && !$0.inPack }
+    private let pantryCrew: [Coworker] = Coworker.all.filter { $0.pack == 1 }
 
     var body: some View {
         NavigationStack {
@@ -19,7 +20,7 @@ struct UnlockView: View {
                     }
                     VStack(alignment: .leading, spacing: 8) {
                         Text(L.t("Full game", "完整版")).font(Theme.pixelFont(22))
-                        bullet(L.t("All 18 coworkers walk past the job market", "全部 18 位同事都會出現在人才市場"))
+                        bullet(L.t("All \(paidCrew.count + 3) office regulars walk past the job market", "全部 \(paidCrew.count + 3) 位正職同事都會出現在人才市場"))
                         bullet(L.t("Job hop through 4 more companies, up to your own", "再跳槽 4 次，一路做到自己開公司"))
                         bullet(L.t("Every office scene", "所有辦公室場景"))
                         bullet(L.t("One purchase, yours for good. No ads, no loot boxes.", "一次購買，永久擁有。沒有廣告，沒有抽卡。"))
@@ -29,6 +30,25 @@ struct UnlockView: View {
                             .font(.headline).foregroundStyle(Theme.accent)
                     } else {
                         buyButton(Purchases.ID.fullGame, label: L.t("Unlock", "解鎖"), fallback: "$4.99", prominent: true)
+                    }
+
+                    Divider()
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 6) {
+                            ForEach(pantryCrew) { c in
+                                SpriteView(coworker: c, frame: .wave, grey: !store.pantryPack, size: 52)
+                            }
+                        }
+                        Text(L.t("Coworker pack: Pantry Pals", "同事包：茶水間夥伴")).font(Theme.pixelFont(18))
+                        bullet(L.t("\(pantryCrew.count) new coworkers from the pantry, each with work clothes and a signature move",
+                                   "\(pantryCrew.count) 位茶水間新同事，各有工作服和招牌動作"))
+                        bullet(L.t("Works with or without the full game", "有沒有完整版都能用"))
+                    }
+                    if store.pantryPack {
+                        Label(L.t("Pantry Pals joined. Enjoy!", "茶水間夥伴已加入！"), systemImage: "cup.and.saucer.fill")
+                            .font(.headline).foregroundStyle(Theme.accent)
+                    } else {
+                        buyButton(Purchases.ID.pantryPack, label: L.t("Get the pack", "購買同事包"), fallback: "$1.99", prominent: false)
                     }
 
                     Divider()
