@@ -14,8 +14,9 @@ App Store Connect 里直接复制。字数上限是 Apple 的规定（名称、�
 | 价格 | 免费（App 内购买见下） |
 | 版权 | © 2026 PixelPetie |
 | 隐私标签 | 不收集数据（Data Not Collected） |
-| 隐私政策网址 | 上架前换成公开网页（现在是 `docs/legal/privacy-policy.md`） |
-| 技术支持网址 | 同上，需要一个公开页面 |
+| 隐私政策网址 | https://tz-streampower.github.io/PixelPetie/privacy.html |
+| 技术支持网址 | https://tz-streampower.github.io/PixelPetie/support.html |
+| 营销网址（可选） | https://tz-streampower.github.io/PixelPetie/ |
 | 销售范围 | 去掉中国大陆和欧盟 27 国 |
 
 ## App 内购买
@@ -128,4 +129,4 @@ No sign-in needed. To test purchases: tap the grey silhouette in the Job market 
 4. 工资条（Share today's payslip / 分享今日工資條）
 5. 小组件和锁屏（Your office on the Lock Screen / 鎖定畫面也看得到）
 
-CI 的 `store-screenshots` 产物里是没有文字的原图，加标题后再上传。
+CI 的 `store-screenshots` 产物就是带标题的成品图（`-store N` 启动参数渲染），可以直接上传。

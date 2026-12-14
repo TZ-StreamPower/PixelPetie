@@ -60,6 +60,7 @@ targets:
           UIApplicationSupportsMultipleScenes: false
         ITSAppUsesNonExemptEncryption: false
         NSSupportsLiveActivities: true
+        UIUserInterfaceStyle: Light
         NSPhotoLibraryAddUsageDescription: Save your payslip to Photos so you can share it.
         CFBundleURLTypes:
           - CFBundleURLName: com.pixelpetie.cubiclings
@@ -107,14 +108,57 @@ targets:
       base:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: com.pixelpetie.cubiclings.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Cubiclings.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Cubiclings
+        BUNDLE_LOADER: $(TEST_HOST)
+  CubiclingsStoreKitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CubiclingsStoreKitTests
+      - path: Cubiclings/Cubiclings.storekit
+        buildPhase: resources
+    dependencies:
+      - target: Cubiclings
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.pixelpetie.cubiclings.storekittests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/Cubiclings.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Cubiclings
+        BUNDLE_LOADER: $(TEST_HOST)
+  CubiclingsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: CubiclingsUITests
+    dependencies:
+      - target: Cubiclings
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.pixelpetie.cubiclings.uitests
+        TEST_TARGET_NAME: Cubiclings
 schemes:
   Cubiclings:
     build:
       targets:
         Cubiclings: all
         CubiclingsTests: [test]
+        CubiclingsUITests: [test]
     run:
       storeKitConfiguration: Cubiclings/Cubiclings.storekit
     test:
       targets:
         - CubiclingsTests
+        - CubiclingsUITests
+  # Real StoreKit purchases against Cubiclings.storekit. Run from Xcode; see PurchasesTests.swift.
+  CubiclingsStoreKit:
+    build:
+      targets:
+        Cubiclings: all
+        CubiclingsStoreKitTests: [test]
+    run:
+      storeKitConfiguration: Cubiclings/Cubiclings.storekit
+    test:
+      targets:
+        - CubiclingsStoreKitTests
+

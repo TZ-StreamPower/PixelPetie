@@ -17,6 +17,9 @@ final class Purchases: ObservableObject {
     @Published var showingUnlock = false
 
     private weak var store: OfficeStore?
+    /// Asks Apple for this Apple ID's purchases (may show a sign-in sheet). Tests replace it,
+    /// because the local StoreKit test session has nobody to sign in.
+    var syncWithAppStore: () async throws -> Void = { try await AppStore.sync() }
     private var updates: Task<Void, Never>?
 
     /// Pure mapping from owned product ids to the core's entitlement bits.
@@ -27,8 +30,11 @@ final class Purchases: ObservableObject {
         return bits
     }
 
+    /// Points purchases at an office without listening for updates (tests call this directly).
+    func use(_ store: OfficeStore) { self.store = store }
+
     func attach(_ store: OfficeStore) {
-        self.store = store
+        use(store)
         updates?.cancel()
         updates = Task { [weak self] in
             for await result in Transaction.updates {
@@ -47,13 +53,18 @@ final class Purchases: ObservableObject {
         products = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
     }
 
-    /// Reads what the Apple ID owns (works offline from StoreKit's cache) into the save.
-    func refreshEntitlements() async {
+    /// Product ids this Apple ID currently owns: verified and not refunded. Tests replace it.
+    var ownedProducts: () async -> Set<String> = {
         var owned = Set<String>()
         for await result in Transaction.currentEntitlements {
             if case .verified(let t) = result, t.revocationDate == nil { owned.insert(t.productID) }
         }
-        store?.setEntitlements(Self.bits(for: owned))
+        return owned
+    }
+
+    /// Reads what the Apple ID owns (works offline from StoreKit's cache) into the save.
+    func refreshEntitlements() async {
+        store?.setEntitlements(Self.bits(for: await ownedProducts()))
     }
 
     func buy(_ id: String) async {
@@ -86,7 +97,7 @@ final class Purchases: ObservableObject {
     func restore() async {
         busy = true
         defer { busy = false }
-        try? await AppStore.sync()
+        try? await syncWithAppStore()
         await refreshEntitlements()
         message = store?.fullGame == true || store?.supporter == true
             ? L.t("Purchases restored.", "已恢復購買。")

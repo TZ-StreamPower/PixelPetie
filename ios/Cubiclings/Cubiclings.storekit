@@ -1,61 +1,47 @@
 {
-  "identifier" : "6C1D7A0E-6A51-4C51-9C3E-0D3D2C1B7E01",
-  "nonRenewingSubscriptions" : [
-
-  ],
-  "products" : [
+  "identifier": "6C1D7A0E-6A51-4C51-9C3E-0D3D2C1B7E01",
+  "nonRenewingSubscriptions": [],
+  "products": [
     {
-      "displayPrice" : "4.99",
-      "familyShareable" : false,
-      "internalID" : "6740000001",
-      "localizations" : [
+      "displayPrice": "4.99",
+      "familyShareable": false,
+      "internalID": "6740000001",
+      "localizations": [
         {
-          "description" : "All 18 coworkers, every company and scene.",
-          "displayName" : "Full Game",
-          "locale" : "en_US"
-        },
-        {
-          "description" : "全部 18 位同事、所有公司與場景。",
-          "displayName" : "完整版",
-          "locale" : "zh_Hant"
+          "description": "All 18 coworkers, every company and scene.",
+          "displayName": "Full Game",
+          "locale": "en_US"
         }
       ],
-      "productID" : "com.pixelpetie.cubiclings.full",
-      "referenceName" : "Full Game",
-      "type" : "NonConsumable"
+      "productID": "com.pixelpetie.cubiclings.full",
+      "referenceName": "Full Game",
+      "type": "NonConsumable"
     },
     {
-      "displayPrice" : "2.99",
-      "familyShareable" : false,
-      "internalID" : "6740000002",
-      "localizations" : [
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6740000002",
+      "localizations": [
         {
-          "description" : "Supporter badge, thanks in Settings and payslip styles.",
-          "displayName" : "Supporter Pack",
-          "locale" : "en_US"
-        },
-        {
-          "description" : "支持者工牌、感謝名單與工資條樣式。",
-          "displayName" : "支持者包",
-          "locale" : "zh_Hant"
+          "description": "Supporter badge, thanks in Settings and payslip styles.",
+          "displayName": "Supporter Pack",
+          "locale": "en_US"
         }
       ],
-      "productID" : "com.pixelpetie.cubiclings.supporter",
-      "referenceName" : "Supporter Pack",
-      "type" : "NonConsumable"
+      "productID": "com.pixelpetie.cubiclings.supporter",
+      "referenceName": "Supporter Pack",
+      "type": "NonConsumable"
     }
   ],
-  "settings" : {
-    "_failTransactionsEnabled" : false,
-    "_storeKitErrors" : [
-
-    ]
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA",
+    "_storeKitErrors": []
   },
-  "subscriptionGroups" : [
-
-  ],
-  "version" : {
-    "major" : 3,
-    "minor" : 0
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
   }
 }

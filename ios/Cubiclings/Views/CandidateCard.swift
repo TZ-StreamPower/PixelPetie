@@ -80,6 +80,7 @@ struct CandidateCard: View {
         .buttonStyle(.borderedProminent)
         .tint(c.locked ? .gray : Theme.accent)
         .disabled(!c.locked && c.price > store.wallet)
+        .accessibilityIdentifier("hire")
     }
 
     private func message(_ outcome: HireOutcome) -> String {

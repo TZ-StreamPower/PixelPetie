@@ -59,6 +59,7 @@ final class OfficeStoreTests: XCTestCase {
         date += 600
         store.tick()
         XCTAssertFalse(store.focusing)  // finished sessions close themselves
+        XCTAssertTrue(store.celebrating)  // ran to the end: full-attendance celebration
         XCTAssertEqual(store.wallet, 27.5, accuracy: 0.001)  // 10 min × 2.5 + 10% bonus
         XCTAssertTrue(store.save())
 

@@ -3,10 +3,12 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject private var store: OfficeStore
     @EnvironmentObject private var purchases: Purchases
+    @Environment(\.storeShowsHop) private var storeShowsHop
 
     var body: some View {
         ZStack {
             Theme.paper.ignoresSafeArea()
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 16) {
                     HeaderView()
@@ -14,7 +16,7 @@ struct ContentView: View {
                     DeskGridView()
                     if store.tutorial >= .meetCat {
                         CandidateCard()
-                        HopCard()
+                        HopCard().id("hop")
                     }
                 }
                 .padding(.horizontal, 16)
@@ -23,6 +25,8 @@ struct ContentView: View {
             }
             // Inset instead of overlay so the last card can always scroll clear of the bar.
             .safeAreaInset(edge: .bottom) { FocusBar() }
+            .onAppear { if storeShowsHop { proxy.scrollTo("hop", anchor: .center) } }
+            }
         }
         .foregroundStyle(Theme.ink)
         .sheet(isPresented: $purchases.showingUnlock) { UnlockView() }
@@ -51,6 +55,7 @@ struct HeaderView: View {
                         Image(systemName: "doc.text.fill").font(.body)
                     }
                     .accessibilityLabel(L.t("Today's payslip", "今日工資條"))
+                    .accessibilityIdentifier("openPayslip")
                 }
                 Button { showingSettings = true } label: {
                     Image(systemName: "gearshape.fill").font(.body)
@@ -58,9 +63,10 @@ struct HeaderView: View {
                 .accessibilityLabel(L.t("Settings", "設定"))
             }
             HStack(alignment: .firstTextBaseline) {
-                Text("🪙").font(.title2)
+                Text("🪙").font(.title2).accessibilityHidden(true)
                 Text(L.coins(store.wallet))
                     .font(Theme.pixelFont(34))
+                    .accessibilityLabel(L.t("\(L.coins(store.wallet)) coins", "\(L.coins(store.wallet)) 金幣"))
                     .contentTransition(.numericText())
                     .animation(.default, value: Int(store.wallet))
                 Spacer()
