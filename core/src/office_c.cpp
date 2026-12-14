@@ -4,6 +4,7 @@
 
 #include "pixelpetie/canvas.h"
 #include "pixelpetie/office.h"
+#include "pixelpetie/pet_state.h"
 #include "pixelpetie/sprite_data.h"
 
 using namespace pixelpetie;
@@ -32,6 +33,37 @@ class RgbaCanvas : public Canvas {
   uint8_t* px_;
   int w_, h_;
 };
+
+// Each coworker's work clothes: one accessory that says what they do (see office.cpp for jobs).
+Outfit workOutfit(uint8_t c) {
+  using O = sprites::OverlayId;
+  using S = sprites::Slot;
+  struct Item { S slot; O id; };
+  static const Item kWork[kCoworkerCount][2] = {
+      {{S::Neck, O::WorkBadge}, {S::Back, O::None}},     // mochi: intern
+      {{S::Face, O::FlowerClip}, {S::Back, O::None}},    // daifuku: receptionist
+      {{S::Neck, O::Scarf}, {S::Back, O::None}},         // sakuramochi: copywriter
+      {{S::Head, O::Beanie}, {S::Back, O::None}},        // cat: designer
+      {{S::Neck, O::BowTie}, {S::Back, O::None}},        // dog: sales
+      {{S::Face, O::RoundGlasses}, {S::Back, O::None}},  // mouse: accountant
+      {{S::Neck, O::StarNecklace}, {S::Back, O::None}},  // bunny: office admin
+      {{S::Head, O::Headphones}, {S::Back, O::None}},    // frog: support
+      {{S::Head, O::HardHat}, {S::Back, O::None}},       // penguin: devops
+      {{S::Face, O::PixelShades}, {S::Back, O::None}},   // duck: QA
+      {{S::Head, O::Halo}, {S::Back, O::None}},          // ghost: night shift
+      {{S::Neck, O::None}, {S::Back, O::None}},          // office cat: already wears a tie
+      {{S::Back, O::SaltedFish}, {S::Neck, O::None}},    // lazy bear: chief slacking officer
+      {{S::Head, O::Headband}, {S::Back, O::None}},      // rage face: product manager
+      {{S::Back, O::Backpack}, {S::Neck, O::None}},      // jinx: scapegoat ("carries the wok")
+      {{S::Head, O::Crown}, {S::Back, O::Cape}},         // silly bean: the boss
+      {{S::Face, O::Sunglasses}, {S::Back, O::None}},    // panda: team lead
+      {{S::Neck, O::PearlNecklace}, {S::Back, O::None}}, // capybara: HR
+  };
+  Outfit o;
+  o.skin = sprites::kSpecies[c].firstSkin;
+  for (const Item& it : kWork[c]) o.slots[static_cast<int>(it.slot)] = it.id;
+  return o;
+}
 }  // namespace
 
 extern "C" {
@@ -152,8 +184,12 @@ void ppo_render_coworker(uint8_t c, int frame, int scale, int grey, uint8_t* rgb
   if (c >= kCoworkerCount || frame < 0 || frame >= sprites::kFrameCount) return;
   RgbaCanvas canvas(rgba, side, side);
   const sprites::SkinId skin = sprites::kSpecies[c].firstSkin;
-  drawIndexed(canvas, sprites::framePixels(skin, static_cast<sprites::FrameId>(frame)), sprites::kWidth,
-              sprites::kHeight, sprites::kSkins[static_cast<int>(skin)].palette, 0, 0, scale, kNoTint, grey != 0);
+  if (grey) {  // job seekers you can't hire yet: a plain silhouette, no work clothes
+    drawIndexed(canvas, sprites::framePixels(skin, static_cast<sprites::FrameId>(frame)), sprites::kWidth,
+                sprites::kHeight, sprites::kSkins[static_cast<int>(skin)].palette, 0, 0, scale, kNoTint, true);
+    return;
+  }
+  drawPet(canvas, static_cast<sprites::FrameId>(frame), workOutfit(c), 0, 0, scale);
 }
 
 }  // extern "C"

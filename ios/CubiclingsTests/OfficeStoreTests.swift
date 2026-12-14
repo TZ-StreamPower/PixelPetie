@@ -152,4 +152,15 @@ final class OfficeStoreTests: XCTestCase {
         XCTAssertEqual(String(decoding: wav.prefix(4), as: UTF8.self), "RIFF")
         XCTAssertGreaterThan(wav.count, 44)
     }
+
+    func testEveryCoworkerHasNamesIntroAndWorkClothes() {
+        XCTAssertEqual(Coworker.all.count, 18)
+        for c in Coworker.all {
+            XCTAssertNotNil(Coworker.names[c.key], c.key)
+            let intro = Coworker.intros[c.key]
+            XCTAssertFalse(intro?.0.isEmpty ?? true, c.key)
+            XCTAssertFalse(intro?.1.isEmpty ?? true, c.key)
+            XCTAssertNotNil(PixelSprite.image(c, frame: .idle), c.key)
+        }
+    }
 }

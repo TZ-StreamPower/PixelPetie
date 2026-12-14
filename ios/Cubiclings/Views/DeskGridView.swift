@@ -92,6 +92,10 @@ struct CoworkerSheet: View {
                 Text(c.name).font(Theme.pixelFont(20))
                 Text("\(c.job) · \(c.style.label) · \(c.rarity.label)")
                     .font(.subheadline)
+                Text(c.intro)
+                    .font(.callout.italic())
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal)
                 Text(L.t("Level \(store.level(of: c))", "等級 \(store.level(of: c))"))
                 Text(L.t("\(L.coins(store.rate(of: c, focus: true)))/min focused · \(L.coins(store.rate(of: c, focus: false)))/min away",
                          "專注 \(L.coins(store.rate(of: c, focus: true)))/分 · 離開 \(L.coins(store.rate(of: c, focus: false)))/分"))
