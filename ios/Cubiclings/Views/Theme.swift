@@ -39,3 +39,17 @@ struct SpriteView: View {
         }
     }
 }
+
+/// Plays a coworker's signature move on a loop (coworker sheet and roster card).
+struct SignatureSprite: View {
+    let coworker: Coworker
+    var size: CGFloat = 96
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 0.45)) { context in
+            let frames = coworker.signature.frames + [.idle, .idle]
+            let step = Int(context.date.timeIntervalSinceReferenceDate / 0.45) % frames.count
+            SpriteView(coworker: coworker, frame: frames[step], size: size)
+        }
+    }
+}

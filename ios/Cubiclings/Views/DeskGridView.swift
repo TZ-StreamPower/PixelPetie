@@ -36,16 +36,25 @@ struct DeskView: View {
     let desk: Int
     let coworker: Coworker?
 
+    /// How many ticks between signature moves at one desk; desks are staggered.
+    static let signatureEvery = 15
+
     private var frame: SpriteFrame {
         guard let c = coworker else { return .idle }
         let beat = store.revision + desk
         if store.celebrating { return beat % 2 == 0 ? .celebrate : .happy }
-        if store.focusing {
-            if c.style == .slacker && beat % 7 == 0 { return .yawn }
-            return beat % 2 == 0 ? .workLeft : .workRight
-        }
-        if c.style == .slacker { return .sleep }
-        return beat % 5 == 0 ? .blink : .idle
+        return DeskView.signatureFrame(for: c, beat: store.revision + desk * 4, focusing: store.focusing)
+            ?? (store.focusing ? (c.style == .slacker && beat % 7 == 0 ? .yawn : (beat % 2 == 0 ? .workLeft : .workRight))
+                : (c.style == .slacker ? .sleep : (beat % 5 == 0 ? .blink : .idle)))
+    }
+
+    /// The signature-move frame for this beat, or nil when the coworker is not performing it.
+    /// While you focus they show it less often so the office still looks busy.
+    static func signatureFrame(for c: Coworker, beat: Int, focusing: Bool) -> SpriteFrame? {
+        let period = focusing ? signatureEvery * 2 : signatureEvery
+        let step = ((beat % period) + period) % period
+        let frames = c.signature.frames
+        return step < frames.count ? frames[step] : nil
     }
 
     var body: some View {
@@ -88,8 +97,11 @@ struct CoworkerSheet: View {
     var body: some View {
         if let c = store.coworker(atDesk: desk) {
             VStack(spacing: 12) {
-                SpriteView(coworker: c, frame: .happy, size: 96)
+                SignatureSprite(coworker: c, size: 96)
                 Text(c.name).font(Theme.pixelFont(20))
+                Text(L.t("Signature move: \(c.signature.name)", "招牌動作：\(c.signature.name)"))
+                    .font(.caption.weight(.semibold))
+                    .opacity(0.75)
                 Text("\(c.job) · \(c.style.label) · \(c.rarity.label)")
                     .font(.subheadline)
                 Text(c.intro)

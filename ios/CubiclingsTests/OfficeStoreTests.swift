@@ -166,4 +166,29 @@ final class OfficeStoreTests: XCTestCase {
             XCTAssertFalse(c.boast.isEmpty, c.key)
         }
     }
+
+    func testEveryCoworkerHasItsOwnSignatureMove() {
+        XCTAssertEqual(SpriteFrame.allCases.count, 32)
+        XCTAssertEqual(SpriteFrame.sleepy.rawValue, 31)
+        var names = Set<String>()
+        for c in Coworker.all {
+            let move = c.signature
+            XCTAssertGreaterThanOrEqual(move.frames.count, 3, c.key)
+            XCTAssertFalse(move.nameEn.isEmpty, c.key)
+            XCTAssertFalse(move.nameZhHant.isEmpty, c.key)
+            XCTAssertNotEqual(move.nameEn, "Friendly wave", "\(c.key) has no signature of its own")
+            names.insert(move.nameEn)
+            for f in move.frames { XCTAssertNotNil(PixelSprite.image(c, frame: f), "\(c.key) \(f)") }
+        }
+        XCTAssertEqual(names.count, Coworker.all.count)
+    }
+
+    func testSignatureMovePlaysOncePerCycle() {
+        guard let frog = Coworker.all.first(where: { $0.key == "frog" }) else { return XCTFail("no frog") }
+        let period = DeskView.signatureEvery
+        let shown = (0..<period).compactMap { DeskView.signatureFrame(for: frog, beat: $0, focusing: false) }
+        XCTAssertEqual(shown, frog.signature.frames)
+        let focused = (0..<period * 2).compactMap { DeskView.signatureFrame(for: frog, beat: $0, focusing: true) }
+        XCTAssertEqual(focused, frog.signature.frames)
+    }
 }
