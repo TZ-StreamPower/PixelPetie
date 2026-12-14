@@ -37,6 +37,14 @@ enum Roasts {
     }
 
     /// Same day, same line: the payslip doesn't change each time it's opened.
+    /// Same as below, but on an ordinary day every other line is the employee of the month's own boast.
+    static func line(for day: Day, best: Coworker) -> String {
+        let ordinary = conditions(for: day) == [.any]
+        let dayNumber = Int(day.calendar.startOfDay(for: day.date).timeIntervalSince1970 / 86400)
+        if ordinary && dayNumber % 2 == 1 && !best.boast.isEmpty { return best.boast }
+        return line(for: day, bestName: best.name)
+    }
+
     static func line(for day: Day, bestName: String) -> String {
         let conditions = conditions(for: day)
         let specific = conditions.filter { $0 != .any }

@@ -110,6 +110,60 @@ struct Coworker: Hashable, Identifiable {
         "capybara": ("HR. Everyone gets along with me. It's my whole job.", "人資。大家都跟我處得來，這就是我的工作。"),
     ]
 
+    /// What they say on their first day (shown under the job market after a hire).
+    var hireLine: String {
+        let lines = Coworker.hireLines[key] ?? ("", "")
+        return L.t(lines.0, lines.1)
+    }
+
+    /// Their own payslip boast when they're employee of the month.
+    var boast: String {
+        let lines = Coworker.boasts[key] ?? ("", "")
+        return L.t(lines.0, lines.1)
+    }
+
+    static let hireLines: [String: (String, String)] = [
+        "mochi": ("Reporting for duty! Where's the coffee machine?", "報到！咖啡機在哪？"),
+        "daifuku": ("Welcome to the office! Oh wait, that's my line for visitors.", "歡迎光臨！啊不對，這是我對客人說的。"),
+        "sakuramochi": ("Thrilled to join. (Draft 4: \"Happy to be here.\")", "很高興加入。（第四版：「很開心來這裡。」）"),
+        "cat": ("Which desk gets the afternoon sun?", "哪個位子下午曬得到太陽？"),
+        "dog": ("Hi! Hi! Hi! Can I shake everyone's hand?", "嗨！嗨！嗨！我可以跟每個人握手嗎？"),
+        "mouse": ("I'll need receipts for everything. Starting now.", "從現在開始，每筆都要收據。"),
+        "bunny": ("I've labelled your drawers. You're welcome.", "我幫你的抽屜貼好標籤了，不用謝。"),
+        "frog": ("Thank you for calling Cubiclings. How can I help?", "感謝您致電卷王小崽，請問有什麼能幫您？"),
+        "penguin": ("Who deployed on a Friday? Nobody? Good.", "誰星期五上線的？沒有？很好。"),
+        "duck": ("Quack. That means I found a bug already.", "呱。意思是我已經找到一個 bug 了。"),
+        "ghost": ("Don't mind me. I'll be here when the lights go out.", "別在意我，熄燈之後我就在。"),
+        "office_cat": ("I'll start once my dev environment builds. Any minute now.", "等我開發環境建好就開工，快了快了。"),
+        "lazy_bear": ("Is there a nap room? Asking for a friend. The friend is me.", "有午睡室嗎？幫朋友問的。朋友是我。"),
+        "rage_face": ("Quick one: can we ship everything by tomorrow?", "簡單問一下：明天能全部上線嗎？"),
+        "jinx": ("Sorry! I'm not sure what for yet, but sorry.", "對不起！還不知道為什麼，但先道歉。"),
+        "silly_bean": ("Great team. Let's ideate some value-adds.", "好團隊。我們來發想一些增值點。"),
+        "panda": ("Let's set up a quick sync to plan our syncs.", "我們先開個短會，規劃一下之後的會。"),
+        "capybara": ("Everyone's welcome here. Snacks are on Fridays.", "這裡歡迎每個人。週五有零食。"),
+    ]
+
+    static let boasts: [String: (String, String)] = [
+        "mochi": ("Petie: \"Employee of the month, as an intern? Mum will be so proud.\"", "Petie：「實習生也能當最佳員工？我媽會很驕傲。」"),
+        "daifuku": ("Strawberry Daifuku greeted 400 visitors. None were real. Still counts.", "草莓大福接待了 400 位訪客，沒一個是真的，但還是算數。"),
+        "sakuramochi": ("Sakura Mochi wrote this payslip line. Then rewrote it. Then this one.", "櫻葉餅寫了這句，又改了，然後改成這句。"),
+        "cat": ("Kitty designed a new logo during a nap. It's just a circle. It's perfect.", "貓貓睡覺時設計了新商標，就一個圓，完美。"),
+        "dog": ("Doggo closed every deal today. Mostly with the mailman.", "狗子今天談成了所有案子，大部分是跟郵差。"),
+        "mouse": ("Mousey balanced the books to the last crumb.", "鼠鼠把帳對到最後一粒麵包屑。"),
+        "bunny": ("Bun Bun reorganised the supply cupboard by colour. Twice.", "兔兔把文具櫃按顏色重新整理了兩遍。"),
+        "frog": ("Ribbit closed 99 tickets. The 100th was \"have you tried turning it off\".", "呱呱結了 99 張單，第 100 張是「重開機試過了嗎」。"),
+        "penguin": ("Pengu kept the servers up all day. Nobody noticed. That's the job.", "企鵝讓伺服器整天沒掛，沒人發現，這就是工作。"),
+        "duck": ("Rubber Duck listened to every bug today. They all fixed themselves.", "小黃鴨聽了今天每個 bug，它們都自己好了。"),
+        "ghost": ("Boo worked through the night. Spooky productive.", "飄飄熬了整夜，生產力高得嚇人。"),
+        "office_cat": ("Office Cat shipped it. It worked on their machine.", "打工喵上線了，在他電腦上是好的。"),
+        "lazy_bear": ("Lazy Bear is employee of the month. Nobody knows how. Least of all Lazy Bear.", "躺平熊當上最佳員工，沒人知道怎麼辦到的，包括他自己。"),
+        "rage_face": ("Rage Face shipped the roadmap. Version 1 of 14.", "爆表臉交出了路線圖，14 版中的第 1 版。"),
+        "jinx": ("Jinx took the blame for nothing today. A personal best.", "倒楣蛋今天沒背到鍋，個人最佳紀錄。"),
+        "silly_bean": ("The Boss thanks everyone for their synergy. Bonus pending.", "老闆感謝大家的綜效，獎金待定。"),
+        "panda": ("Panda held one meeting that could have been an email. Progress.", "熊貓只開了一場本來可以寄信就好的會，進步了。"),
+        "capybara": ("Capybara kept everyone calm. Even the printer.", "水豚讓大家都很平靜，連印表機都是。"),
+    ]
+
     static let all: [Coworker] = (0..<UInt8(PPO_COWORKERS)).compactMap { Coworker(index: $0) }
 }
 

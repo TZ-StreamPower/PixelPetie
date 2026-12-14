@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 jobs:
   core:
@@ -162,7 +163,8 @@ jobs:
           name: cubiclings-ios-screenshots
           path: ios/screenshots/*.png
       - name: App Store screenshots (6.9-inch, captioned)
-        if: success()
+        # ~15 minutes on a second simulator: only on main and manual runs, not every PR.
+        if: success() && github.event_name != 'pull_request'
         working-directory: ios
         run: |
           # Newest "Pro Max" simulator: 1320x2868 on iPhone 16/17 Pro Max.
@@ -187,7 +189,7 @@ jobs:
           done
           sips -g pixelWidth -g pixelHeight store/1-en.png
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && github.event_name != 'pull_request'
         with:
           name: store-screenshots
           path: ios/store/*.png

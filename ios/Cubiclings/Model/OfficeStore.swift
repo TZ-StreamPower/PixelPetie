@@ -78,6 +78,8 @@ final class OfficeStore: ObservableObject {
     /// Bumped on every change so SwiftUI re-reads the computed properties below.
     @Published private(set) var revision = 0
     @Published var lastHire: HireOutcome?
+    /// Who joined last, for their first-day line.
+    @Published private(set) var lastHired: Coworker?
     /// Coins from the session that just ended (clocked out or ran out), until the next clock-in.
     @Published var lastSession: Double?
     @Published private(set) var tutorial: TutorialStep = .welcome
@@ -312,8 +314,10 @@ final class OfficeStore: ObservableObject {
 
     @discardableResult
     func hire() -> HireOutcome {
+        let who = candidate.coworker  // read before hiring: the slot empties afterwards
         let outcome = HireOutcome(ppo_hire(office, now))
         lastHire = outcome
+        if outcome == .hired || outcome == .rehired { lastHired = who }
         if outcome.succeeded {
             save()
             hooks?.officeChanged(self)
@@ -386,7 +390,7 @@ final class OfficeStore: ObservableObject {
         let best = Coworker(index: p.best_month) ?? Coworker(index: p.best_today) ?? crew.first ?? Coworker(index: 0)!
         let date = clock()
         let roast = Roasts.line(for: .init(focusMinutes: Int(p.focus_min), sessions: Int(p.sessions), date: date),
-                                bestName: best.name)
+                                best: best)
         return PayslipData(date: date, focusMinutes: Int(p.focus_min), sessions: Int(p.sessions), earned: p.earned,
                            lifetime: p.lifetime, best: best, companyName: company.name, crew: crew, roast: roast)
     }
