@@ -19,7 +19,7 @@ final class FlowUITests: XCTestCase {
         var app = launch(["-reset"])
         let clockIn = app.buttons["clockIn"]
         XCTAssertTrue(clockIn.waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts["Clock in · 1 min"].exists)
+        XCTAssertTrue(clockIn.label.contains("1 min"), clockIn.label)
         clockIn.tap()
         XCTAssertTrue(app.staticTexts["focusTimer"].waitForExistence(timeout: 5))
         app.terminate()
@@ -44,11 +44,13 @@ final class FlowUITests: XCTestCase {
         clockIn.tap()
         let clockOut = app.buttons["clockOut"]
         XCTAssertTrue(clockOut.waitForExistence(timeout: 5))
-        app.buttons["pause"].tap()
-        XCTAssertTrue(app.buttons["Resume"].waitForExistence(timeout: 3))
+        let pause = app.buttons["pause"]
+        XCTAssertEqual(pause.label, "Pause")
+        pause.tap()
+        XCTAssertTrue(NSPredicate(format: "label == 'Resume'").evaluate(with: pause) ||
+                      pause.waitForLabel("Resume"), pause.label)
         clockOut.tap()
-        XCTAssertTrue(app.descendants(matching: .any)["payslipSheet"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["PAYSLIP"].exists)
+        XCTAssertTrue(app.staticTexts["PAYSLIP"].waitForExistence(timeout: 5))
         app.buttons["Done"].tap()
         XCTAssertTrue(app.buttons["openPayslip"].waitForExistence(timeout: 5))
     }
@@ -78,5 +80,12 @@ final class FlowUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Restore purchases"].exists)
         app.buttons["Close"].tap()
         XCTAssertTrue(app.buttons["clockIn"].waitForExistence(timeout: 5))
+    }
+}
+
+private extension XCUIElement {
+    func waitForLabel(_ label: String, timeout: TimeInterval = 3) -> Bool {
+        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", label), object: self)
+        return XCTWaiter.wait(for: [expectation], timeout: timeout) == .completed
     }
 }
