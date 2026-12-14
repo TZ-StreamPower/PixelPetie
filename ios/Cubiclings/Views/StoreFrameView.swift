@@ -66,9 +66,10 @@ struct StoreFrameView: View {
         case 5:
             WidgetGalleryView()
         case 3:
-            ContentView().environment(\.storeShowsHop, true)
+            ContentView().environment(\.storeShowsHop, true).padding(.top, 56).background(Theme.paper)
         default:
-            ContentView()
+            // Leave room for the frame's rounded top, where a status bar would be.
+            ContentView().padding(.top, 56).background(Theme.paper)
         }
     }
 }
