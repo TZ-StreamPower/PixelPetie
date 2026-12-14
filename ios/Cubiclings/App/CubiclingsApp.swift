@@ -3,9 +3,16 @@ import SwiftUI
 @main
 struct CubiclingsApp: App {
     private static let args = ProcessInfo.processInfo.arguments
+    /// `-store N`: a captioned App Store screenshot page.
+    private static var storePage: Int? {
+        guard let i = args.firstIndex(of: "-store"), i + 1 < args.count else { return nil }
+        return Int(args[i + 1])
+    }
     @StateObject private var store: OfficeStore = {
-        if args.contains("-demo") || args.contains("-widgets") {
-            return OfficeStore.demo(focusing: args.contains("-focus") || args.contains("-widgets"))
+        if args.contains("-demo") || args.contains("-widgets") || args.contains("-store") {
+            let page = Self.storePage ?? 0
+            return OfficeStore.demo(focusing: args.contains("-focus") || args.contains("-widgets") || page == 1 || page == 5,
+                                    rich: page == 3)
         }
         #if DEBUG
         // UI tests: `-reset` starts a brand-new office; `-timeShift N` moves the clock N seconds ahead.
@@ -27,7 +34,9 @@ struct CubiclingsApp: App {
     var body: some Scene {
         WindowGroup {
             Group {
-                if Self.args.contains("-widgets") {
+                if let page = Self.storePage {
+                    StoreFrameView(page: page)
+                } else if Self.args.contains("-widgets") {
                     WidgetGalleryView()
                 } else {
                     ContentView()
@@ -39,7 +48,7 @@ struct CubiclingsApp: App {
             .onAppear {
                 if Self.args.contains("-unlock") { purchases.showingUnlock = true }
                 if Self.args.contains("-payslip") { store.showingPayslip = true }
-                if !Self.args.contains("-demo") && !Self.args.contains("-widgets") {
+                if !Self.args.contains("-demo") && !Self.args.contains("-widgets") && Self.storePage == nil {
                     purchases.attach(store)
                     store.hooks = system
                     system.store = store

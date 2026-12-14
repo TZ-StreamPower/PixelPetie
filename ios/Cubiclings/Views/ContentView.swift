@@ -3,10 +3,12 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject private var store: OfficeStore
     @EnvironmentObject private var purchases: Purchases
+    @Environment(\.storeShowsHop) private var storeShowsHop
 
     var body: some View {
         ZStack {
             Theme.paper.ignoresSafeArea()
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 16) {
                     HeaderView()
@@ -14,7 +16,7 @@ struct ContentView: View {
                     DeskGridView()
                     if store.tutorial >= .meetCat {
                         CandidateCard()
-                        HopCard()
+                        HopCard().id("hop")
                     }
                 }
                 .padding(.horizontal, 16)
@@ -23,6 +25,8 @@ struct ContentView: View {
             }
             // Inset instead of overlay so the last card can always scroll clear of the bar.
             .safeAreaInset(edge: .bottom) { FocusBar() }
+            .onAppear { if storeShowsHop { proxy.scrollTo("hop", anchor: .center) } }
+            }
         }
         .foregroundStyle(Theme.ink)
         .sheet(isPresented: $purchases.showingUnlock) { UnlockView() }

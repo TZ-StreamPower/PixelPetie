@@ -28,6 +28,7 @@ final class PurchasesTests: XCTestCase {
 
     private func makePurchases(_ store: OfficeStore) async -> Purchases {
         let purchases = Purchases()
+        purchases.syncWithAppStore = {}
         purchases.use(store)
         await purchases.loadProducts()
         return purchases

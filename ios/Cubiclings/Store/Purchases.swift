@@ -17,6 +17,9 @@ final class Purchases: ObservableObject {
     @Published var showingUnlock = false
 
     private weak var store: OfficeStore?
+    /// Asks Apple for this Apple ID's purchases (may show a sign-in sheet). Tests replace it,
+    /// because the local StoreKit test session has nobody to sign in.
+    var syncWithAppStore: () async throws -> Void = { try await AppStore.sync() }
     private var updates: Task<Void, Never>?
 
     /// Pure mapping from owned product ids to the core's entitlement bits.
@@ -89,7 +92,7 @@ final class Purchases: ObservableObject {
     func restore() async {
         busy = true
         defer { busy = false }
-        try? await AppStore.sync()
+        try? await syncWithAppStore()
         await refreshEntitlements()
         message = store?.fullGame == true || store?.supporter == true
             ? L.t("Purchases restored.", "已恢復購買。")

@@ -128,4 +128,4 @@ No sign-in needed. To test purchases: tap the grey silhouette in the Job market 
 4. 工资条（Share today's payslip / 分享今日工資條）
 5. 小组件和锁屏（Your office on the Lock Screen / 鎖定畫面也看得到）
 
-CI 的 `store-screenshots` 产物里是没有文字的原图，加标题后再上传。
+CI 的 `store-screenshots` 产物就是带标题的成品图（`-store N` 启动参数渲染），可以直接上传。

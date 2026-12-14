@@ -126,7 +126,7 @@ final class OfficeStore: ObservableObject {
     }
 
     /// A filled-in office for screenshots and previews (launch argument `-demo`, plus `-focus`).
-    static func demo(focusing: Bool = false) -> OfficeStore {
+    static func demo(focusing: Bool = false, rich: Bool = false) -> OfficeStore {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("cubiclings-demo/office.txt")
         try? FileManager.default.removeItem(at: url)
         let store = OfficeStore(saveURL: url, defaults: UserDefaults(suiteName: "cubiclings-demo")!)
@@ -138,7 +138,7 @@ final class OfficeStore: ObservableObject {
         company=1
         entitlements=1
         tutorialHireUsed=1
-        wallet=1846500
+        wallet=\(rich ? 4_321_000 : 1_846_500)
         lifetime=5230000
         today=312000
         day=\(now / 86400)
