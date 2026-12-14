@@ -63,9 +63,10 @@ struct HeaderView: View {
                 .accessibilityLabel(L.t("Settings", "設定"))
             }
             HStack(alignment: .firstTextBaseline) {
-                Text("🪙").font(.title2)
+                Text("🪙").font(.title2).accessibilityHidden(true)
                 Text(L.coins(store.wallet))
                     .font(Theme.pixelFont(34))
+                    .accessibilityLabel(L.t("\(L.coins(store.wallet)) coins", "\(L.coins(store.wallet)) 金幣"))
                     .contentTransition(.numericText())
                     .animation(.default, value: Int(store.wallet))
                 Spacer()

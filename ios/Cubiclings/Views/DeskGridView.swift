@@ -39,6 +39,7 @@ struct DeskView: View {
     private var frame: SpriteFrame {
         guard let c = coworker else { return .idle }
         let beat = store.revision + desk
+        if store.celebrating { return beat % 2 == 0 ? .celebrate : .happy }
         if store.focusing {
             if c.style == .slacker && beat % 7 == 0 { return .yawn }
             return beat % 2 == 0 ? .workLeft : .workRight
@@ -68,6 +69,14 @@ struct DeskView: View {
                 .font(.caption2.weight(.semibold))
                 .lineLimit(1)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(accessibilityText)
+        .accessibilityAddTraits(coworker == nil ? [] : .isButton)
+    }
+
+    private var accessibilityText: String {
+        guard let c = coworker else { return L.t("Empty desk", "空工位") }
+        return L.t("\(c.name), \(c.job), level \(store.level(of: c))", "\(c.name)，\(c.job)，等級 \(store.level(of: c))")
     }
 }
 

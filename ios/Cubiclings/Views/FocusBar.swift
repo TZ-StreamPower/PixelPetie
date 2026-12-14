@@ -34,6 +34,11 @@ struct FocusBar: View {
                         .tint(Theme.ink)
                 }
             } else {
+                if store.celebrating {
+                    Text(L.t("Full shift! +10% attendance bonus 🎉", "整輪完成！全勤獎 +10% 🎉"))
+                        .font(.callout.weight(.bold))
+                        .foregroundStyle(Theme.accent)
+                }
                 if let earned = store.lastSession {
                     Text(L.t("Session done: +🪙 \(L.coins(earned))", "本輪結束：+🪙 \(L.coins(earned))"))
                         .font(.callout.monospaced())

@@ -82,6 +82,8 @@ final class OfficeStore: ObservableObject {
     @Published var lastSession: Double?
     @Published private(set) var tutorial: TutorialStep = .welcome
     @Published var showingPayslip = false
+    /// True for a few seconds after a shift runs to the end (full-attendance bonus).
+    @Published private(set) var celebrating = false
     /// Live Activity, notifications and widgets; nil in tests and the demo office.
     weak var hooks: OfficeStoreHooks?
 
@@ -190,6 +192,7 @@ final class OfficeStore: ObservableObject {
             lastSession = max(coinsBefore, ppo_session_coins(office))
             save()
             hooks?.focusChanged(self)
+            celebrate()
         }
         syncTutorial()
         dirtyTicks += 1
@@ -201,6 +204,15 @@ final class OfficeStore: ObservableObject {
     }
 
     private func changed() { revision &+= 1 }
+
+    private func celebrate() {
+        celebrating = true
+        Sound.play(.coins)
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(4))
+            self?.celebrating = false
+        }
+    }
 
     // MARK: - Tutorial
 

@@ -53,13 +53,18 @@ final class Purchases: ObservableObject {
         products = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
     }
 
-    /// Reads what the Apple ID owns (works offline from StoreKit's cache) into the save.
-    func refreshEntitlements() async {
+    /// Product ids this Apple ID currently owns: verified and not refunded. Tests replace it.
+    var ownedProducts: () async -> Set<String> = {
         var owned = Set<String>()
         for await result in Transaction.currentEntitlements {
             if case .verified(let t) = result, t.revocationDate == nil { owned.insert(t.productID) }
         }
-        store?.setEntitlements(Self.bits(for: owned))
+        return owned
+    }
+
+    /// Reads what the Apple ID owns (works offline from StoreKit's cache) into the save.
+    func refreshEntitlements() async {
+        store?.setEntitlements(Self.bits(for: await ownedProducts()))
     }
 
     func buy(_ id: String) async {

@@ -4,6 +4,11 @@ import XCTest
 
 /// PRD 4.9 acceptance against Xcode's local StoreKit environment (Cubiclings.storekit):
 /// buy, survive a restart, restore on "another device", refund takes it back.
+///
+/// Run these from Xcode (scheme "CubiclingsStoreKit", ⌘U). They are not in CI: on the iOS 26.5
+/// simulator, `xcodebuild test` doesn't hand the .storekit file to storekitd, so products come back
+/// empty (Apple FB22237318, developer.apple.com/forums/thread/826971). CI covers the entitlement
+/// logic with a fake transaction source in EntitlementTests instead.
 @MainActor
 final class PurchasesTests: XCTestCase {
     private var session: SKTestSession!

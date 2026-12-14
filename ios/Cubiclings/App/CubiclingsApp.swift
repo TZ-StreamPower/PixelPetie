@@ -43,6 +43,8 @@ struct CubiclingsApp: App {
                 }
             }
             .id(language)  // rebuild every string when the language setting changes
+            // Pixel layouts stay legible up to accessibility sizes; beyond that they'd overflow.
+            .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             .environmentObject(store)
             .environmentObject(purchases)
             .onAppear {
