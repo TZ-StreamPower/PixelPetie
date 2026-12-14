@@ -27,8 +27,11 @@ final class Purchases: ObservableObject {
         return bits
     }
 
+    /// Points purchases at an office without listening for updates (tests call this directly).
+    func use(_ store: OfficeStore) { self.store = store }
+
     func attach(_ store: OfficeStore) {
-        self.store = store
+        use(store)
         updates?.cancel()
         updates = Task { [weak self] in
             for await result in Transaction.updates {

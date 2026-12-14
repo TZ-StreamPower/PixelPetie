@@ -51,6 +51,7 @@ struct HeaderView: View {
                         Image(systemName: "doc.text.fill").font(.body)
                     }
                     .accessibilityLabel(L.t("Today's payslip", "今日工資條"))
+                    .accessibilityIdentifier("openPayslip")
                 }
                 Button { showingSettings = true } label: {
                     Image(systemName: "gearshape.fill").font(.body)

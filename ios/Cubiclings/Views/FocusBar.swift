@@ -13,11 +13,13 @@ struct FocusBar: View {
                 HStack {
                     VStack(alignment: .leading) {
                         Text(L.clock(store.focusRemaining)).font(Theme.pixelFont(32))
+                            .accessibilityIdentifier("focusTimer")
                         Text(L.t("This session 🪙 \(L.coins(store.sessionCoins))", "本輪 🪙 \(L.coins(store.sessionCoins))"))
                             .font(.caption.monospaced())
                     }
                     Spacer()
                     Button(store.paused ? L.t("Resume", "繼續") : L.t("Pause", "暫停")) { store.togglePause() }
+                        .accessibilityIdentifier("pause")
                         .buttonStyle(.bordered)
                     Button {
                         store.endFocus()
@@ -27,6 +29,7 @@ struct FocusBar: View {
                         // The screen sets ink as its foreground; force white or the label vanishes on the ink tint.
                         Text(L.t("Clock out", "下班")).foregroundStyle(.white)
                     }
+                    .accessibilityIdentifier("clockOut")
                         .buttonStyle(.borderedProminent)
                         .tint(Theme.ink)
                 }
@@ -51,6 +54,7 @@ struct FocusBar: View {
                 .buttonStyle(.borderedProminent)
                 .tint(Theme.accent)
                 .controlSize(.large)
+                .accessibilityIdentifier("clockIn")
             }
         }
         .padding(16)

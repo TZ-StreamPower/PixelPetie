@@ -7,6 +7,16 @@ struct CubiclingsApp: App {
         if args.contains("-demo") || args.contains("-widgets") {
             return OfficeStore.demo(focusing: args.contains("-focus") || args.contains("-widgets"))
         }
+        #if DEBUG
+        // UI tests: `-reset` starts a brand-new office; `-timeShift N` moves the clock N seconds ahead.
+        if args.contains("-reset") {
+            try? FileManager.default.removeItem(at: OfficeStore.defaultSaveURL)
+            for key in ["tutorialStep", "focusMinutes", "remindersOn"] { UserDefaults.standard.removeObject(forKey: key) }
+        }
+        if let i = args.firstIndex(of: "-timeShift"), i + 1 < args.count, let shift = TimeInterval(args[i + 1]) {
+            return OfficeStore(clock: { Date().addingTimeInterval(shift) })
+        }
+        #endif
         return OfficeStore()
     }()
     @StateObject private var purchases = Purchases()

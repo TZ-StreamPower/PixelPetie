@@ -202,6 +202,7 @@ struct PayslipSheet: View {
             .padding(16)
             .background(Theme.paper.ignoresSafeArea())
             .foregroundStyle(Theme.ink)
+            .accessibilityIdentifier("payslipSheet")
             .navigationTitle(L.t("Today's payslip", "今日工資條"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

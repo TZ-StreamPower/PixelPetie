@@ -101,20 +101,36 @@ targets:
     platform: iOS
     sources:
       - path: CubiclingsTests
+      - path: Cubiclings/Cubiclings.storekit
+        buildPhase: resources
     dependencies:
       - target: Cubiclings
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
         PRODUCT_BUNDLE_IDENTIFIER: com.pixelpetie.cubiclings.tests
+  CubiclingsUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: CubiclingsUITests
+    dependencies:
+      - target: Cubiclings
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.pixelpetie.cubiclings.uitests
+        TEST_TARGET_NAME: Cubiclings
 schemes:
   Cubiclings:
     build:
       targets:
         Cubiclings: all
         CubiclingsTests: [test]
+        CubiclingsUITests: [test]
     run:
       storeKitConfiguration: Cubiclings/Cubiclings.storekit
     test:
       targets:
         - CubiclingsTests
+        - CubiclingsUITests
