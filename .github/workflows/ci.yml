@@ -173,7 +173,8 @@ jobs:
           xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
           xcrun simctl install "$UDID" dd/Build/Products/Debug-iphonesimulator/Cubiclings.app
           mkdir -p store
-          shoot() { xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings "$@"; sleep 6; }
+          shoot() { xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings "$@"; sleep 10; }
+          shoot -demo  # warm-up: the first launch after install can take longer than one sleep
           for lang in en zh-Hant; do
             for page in 1 2 3 4 5; do
               shoot -store $page -hour 10 -AppleLanguages "($lang)"
