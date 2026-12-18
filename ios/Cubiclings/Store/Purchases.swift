@@ -8,7 +8,9 @@ final class Purchases: ObservableObject {
     enum ID {
         static let fullGame = "com.pixelpetie.cubiclings.full"
         static let supporter = "com.pixelpetie.cubiclings.supporter"
-        static let all = [fullGame, supporter]
+        /// Coworker pack 1, "Pantry Pals" (v1.1).
+        static let pantryPack = "com.pixelpetie.cubiclings.pack1"
+        static let all = [fullGame, supporter, pantryPack]
     }
 
     @Published private(set) var products: [String: Product] = [:]
@@ -27,6 +29,7 @@ final class Purchases: ObservableObject {
         var bits: UInt8 = 0
         if owned.contains(ID.fullGame) { bits |= UInt8(PPO_ENT_FULL_GAME) }
         if owned.contains(ID.supporter) { bits |= UInt8(PPO_ENT_SUPPORTER) }
+        if owned.contains(ID.pantryPack) { bits |= UInt8(PPO_ENT_PACK1) }
         return bits
     }
 
@@ -99,7 +102,7 @@ final class Purchases: ObservableObject {
         defer { busy = false }
         try? await syncWithAppStore()
         await refreshEntitlements()
-        message = store?.fullGame == true || store?.supporter == true
+        message = store?.fullGame == true || store?.supporter == true || store?.pantryPack == true
             ? L.t("Purchases restored.", "已恢復購買。")
             : L.t("No purchases found for this Apple ID.", "這個 Apple ID 沒有購買紀錄。")
     }

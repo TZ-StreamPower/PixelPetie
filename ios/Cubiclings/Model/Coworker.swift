@@ -37,7 +37,7 @@ extension WorkStyle {
 }
 
 
-/// One of the 18 coworkers (index = species in the shared core).
+/// One of the coworkers: 18 base (index = species in the shared core), then pack coworkers.
 struct Coworker: Hashable, Identifiable {
     let index: UInt8
 
@@ -55,6 +55,9 @@ struct Coworker: Hashable, Identifiable {
     var rarity: Rarity { Rarity(rawValue: Int(info.rarity)) ?? .n }
     var style: WorkStyle { WorkStyle(rawValue: Int(info.style)) ?? .balanced }
     var isFree: Bool { info.is_free != 0 }
+    /// 0 = base game, 1 = the Pantry Pals pack.
+    var pack: Int { Int(info.pack) }
+    var inPack: Bool { pack != 0 }
 
     var name: String {
         let names = Coworker.names[key] ?? (key, key)
@@ -81,6 +84,9 @@ struct Coworker: Hashable, Identifiable {
         "silly_bean": ("Silly Bean", "憨憨豆"),
         "panda": ("Panda", "熊貓"),
         "capybara": ("Capybara", "水豚"),
+        "barista": ("Bean Barista", "咖啡豆"),
+        "friday_cat": ("Friday Cat", "週五貓"),
+        "onsen_capybara": ("Onsen Capy", "溫泉水豚"),
     ]
 
     /// One-line self-introduction (PRD 4.2), shown in the roster and on the coworker card.
@@ -108,6 +114,9 @@ struct Coworker: Hashable, Identifiable {
         "silly_bean": ("The Boss. Let's circle back on that, synergistically.", "老闆。這件事我們再對齊一下，形成閉環。"),
         "panda": ("Team lead. My calendar is 90% meetings about meetings.", "主管。我的行事曆九成是開會討論怎麼開會。"),
         "capybara": ("HR. Everyone gets along with me. It's my whole job.", "人資。大家都跟我處得來，這就是我的工作。"),
+        "barista": ("Runs the pantry espresso machine. Knows everyone's order and every secret.", "掌管茶水間咖啡機。記得每個人的點單，也知道每個八卦。"),
+        "friday_cat": ("Plans the team outings. Mostly plans for Friday.", "負責規劃團康活動，主要是規劃週五。"),
+        "onsen_capybara": ("Wellness coach. Prescribes hot baths and long breaks.", "健康顧問。處方是泡溫泉和長長的休息。"),
     ]
 
     /// What they say on their first day (shown under the job market after a hire).
@@ -141,6 +150,9 @@ struct Coworker: Hashable, Identifiable {
         "silly_bean": ("Great team. Let's ideate some value-adds.", "好團隊。我們來發想一些增值點。"),
         "panda": ("Let's set up a quick sync to plan our syncs.", "我們先開個短會，規劃一下之後的會。"),
         "capybara": ("Everyone's welcome here. Snacks are on Fridays.", "這裡歡迎每個人。週五有零食。"),
+        "barista": ("Oat flat white, right? I remembered.", "燕麥拿鐵對吧？我記得。"),
+        "friday_cat": ("Is it Friday yet? I brought balloons just in case.", "今天是週五嗎？我先帶了氣球以防萬一。"),
+        "onsen_capybara": ("Shoulders down. Deep breath. Now, about your posture.", "肩膀放鬆，深呼吸。來談談你的坐姿。"),
     ]
 
     static let boasts: [String: (String, String)] = [
@@ -162,6 +174,9 @@ struct Coworker: Hashable, Identifiable {
         "silly_bean": ("The Boss thanks everyone for their synergy. Bonus pending.", "老闆感謝大家的綜效，獎金待定。"),
         "panda": ("Panda held one meeting that could have been an email. Progress.", "熊貓只開了一場本來可以寄信就好的會，進步了。"),
         "capybara": ("Capybara kept everyone calm. Even the printer.", "水豚讓大家都很平靜，連印表機都是。"),
+        "barista": ("Bean Barista pulled 64 shots. The office ran on them.", "咖啡豆拉了 64 杯濃縮，整間公司都靠它運轉。"),
+        "friday_cat": ("Friday Cat booked karaoke for a Tuesday. Bold.", "週五貓把 KTV 訂在週二，很有勇氣。"),
+        "onsen_capybara": ("Onsen Capy got three people to stand up and stretch. A record.", "溫泉水豚讓三個人站起來伸展了，新紀錄。"),
     ]
 
     static let all: [Coworker] = (0..<UInt8(PPO_COWORKERS)).compactMap { Coworker(index: $0) }
@@ -208,6 +223,9 @@ extension Coworker {
         "silly_bean": SignatureMove(frames: [.smug, .laugh, .smug, .celebrate], nameEn: "Synergy speech", nameZhHant: "綜效演講"),
         "panda": SignatureMove(frames: [.speechless, .dizzy, .speechless, .sleepy], nameEn: "Back-to-back meetings", nameZhHant: "連環會議"),
         "capybara": SignatureMove(frames: [.smug, .sleepy, .smug, .love], nameEn: "Total calm", nameZhHant: "情緒穩定"),
+        "barista": SignatureMove(frames: [.workLeft, .workRight, .happy, .wink], nameEn: "Latte art", nameZhHant: "拉花"),
+        "friday_cat": SignatureMove(frames: [.starry, .celebrate, .laugh, .celebrate], nameEn: "It's Friday!", nameZhHant: "週五啦！"),
+        "onsen_capybara": SignatureMove(frames: [.sleepy, .love, .sleepy, .happy], nameEn: "Hot spring break", nameZhHant: "泡湯時間"),
     ]
 }
 

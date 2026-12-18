@@ -13,7 +13,8 @@
 namespace pixelpetie {
 namespace office {
 
-constexpr int kCoworkerCount = 18;   // one per species (sprites::SpeciesId order)
+constexpr int kCoworkerCount = 21;   // 18 base (one per species, sprites::SpeciesId order) + packs
+constexpr int kBaseCoworkerCount = 18;
 constexpr int kCompanyCount = 5;
 constexpr int kMaxDesks = 12;
 constexpr uint8_t kNone = 0xFF;      // empty desk / no coworker
@@ -28,7 +29,8 @@ struct CoworkerDef {
   const char* jobZhHant;
   WorkStyle style;
   Rarity rarity;
-  bool free;  // available without the full-game unlock
+  bool free;     // available without the full-game unlock
+  uint8_t pack;  // 0 = base game; otherwise needs that coworker pack (Entitlement kPack1 for 1)
 };
 
 struct CompanyDef {
@@ -49,7 +51,10 @@ extern const CompanyDef kCompanies[kCompanyCount];
 enum : uint8_t { kMochi = 0, kOfficeCat = 11, kLazyBear = 12 };
 
 // Store entitlements, set by the platform after it verifies a purchase.
-enum Entitlement : uint8_t { kFullGame = 1u << 0, kSupporter = 1u << 1 };
+enum Entitlement : uint8_t { kFullGame = 1u << 0, kSupporter = 1u << 1, kPack1 = 1u << 2 };
+
+// Entitlement bit that unlocks a coworker pack (pack 1 = "Pantry Pals").
+constexpr uint8_t packEntitlement(uint8_t pack) { return pack == 1 ? kPack1 : 0; }
 
 // All balancing numbers. Tests and tools/office_sim.cpp read from here.
 struct Economy {
@@ -149,6 +154,8 @@ class Office {
   void setUtcOffset(int32_t sec) { s_.utcOffsetSec = sec; }
   void setEntitlements(uint8_t bits) { s_.entitlements = bits; }
   bool fullGame() const { return (s_.entitlements & kFullGame) != 0; }
+  // Whether this coworker can be hired with the current entitlements.
+  bool available(uint8_t coworker) const;
 
   // Call on launch, on resume and every few seconds while visible. Pays idle
   // income (capped), credits focus minutes, and rolls the day/month.
@@ -193,7 +200,6 @@ class Office {
   void pay(uint64_t perCoworker[kCoworkerCount]);
   void creditFocus(Now now);
   uint32_t focusElapsedSec(Now now) const;
-  bool available(uint8_t coworker) const;
 
   Economy econ_;
   OfficeState s_;

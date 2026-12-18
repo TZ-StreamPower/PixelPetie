@@ -64,7 +64,10 @@ struct RosterCard: View {
     let coworker: Coworker
 
     private var whereToFind: String {
-        if !coworker.isFree && !store.fullGame {
+        if coworker.inPack && !store.available(coworker) {
+            return L.t("Comes with the Pantry Pals coworker pack.", "購買「茶水間夥伴」同事包後加入。")
+        }
+        if !coworker.isFree && !coworker.inPack && !store.fullGame {
             return L.t("Walks past the job market in the full game.", "完整版的人才市場才會出現。")
         }
         if coworker.rarity == .ssr {

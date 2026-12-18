@@ -25,6 +25,9 @@ App Store Connect 里直接复制。字数上限是 Apple 的规定（名称、�
 |---|---|---|---|
 | `com.pixelpetie.cubiclings.full` | 非消耗型 | 4.99 美元档 | Full Game |
 | `com.pixelpetie.cubiclings.supporter` | 非消耗型 | 2.99 美元档 | Supporter Pack |
+| `com.pixelpetie.cubiclings.pack1` | 非消耗型 | 1.99 美元档 | Coworker Pack 1: Pantry Pals（v1.1，可与首发一起提交，也可之后再加） |
+
+Pantry Pals 显示名称：英 Pantry Pals / 繁中 茶水間夥伴；描述：Three new coworkers from the pantry: Bean Barista, Friday Cat and Onsen Capy. / 三位茶水間新同事：咖啡豆、週五貓、溫泉水豚。不需要完整版也能用。
 
 每个商品需要：显示名称和描述（英 / 繁中，与 `ios/Cubiclings/Cubiclings.storekit` 一致）、一张审核截图（用解锁页截图）。
 
