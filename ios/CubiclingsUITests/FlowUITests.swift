@@ -9,7 +9,7 @@ final class FlowUITests: XCTestCase {
 
     private func launch(_ extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + extra
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-morning"] + extra
         app.launch()
         return app
     }
@@ -90,7 +90,7 @@ final class FlowUITests: XCTestCase {
         XCTAssertTrue(order.waitForExistence(timeout: 5))
         order.tap()
         XCTAssertTrue(app.staticTexts["Closed today"].waitForExistence(timeout: 5))
-        app.buttons["Done"].tap()
+        app.navigationBars.buttons["Done"].tap()  // not the keyboard's Done key
         let payslip = app.buttons["openPayslip"]
         XCTAssertTrue(payslip.waitForExistence(timeout: 5))
         payslip.tap()
