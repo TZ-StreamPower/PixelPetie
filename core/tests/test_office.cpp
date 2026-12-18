@@ -282,6 +282,44 @@ static void test_save_roundtrip() {
   CHECK(encodeOffice(o.state(), buf, 16) == 0);
 }
 
+static void test_work_orders() {
+  Office o;
+  o.setUtcOffset(0);
+  o.start(at(T0), 21);
+  // Petie alone: 1 coin/min, so an order pays 5 coins.
+  CHECK(o.orderBonusMilli() == 5 * 1000);
+  CHECK(o.ordersLeftToday(at(T0)) == 3);
+  CHECK(o.completeOrder(at(T0)) == 5000);
+  CHECK(o.state().walletMilli == 5000 && o.state().todayMilli == 5000);
+  CHECK(o.state().earnedMilli[kMochi] == 0);  // the team's bonus, not Petie's
+  o.hire(at(T0));                              // Office Cat (free tutorial hire): +1.5/min
+  CHECK(o.orderBonusMilli() == 5 * 2500);
+  CHECK(o.completeOrder(at(T0 + 10)) == 12500);
+  // Works while focusing, without disturbing the session.
+  CHECK(o.startFocus(at(T0 + 20), 25));
+  CHECK(o.completeOrder(at(T0 + 80)) == 12500);
+  CHECK(o.focusing() && o.sessionMilli() == 2500);
+  // The fourth order of the day pays nothing.
+  CHECK(o.ordersLeftToday(at(T0 + 90)) == 0);
+  CHECK(o.completeOrder(at(T0 + 90)) == 0);
+  o.endFocus(at(T0 + 20 + 25 * 60));
+  CHECK(o.payslip().orders == 3);
+  // Next local day: three more.
+  CHECK(o.ordersLeftToday(at(T0 + 86400)) == 3);
+  CHECK(o.completeOrder(at(T0 + 86400)) > 0);
+  CHECK(o.payslip().orders == 1);
+  // Kept in the save.
+  char buf[kOfficeSaveSize];
+  CHECK(encodeOffice(o.state(), buf, sizeof(buf)) > 0);
+  OfficeState s;
+  CHECK(decodeOffice(buf, s) && s.todayOrders == 1);
+  // An empty office still pays one N minute per order, times the company.
+  Office e;
+  e.start(at(T0), 1);
+  e.dismiss(0);
+  CHECK(e.focusRateMilli() == 0 && e.orderBonusMilli() == 5 * 1000);
+}
+
 static int SpeciesIndexOfBean() { return static_cast<int>(sprites::SpeciesId::SillyBean); }
 
 static void test_coworker_pack() {
@@ -379,6 +417,10 @@ static void test_c_api() {
   ppo_office* o2 = ppo_create();
   CHECK(ppo_load(o2, buf));
   CHECK(ppo_wallet(o2) == 27.5);
+  CHECK(ppo_orders_per_day(o2) == 3 && ppo_orders_left_today(o2, T0 + 700) == 3);
+  CHECK(ppo_order_bonus(o2) == 12.5);
+  CHECK(ppo_complete_order(o2, T0 + 700) == 12.5);
+  CHECK(ppo_get_payslip(o2).orders == 1);
   CHECK(std::strcmp(ppo_coworker(kLazyBear).id, "lazy_bear") == 0);
   CHECK(ppo_company_info_at(4).desks == 12);
   static uint8_t px[32 * 32 * 4];
@@ -402,6 +444,7 @@ int main() {
   test_job_hop();
   test_payslip_and_calendar();
   test_save_roundtrip();
+  test_work_orders();
   test_coworker_pack();
   test_coworker_pack2();
   test_c_api();
