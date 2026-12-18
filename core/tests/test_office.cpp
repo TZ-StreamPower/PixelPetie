@@ -302,7 +302,7 @@ static void test_coworker_pack() {
     o.setEntitlements(owned ? (kFullGame | kPack1) : kFullGame);
     for (uint32_t slot = 1; slot < 3000; ++slot) {
       Candidate k = o.candidate(at(T0 + slot * 90));
-      if (k.coworker == kNone || kCoworkers[k.coworker].pack == 0) continue;
+      if (k.coworker == kNone || kCoworkers[k.coworker].pack != 1) continue;
       CHECK(k.locked == !owned);
       (owned ? seen : teased) += 1;
     }
@@ -318,6 +318,48 @@ static void test_coworker_pack() {
   ppo_render_coworker(static_cast<uint8_t>(SpeciesIndexOfBean()), 0, 1, 0, b);
   CHECK(std::memcmp(a, b, sizeof a) != 0);
   CHECK(ppo_coworker(barista).pack == 1 && ppo_coworker(kMochi).pack == 0);
+}
+
+static void test_coworker_pack2() {
+  Office o;
+  o.start(at(T0), 5);
+  const uint8_t nomad = kBaseCoworkerCount + 3;
+  CHECK(std::strcmp(kCoworkers[nomad].id, "nomad_husky") == 0);
+  for (int i = kBaseCoworkerCount; i < kCoworkerCount; ++i)
+    CHECK(kCoworkers[i].pack == (i < kBaseCoworkerCount + 3 ? 1 : 2));
+  CHECK(packEntitlement(1) == kPack1 && packEntitlement(2) == kPack2 && packEntitlement(3) == 0);
+  // Each pack unlocks only its own coworkers, with or without the full game.
+  o.setEntitlements(kPack1);
+  CHECK(o.available(kBaseCoworkerCount) && !o.available(nomad));
+  o.setEntitlements(kPack2);
+  CHECK(o.available(nomad) && o.available(kCoworkerCount - 1) && !o.available(kBaseCoworkerCount));
+  o.setEntitlements(kFullGame | kPack1);
+  CHECK(!o.available(nomad));
+  CHECK(o.hire(at(T0)) == HireResult::Hired);  // use up the tutorial hire
+  // Owning pack 1 does not make pack 2 show up as hireable.
+  o.setEntitlements(kFullGame | kPack1);
+  int pack2Seen = 0;
+  for (uint32_t slot = 1; slot < 3000; ++slot) {
+    Candidate k = o.candidate(at(T0 + slot * 90));
+    if (k.coworker == kNone || kCoworkers[k.coworker].pack != 2) continue;
+    CHECK(k.locked);
+    ++pack2Seen;
+  }
+  CHECK(pack2Seen > 0);
+  // A save from the Pantry Pals era (21-entry arrays) still loads; Remote Crew starts unmet.
+  OfficeState s;
+  CHECK(decodeOffice("level=1,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,3,0,0\nentitlements=5\n", s));
+  CHECK(s.level[kBaseCoworkerCount] == 3 && s.level[nomad] == 0 && s.entitlements == (kFullGame | kPack1));
+  // Each Remote Crew coworker looks different from its base species.
+  static uint8_t a[16 * 16 * 4], b[16 * 16 * 4];
+  const int species[3] = {static_cast<int>(sprites::SpeciesId::Dog), static_cast<int>(sprites::SpeciesId::Ghost),
+                          static_cast<int>(sprites::SpeciesId::LazyBear)};
+  for (int i = 0; i < 3; ++i) {
+    ppo_render_coworker(static_cast<uint8_t>(nomad + i), 0, 1, 0, a);
+    ppo_render_coworker(static_cast<uint8_t>(species[i]), 0, 1, 0, b);
+    CHECK(std::memcmp(a, b, sizeof a) != 0);
+    CHECK(ppo_coworker(static_cast<uint8_t>(nomad + i)).pack == 2);
+  }
 }
 
 static void test_c_api() {
@@ -361,6 +403,7 @@ int main() {
   test_payslip_and_calendar();
   test_save_roundtrip();
   test_coworker_pack();
+  test_coworker_pack2();
   test_c_api();
   if (g_failures == 0) std::printf("all office tests passed\n");
   return g_failures == 0 ? 0 : 1;

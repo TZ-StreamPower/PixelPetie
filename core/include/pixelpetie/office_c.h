@@ -12,8 +12,8 @@ extern "C" {
 
 typedef struct ppo_office ppo_office;
 
-enum { PPO_NONE = 0xFF, PPO_COWORKERS = 21, PPO_COMPANIES = 5, PPO_MAX_DESKS = 12 };
-enum { PPO_ENT_FULL_GAME = 1, PPO_ENT_SUPPORTER = 2, PPO_ENT_PACK1 = 4 };
+enum { PPO_NONE = 0xFF, PPO_COWORKERS = 24, PPO_COMPANIES = 5, PPO_MAX_DESKS = 12 };
+enum { PPO_ENT_FULL_GAME = 1, PPO_ENT_SUPPORTER = 2, PPO_ENT_PACK1 = 4, PPO_ENT_PACK2 = 8 };
 
 /* office::HireResult */
 enum { PPO_HIRED, PPO_LEVELED_UP, PPO_REHIRED, PPO_GONE, PPO_LOCKED, PPO_NO_DESK, PPO_TOO_POOR, PPO_MAX_LEVEL };
@@ -35,7 +35,7 @@ typedef struct {
   uint8_t style;  /* 0 grinder, 1 balanced, 2 slacker */
   uint8_t rarity; /* 0 N, 1 R, 2 SR, 3 SSR */
   uint8_t is_free;
-  uint8_t pack;  /* 0 = base game, 1 = Pantry Pals pack (PPO_ENT_PACK1) */
+  uint8_t pack;  /* 0 = base game, 1 = Pantry Pals (PPO_ENT_PACK1), 2 = Remote Crew (PPO_ENT_PACK2) */
 } ppo_coworker_info;
 
 typedef struct {

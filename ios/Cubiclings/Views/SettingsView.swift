@@ -60,6 +60,9 @@ struct SettingsView: View {
                     Button(store.pantryPack ? L.t("Pantry Pals pack ✓", "茶水間同事包 ✓") : L.t("Coworker pack: Pantry Pals", "同事包：茶水間夥伴")) {
                         showingUnlock = true
                     }
+                    Button(store.remoteCrewPack ? L.t("Remote Crew pack ✓", "遠端小組同事包 ✓") : L.t("Coworker pack: Remote Crew", "同事包：遠端小組")) {
+                        showingUnlock = true
+                    }
                     Button(L.t("Restore purchases", "恢復購買")) { Task { await purchases.restore() } }
                     if let message = purchases.message { Text(message).font(.footnote) }
                     if store.supporter {
