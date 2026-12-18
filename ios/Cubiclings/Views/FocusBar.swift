@@ -14,11 +14,11 @@ struct FocusBar: View {
                     VStack(alignment: .leading) {
                         Text(L.clock(store.focusRemaining)).font(Theme.pixelFont(32))
                             .accessibilityIdentifier("focusTimer")
-                        Text(L.t("This session 🪙 \(L.coins(store.sessionCoins))", "本輪 🪙 \(L.coins(store.sessionCoins))"))
+                        Text(L.t("This session 🪙 \(L.coins(store.sessionCoins))"))
                             .font(.caption.monospaced())
                     }
                     Spacer()
-                    Button(store.paused ? L.t("Resume", "繼續") : L.t("Pause", "暫停")) { store.togglePause() }
+                    Button(store.paused ? L.t("Resume") : L.t("Pause")) { store.togglePause() }
                         .accessibilityIdentifier("pause")
                         .buttonStyle(.bordered)
                     Button {
@@ -27,7 +27,7 @@ struct FocusBar: View {
                         if store.tutorial == .done { store.showingPayslip = true }
                     } label: {
                         // The screen sets ink as its foreground; force white or the label vanishes on the ink tint.
-                        Text(L.t("Clock out", "下班")).foregroundStyle(.white)
+                        Text(L.t("Clock out")).foregroundStyle(.white)
                     }
                     .accessibilityIdentifier("clockOut")
                         .buttonStyle(.borderedProminent)
@@ -35,17 +35,17 @@ struct FocusBar: View {
                 }
             } else {
                 if store.celebrating {
-                    Text(L.t("Full shift! +10% attendance bonus 🎉", "整輪完成！全勤獎 +10% 🎉"))
+                    Text(L.t("Full shift! +\(L.percent(10)) attendance bonus 🎉"))
                         .font(.callout.weight(.bold))
                         .foregroundStyle(Theme.accent)
                 }
                 if let earned = store.lastSession {
-                    Text(L.t("Session done: +🪙 \(L.coins(earned))", "本輪結束：+🪙 \(L.coins(earned))"))
+                    Text(L.t("Session done: +🪙 \(L.coins(earned))"))
                         .font(.callout.monospaced())
                 }
                 if store.tutorial != .welcome {
-                    Picker(L.t("Minutes", "分鐘"), selection: $minutes) {
-                        ForEach(choices, id: \.self) { Text(L.t("\($0) min", "\($0) 分")).tag($0) }
+                    Picker(L.t("Minutes"), selection: $minutes) {
+                        ForEach(choices, id: \.self) { Text(L.t("\($0) min")).tag($0) }
                     }
                     .pickerStyle(.segmented)
                 }
@@ -53,7 +53,7 @@ struct FocusBar: View {
                     if store.tutorial == .welcome { store.startTrialShift() } else { store.startFocus(minutes: minutes) }
                     Sound.play(.clockIn)
                 } label: {
-                    Text(store.tutorial == .welcome ? L.t("Clock in · 1 min", "上班 · 1 分鐘") : L.t("Clock in", "上班"))
+                    Text(store.tutorial == .welcome ? L.t("Clock in · 1 min") : L.t("Clock in"))
                         .font(Theme.pixelFont(20)).frame(maxWidth: .infinity)
                 }
                 .buttonStyle(.borderedProminent)

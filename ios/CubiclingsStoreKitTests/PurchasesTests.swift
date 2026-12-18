@@ -86,6 +86,6 @@ final class PurchasesTests: XCTestCase {
         await purchases.restore()
         XCTAssertFalse(store.fullGame)
         XCTAssertEqual(store.hopStatus, .locked)
-        XCTAssertEqual(purchases.message, L.t("No purchases found for this Apple ID.", "這個 Apple ID 沒有購買紀錄。"))
+        XCTAssertEqual(purchases.message, L.t("No purchases found for this Apple ID."))
     }
 }

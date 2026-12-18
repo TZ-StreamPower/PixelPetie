@@ -75,7 +75,7 @@ final class Purchases: ObservableObject {
 
     func buy(_ id: String) async {
         guard let product = products[id] else {
-            message = L.t("The App Store isn't reachable right now.", "暫時連不上 App Store。")
+            message = L.t("The App Store isn't reachable right now.")
             return
         }
         busy = true
@@ -85,18 +85,18 @@ final class Purchases: ObservableObject {
             case .success(.verified(let transaction)):
                 await transaction.finish()
                 await refreshEntitlements()
-                message = L.t("Thank you! Unlocked.", "謝謝支持！已解鎖。")
+                message = L.t("Thank you! Unlocked.")
             case .success(.unverified):
-                message = L.t("Apple couldn't verify that purchase.", "Apple 無法驗證這筆購買。")
+                message = L.t("Apple couldn't verify that purchase.")
             case .pending:
-                message = L.t("Waiting for approval.", "等待批准中。")
+                message = L.t("Waiting for approval.")
             case .userCancelled:
                 break
             @unknown default:
                 break
             }
         } catch {
-            message = L.t("Purchase failed. Please try again.", "購買失敗，請再試一次。")
+            message = L.t("Purchase failed. Please try again.")
         }
     }
 
@@ -107,8 +107,8 @@ final class Purchases: ObservableObject {
         await refreshEntitlements()
         message = store?.fullGame == true || store?.supporter == true || store?.pantryPack == true
             || store?.remoteCrewPack == true
-            ? L.t("Purchases restored.", "已恢復購買。")
-            : L.t("No purchases found for this Apple ID.", "這個 Apple ID 沒有購買紀錄。")
+            ? L.t("Purchases restored.")
+            : L.t("No purchases found for this Apple ID.")
     }
 
     func price(_ id: String, fallback: String) -> String { products[id]?.displayPrice ?? fallback }

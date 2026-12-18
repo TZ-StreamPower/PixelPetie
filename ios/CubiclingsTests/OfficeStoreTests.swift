@@ -121,9 +121,10 @@ final class OfficeStoreTests: XCTestCase {
             XCTAssertFalse(Roasts.lines.filter { $0.when == when }.isEmpty, "no lines for \(when)")
         }
         for line in Roasts.lines {
-            XCTAssertFalse(line.en.isEmpty)
-            XCTAssertFalse(line.zh.isEmpty)
-            XCTAssertEqual(line.en.contains("{name}"), line.zh.contains("{name}"), line.en)
+            let en = L.t(line.text, language: "en"), zh = L.t(line.text, language: "zh-Hant")
+            XCTAssertFalse(en.isEmpty)
+            XCTAssertNotEqual(zh, en, "no zh-Hant translation for \(en)")
+            XCTAssertEqual(en.contains("{name}"), zh.contains("{name}"), en)
         }
         var utc = Calendar(identifier: .gregorian)
         utc.timeZone = TimeZone(identifier: "UTC")!
@@ -159,9 +160,12 @@ final class OfficeStoreTests: XCTestCase {
         XCTAssertEqual(Coworker.all.count, 24)
         for c in Coworker.all {
             XCTAssertNotNil(Coworker.names[c.key], c.key)
-            let intro = Coworker.intros[c.key]
-            XCTAssertFalse(intro?.0.isEmpty ?? true, c.key)
-            XCTAssertFalse(intro?.1.isEmpty ?? true, c.key)
+            for table in [Coworker.names, Coworker.intros, Coworker.hireLines, Coworker.boasts] {
+                guard let text = table[c.key] else { XCTFail(c.key); continue }
+                let en = L.t(text, language: "en")
+                XCTAssertFalse(en.isEmpty, c.key)
+                XCTAssertNotEqual(L.t(text, language: "zh-Hant"), en, "no zh-Hant translation for \(en)")
+            }
             XCTAssertNotNil(PixelSprite.image(c, frame: .idle), c.key)
             XCTAssertFalse(c.hireLine.isEmpty, c.key)
             XCTAssertFalse(c.boast.isEmpty, c.key)
@@ -175,10 +179,11 @@ final class OfficeStoreTests: XCTestCase {
         for c in Coworker.all {
             let move = c.signature
             XCTAssertGreaterThanOrEqual(move.frames.count, 3, c.key)
-            XCTAssertFalse(move.nameEn.isEmpty, c.key)
-            XCTAssertFalse(move.nameZhHant.isEmpty, c.key)
-            XCTAssertNotEqual(move.nameEn, "Friendly wave", "\(c.key) has no signature of its own")
-            names.insert(move.nameEn)
+            let en = L.t(move.name, language: "en")
+            XCTAssertFalse(en.isEmpty, c.key)
+            XCTAssertNotEqual(L.t(move.name, language: "zh-Hant"), en, c.key)
+            XCTAssertNotEqual(en, "Friendly wave", "\(c.key) has no signature of its own")
+            names.insert(en)
             for f in move.frames { XCTAssertNotNil(PixelSprite.image(c, frame: f), "\(c.key) \(f)") }
         }
         XCTAssertEqual(names.count, Coworker.all.count)
@@ -222,7 +227,7 @@ final class OfficeStoreTests: XCTestCase {
         for c in crew {
             XCTAssertNotNil(Coworker.hireLines[c.key], c.key)
             XCTAssertNotNil(Coworker.boasts[c.key], c.key)
-            XCTAssertNotEqual(c.signature.nameEn, "Friendly wave", c.key)
+            XCTAssertNotEqual(L.t(c.signature.name, language: "en"), "Friendly wave", c.key)
         }
     }
 }

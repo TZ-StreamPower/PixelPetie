@@ -26,9 +26,9 @@ enum PayslipStyle: String, CaseIterable, Identifiable {
     var supporterOnly: Bool { self != .classic }
     var label: String {
         switch self {
-        case .classic: return L.t("Classic", "經典")
-        case .midnight: return L.t("Midnight", "午夜")
-        case .sakura: return L.t("Sakura", "櫻花")
+        case .classic: return L.t("Classic")
+        case .midnight: return L.t("Midnight")
+        case .sakura: return L.t("Sakura")
         }
     }
     var paper: Color {
@@ -72,26 +72,26 @@ struct PayslipCard: View {
         let story = ratio == .story
         VStack(spacing: story ? 18 : 12) {
             HStack {
-                Text(L.t("PAYSLIP", "工資條")).font(.system(size: 22, weight: .black, design: .monospaced))
+                Text(L.t("PAYSLIP")).font(.system(size: 22, weight: .black, design: .monospaced))
                 Spacer()
                 Text(dateText).font(.system(size: 13, weight: .semibold, design: .monospaced))
             }
             dashed
             VStack(spacing: 4) {
-                Text(L.t("Today's pay", "今日工資")).font(.system(size: 13, design: .monospaced)).opacity(0.7)
+                Text(L.t("Today's pay")).font(.system(size: 13, design: .monospaced)).opacity(0.7)
                 Text("🪙 " + L.coins(data.earned))
                     .font(.system(size: story ? 46 : 40, weight: .black, design: .monospaced))
                     .foregroundStyle(style.accent)
                     .minimumScaleFactor(0.5).lineLimit(1)
             }
-            row(L.t("Focus", "專注工時"), L.t("\(data.focusMinutes) min", "\(data.focusMinutes) 分鐘"))
-            row(L.t("Shifts", "上班輪次"), "\(data.sessions)")
-            row(L.t("Company", "公司"), data.companyName)
+            row(L.t("Focus"), L.t("\(data.focusMinutes) min"))
+            row(L.t(LocalizedStringResource("Shifts (payslip)", defaultValue: "Shifts")), "\(data.sessions)")
+            row(L.t("Company"), data.companyName)
             dashed
             HStack(spacing: 12) {
                 SpriteView(coworker: data.best, frame: .celebrate, size: story ? 84 : 64)
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(L.t("Employee of the month", "本月最佳員工"))
+                    Text(L.t("Employee of the month"))
                         .font(.system(size: 12, weight: .semibold, design: .monospaced)).opacity(0.7)
                     Text(data.best.name).font(.system(size: 20, weight: .heavy))
                 }
@@ -112,9 +112,9 @@ struct PayslipCard: View {
             Spacer(minLength: 0)
             HStack(spacing: 6) {
                 if let petie = Coworker(index: 0) { SpriteView(coworker: petie, frame: .idle, size: 22) }
-                Text(L.t("Cubiclings", "卷王小崽")).font(.system(size: 13, weight: .heavy, design: .monospaced))
+                Text(L.t("Cubiclings")).font(.system(size: 13, weight: .heavy, design: .monospaced))
                 Spacer()
-                Text(L.t("lifetime 🪙 \(L.coins(data.lifetime))", "累計 🪙 \(L.coins(data.lifetime))"))
+                Text(L.t("lifetime 🪙 \(L.coins(data.lifetime))"))
                     .font(.system(size: 11, design: .monospaced)).opacity(0.7)
             }
         }
@@ -169,7 +169,7 @@ struct PayslipSheet: View {
                         .scaleEffect(scale)
                         .frame(width: geo.size.width, height: geo.size.height)
                 }
-                Picker(L.t("Size", "尺寸"), selection: $ratio) {
+                Picker(L.t("Size"), selection: $ratio) {
                     ForEach(PayslipRatio.allCases) { Text($0.label).tag($0) }
                 }
                 .pickerStyle(.segmented)
@@ -190,8 +190,8 @@ struct PayslipSheet: View {
                     }
                 }
                 if let image = render(data: data, style: usable) {
-                    ShareLink(item: image, preview: SharePreview(L.t("Payslip", "工資條"), image: image)) {
-                        Label(L.t("Share or save", "分享或儲存"), systemImage: "square.and.arrow.up")
+                    ShareLink(item: image, preview: SharePreview(L.t("Payslip"), image: image)) {
+                        Label(L.t("Share or save"), systemImage: "square.and.arrow.up")
                             .font(.headline).foregroundStyle(.white)
                             .frame(maxWidth: .infinity).padding(.vertical, 6)
                     }
@@ -203,10 +203,10 @@ struct PayslipSheet: View {
             .background(Theme.paper.ignoresSafeArea())
             .foregroundStyle(Theme.ink)
             .accessibilityIdentifier("payslipSheet")
-            .navigationTitle(L.t("Today's payslip", "今日工資條"))
+            .navigationTitle(L.t("Today's payslip"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button(L.t("Done", "完成")) { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button(L.t("Done")) { dismiss() } }
             }
             .sheet(isPresented: $showingUnlock) { UnlockView() }
         }

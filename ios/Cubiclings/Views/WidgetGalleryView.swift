@@ -10,7 +10,7 @@ struct WidgetGalleryView: View {
         let now = Date()
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                caption(L.t("Dynamic Island", "靈動島"))
+                caption(L.t("Dynamic Island"))
                 HStack(spacing: 8) {
                     if let c = Coworker(index: UInt8(clamping: store.activityAttributes().coworker)) {
                         SpriteView(coworker: c, frame: .workLeft, size: 22)
@@ -25,11 +25,11 @@ struct WidgetGalleryView: View {
                 .background(Capsule().fill(.black))
                 .frame(maxWidth: .infinity)
 
-                caption(L.t("Lock screen Live Activity", "鎖定畫面即時動態"))
+                caption(L.t("Lock screen Live Activity"))
                 FocusActivityView(attributes: store.activityAttributes(), state: store.activityState())
                     .background(RoundedRectangle(cornerRadius: 22).fill(Theme.paper))
 
-                caption(L.t("Home screen widgets", "主畫面小工具"))
+                caption(L.t("Home screen widgets"))
                 HStack(alignment: .top, spacing: 14) {
                     OfficeSmallView(snapshot: snapshot, date: now)
                         .padding(14)

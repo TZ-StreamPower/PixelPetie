@@ -1,0 +1,3460 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ coins" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 金幣"
+          }
+        }
+      }
+    },
+    "%@, %@, level %lld" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@，%@，等級 %lld"
+          }
+        }
+      }
+    },
+    "%@/min focused · %@/min away" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "專注 %@/分 · 離開 %@/分"
+          }
+        }
+      }
+    },
+    "%@/min while away" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "離開時 %@/分"
+          }
+        }
+      }
+    },
+    "%@/min while focused" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "專注中 %@/分"
+          }
+        }
+      }
+    },
+    "%lld coworkers who work from anywhere, each with work clothes and a signature move" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 位在哪都能上班的新同事，各有工作服和招牌動作"
+          }
+        }
+      }
+    },
+    "%lld min" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 分鐘"
+          }
+        }
+      }
+    },
+    "%lld new coworkers from the pantry, each with work clothes and a signature move" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 位茶水間新同事，各有工作服和招牌動作"
+          }
+        }
+      }
+    },
+    "%lld of %lld met" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已認識 %lld / %lld 位"
+          }
+        }
+      }
+    },
+    "18 coworkers, each with a work style" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "18 位同事，捲王、摸魚各有個性"
+          }
+        }
+      }
+    },
+    "3 a.m. shift" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "凌晨三點的班"
+          }
+        }
+      }
+    },
+    "A cameo appearance. The office was honoured." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "客串登場，辦公室深感榮幸。"
+          }
+        }
+      }
+    },
+    "A supporter badge on your crew" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同事們戴上「支持者工牌」"
+          }
+        }
+      }
+    },
+    "A thank-you in Settings, plus two payslip styles when payslips arrive" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定頁的感謝名單，以及工資條上線後的兩款專屬樣式"
+          }
+        }
+      }
+    },
+    "Accountant. I've already counted the coins in your pocket." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "會計。你口袋裡的零錢我已經算好了。"
+          }
+        }
+      }
+    },
+    "All %lld office regulars walk past the job market" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全部 %lld 位正職同事都會出現在人才市場"
+          }
+        }
+      }
+    },
+    "Already at the top level." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已經滿級了。"
+          }
+        }
+      }
+    },
+    "Already on your team: hiring again levels them up" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已是同事：再次雇用可升級"
+          }
+        }
+      }
+    },
+    "Another honest day's work. The coins agree." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "又是踏實的一天，金幣也同意。"
+          }
+        }
+      }
+    },
+    "Apple couldn't verify that purchase." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 無法驗證這筆購買。"
+          }
+        }
+      }
+    },
+    "Back-to-back meetings" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "連環會議"
+          }
+        }
+      }
+    },
+    "Balanced" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "穩定型"
+          }
+        }
+      }
+    },
+    "Bean Barista" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "咖啡豆"
+          }
+        }
+      }
+    },
+    "Bean Barista pulled 64 shots. The office ran on them." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "咖啡豆拉了 64 杯濃縮，整間公司都靠它運轉。"
+          }
+        }
+      }
+    },
+    "Boo" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "飄飄"
+          }
+        }
+      }
+    },
+    "Boo worked through the night. Spooky productive." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "飄飄熬了整夜，生產力高得嚇人。"
+          }
+        }
+      }
+    },
+    "Bun Bun" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兔兔"
+          }
+        }
+      }
+    },
+    "Bun Bun reorganised the supply cupboard by colour. Twice." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "兔兔把文具櫃按顏色重新整理了兩遍。"
+          }
+        }
+      }
+    },
+    "Can you hear me? I'll keep my camera off." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "聽得到嗎？我先不開鏡頭喔。"
+          }
+        }
+      }
+    },
+    "Capybara" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水豚"
+          }
+        }
+      }
+    },
+    "Capybara kept everyone calm. Even the printer." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "水豚讓大家都很平靜，連印表機都是。"
+          }
+        }
+      }
+    },
+    "Certified Cubicling of the Day. {name} is mildly threatened." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本日卷王認證。{name}感到些許威脅。"
+          }
+        }
+      }
+    },
+    "Checking the books" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "對帳中"
+          }
+        }
+      }
+    },
+    "Chief Slacking Officer. Busy doing nothing, professionally." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "帶薪摸魚專員。專業地忙著什麼都不做。"
+          }
+        }
+      }
+    },
+    "Classic" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "經典"
+          }
+        }
+      }
+    },
+    "Clock in" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上班"
+          }
+        }
+      }
+    },
+    "Clock in · 1 min" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上班 · 1 分鐘"
+          }
+        }
+      }
+    },
+    "Clock out" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下班"
+          }
+        }
+      }
+    },
+    "Clock-out time" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下班時間"
+          }
+        }
+      }
+    },
+    "Clock-out time (notification)" : {
+      "comment" : "Title of the daily payslip reminder notification.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clock-out time"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下班時間到"
+          }
+        }
+      }
+    },
+    "Clocked out with dignity. {name} gave a slow clap." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有尊嚴地下班，{name}給你慢慢鼓掌。"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉"
+          }
+        }
+      }
+    },
+    "Closing the deal" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "成交！"
+          }
+        }
+      }
+    },
+    "Comes with the Pantry Pals coworker pack." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購買「茶水間夥伴」同事包後加入。"
+          }
+        }
+      }
+    },
+    "Comes with the Remote Crew coworker pack." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購買「遠端小組」同事包後加入。"
+          }
+        }
+      }
+    },
+    "Company" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公司"
+          }
+        }
+      }
+    },
+    "Consistency award goes to you. {name} made the trophy." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最佳穩定獎頒給你，獎盃是{name}做的。"
+          }
+        }
+      }
+    },
+    "Contact us" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "聯絡我們"
+          }
+        }
+      }
+    },
+    "Copywriter. I've rewritten this sentence eleven times." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文案。這句自我介紹我已經改了十一版。"
+          }
+        }
+      }
+    },
+    "Coworker pack: Pantry Pals" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同事包：茶水間夥伴"
+          }
+        }
+      }
+    },
+    "Coworker pack: Remote Crew" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同事包：遠端小組"
+          }
+        }
+      }
+    },
+    "Cubiclings" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卷王小崽"
+          }
+        }
+      }
+    },
+    "Deadline moved up" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "死線提前了"
+          }
+        }
+      }
+    },
+    "Default shift" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預設時長"
+          }
+        }
+      }
+    },
+    "Designer. Make it pop? I'll make it nap." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設計師。要更有張力？我先睡一下找靈感。"
+          }
+        }
+      }
+    },
+    "DevOps. If it's on fire, I'm already in the hard hat." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "維運。只要哪裡著火，我已經戴好安全帽了。"
+          }
+        }
+      }
+    },
+    "Doggo" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "狗子"
+          }
+        }
+      }
+    },
+    "Doggo closed every deal today. Mostly with the mailman." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "狗子今天談成了所有案子，大部分是跟郵差。"
+          }
+        }
+      }
+    },
+    "Don't mind me. I'll be here when the lights go out." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "別在意我，熄燈之後我就在。"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        }
+      }
+    },
+    "Dynamic Island" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "靈動島"
+          }
+        }
+      }
+    },
+    "Earns ×0.7 while you focus, %@ while you're away." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "專注時薪水 ×0.7，你不在時賺 %@。"
+          }
+        }
+      }
+    },
+    "Earns ×1 while you focus, %@ while you're away." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "專注時薪水 ×1，你不在時賺 %@。"
+          }
+        }
+      }
+    },
+    "Earns ×1.5 while you focus, nothing while you're away." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "專注時薪水 ×1.5，你不在時不賺。"
+          }
+        }
+      }
+    },
+    "Employee of the month" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本月最佳員工"
+          }
+        }
+      }
+    },
+    "Employee of the month {name} would like to thank their manager: you." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本月最佳員工{name}感謝主管：也就是你。"
+          }
+        }
+      }
+    },
+    "Empty desk" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空工位"
+          }
+        }
+      }
+    },
+    "Every focused minute pays your crew" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每專注一分鐘，同事們就領一分鐘薪水"
+          }
+        }
+      }
+    },
+    "Every office scene" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "所有辦公室場景"
+          }
+        }
+      }
+    },
+    "Everyone's welcome here. Snacks are on Fridays." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這裡歡迎每個人。週五有零食。"
+          }
+        }
+      }
+    },
+    "First-day sparkle" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第一天的閃亮眼神"
+          }
+        }
+      }
+    },
+    "Focus" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "專注工時"
+          }
+        }
+      }
+    },
+    "Focus level: dangerously productive." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "專注等級：危險地有生產力。"
+          }
+        }
+      }
+    },
+    "Focus mode pays full wages. Stay with it, someone is on their way in…" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "專注時薪水全額發放。撐住，好像有人要來報到了……"
+          }
+        }
+      }
+    },
+    "Focus pays. Literally." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "專注就有薪水"
+          }
+        }
+      }
+    },
+    "Focusing" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "專注中"
+          }
+        }
+      }
+    },
+    "Follow system" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跟隨系統"
+          }
+        }
+      }
+    },
+    "Found a bug" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "抓到 bug 了"
+          }
+        }
+      }
+    },
+    "Friday Cat" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週五貓"
+          }
+        }
+      }
+    },
+    "Friday Cat booked karaoke for a Tuesday. Bold." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週五貓把 KTV 訂在週二，很有勇氣。"
+          }
+        }
+      }
+    },
+    "Friday payslip: the most beautiful document of the week." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星期五的工資條：一週最美的文件。"
+          }
+        }
+      }
+    },
+    "Friendly wave" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "揮手打招呼"
+          }
+        }
+      }
+    },
+    "Front desk welcome" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "櫃檯熱情招呼"
+          }
+        }
+      }
+    },
+    "Front desk. I know everyone's birthday and nobody's surname." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前台。記得每個人的生日，記不得任何人的姓。"
+          }
+        }
+      }
+    },
+    "Full game" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完整版"
+          }
+        }
+      }
+    },
+    "Full game ✓" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完整版 ✓"
+          }
+        }
+      }
+    },
+    "Full shift! +%@ attendance bonus 🎉" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "整輪完成！全勤獎 +%@ 🎉"
+          }
+        }
+      }
+    },
+    "Garage to startup to your own firm" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "車庫、新創、大廠，最後自己當老闆"
+          }
+        }
+      }
+    },
+    "Get the Pantry Pals pack to hire" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購買茶水間同事包即可雇用"
+          }
+        }
+      }
+    },
+    "Get the Remote Crew pack to hire" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購買遠端小組同事包即可雇用"
+          }
+        }
+      }
+    },
+    "Get the pack" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購買同事包"
+          }
+        }
+      }
+    },
+    "Great team. Let's ideate some value-adds." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "好團隊。我們來發想一些增值點。"
+          }
+        }
+      }
+    },
+    "Grinder" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "捲王"
+          }
+        }
+      }
+    },
+    "HR would like a word about your stamina." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "人資想跟你聊聊你的體力。"
+          }
+        }
+      }
+    },
+    "HR. Everyone gets along with me. It's my whole job." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "人資。大家都跟我處得來，這就是我的工作。"
+          }
+        }
+      }
+    },
+    "Have you tried restarting?" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請問重開機了嗎？"
+          }
+        }
+      }
+    },
+    "Hi from the beach! You're breaking up a bit." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "海邊跟大家問好！你那邊有點卡。"
+          }
+        }
+      }
+    },
+    "Hi! Hi! Hi! Can I shake everyone's hand?" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "嗨！嗨！嗨！我可以跟每個人握手嗎？"
+          }
+        }
+      }
+    },
+    "Hire" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雇用"
+          }
+        }
+      }
+    },
+    "Hire a pixel crew" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雇用你的像素同事"
+          }
+        }
+      }
+    },
+    "Hire for free" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免費雇用"
+          }
+        }
+      }
+    },
+    "Holiday pay unlocked. Just kidding, it's the usual." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解鎖節日加班費——開玩笑的，照舊。"
+          }
+        }
+      }
+    },
+    "Home screen widgets" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主畫面小工具"
+          }
+        }
+      }
+    },
+    "Hot spring break" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "泡湯時間"
+          }
+        }
+      }
+    },
+    "Hotfix on Friday" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週五緊急上線"
+          }
+        }
+      }
+    },
+    "Hunting for Wi-Fi" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尋找 Wi-Fi"
+          }
+        }
+      }
+    },
+    "I'll need receipts for everything. Starting now." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "從現在開始，每筆都要收據。"
+          }
+        }
+      }
+    },
+    "I'll start once my dev environment builds. Any minute now." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等我開發環境建好就開工，快了快了。"
+          }
+        }
+      }
+    },
+    "I've labelled your drawers. You're welcome." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我幫你的抽屜貼好標籤了，不用謝。"
+          }
+        }
+      }
+    },
+    "Intern. I'll do anything, as long as it's explained twice." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "實習生。什麼都願意做，只要講兩遍。"
+          }
+        }
+      }
+    },
+    "Is it Friday yet? I brought balloons just in case." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天是週五嗎？我先帶了氣球以防萬一。"
+          }
+        }
+      }
+    },
+    "Is there a nap room? Asking for a friend. The friend is me." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有午睡室嗎？幫朋友問的。朋友是我。"
+          }
+        }
+      }
+    },
+    "It works on my machine" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我電腦上是好的"
+          }
+        }
+      }
+    },
+    "It's Friday!" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週五啦！"
+          }
+        }
+      }
+    },
+    "Jinx" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "倒楣蛋"
+          }
+        }
+      }
+    },
+    "Jinx took the blame for nothing today. A personal best." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "倒楣蛋今天沒背到鍋，個人最佳紀錄。"
+          }
+        }
+      }
+    },
+    "Job hop" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳槽"
+          }
+        }
+      }
+    },
+    "Job hop through 4 more companies, up to your own" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再跳槽 4 次，一路做到自己開公司"
+          }
+        }
+      }
+    },
+    "Job hop to %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "跳槽到「%@」"
+          }
+        }
+      }
+    },
+    "Job hop to bigger offices" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一路跳槽到自己開公司"
+          }
+        }
+      }
+    },
+    "Job market" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "人才市場"
+          }
+        }
+      }
+    },
+    "Keep an eye on the job market." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "留意人才市場，總會走過來的。"
+          }
+        }
+      }
+    },
+    "Kitty" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "貓貓"
+          }
+        }
+      }
+    },
+    "Kitty designed a new logo during a nap. It's just a circle. It's perfect." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "貓貓睡覺時設計了新商標，就一個圓，完美。"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "語言"
+          }
+        }
+      }
+    },
+    "Late again. {name} has started leaving you snacks." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "又加班了，{name}開始在你桌上放零食。"
+          }
+        }
+      }
+    },
+    "Latte art" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拉花"
+          }
+        }
+      }
+    },
+    "Lazy Bear" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "躺平熊"
+          }
+        }
+      }
+    },
+    "Lazy Bear is employee of the month. Nobody knows how. Least of all Lazy Bear." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "躺平熊當上最佳員工，沒人知道怎麼辦到的，包括他自己。"
+          }
+        }
+      }
+    },
+    "Let's set up a quick sync to plan our syncs." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我們先開個短會，規劃一下之後的會。"
+          }
+        }
+      }
+    },
+    "Level %lld" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等級 %lld"
+          }
+        }
+      }
+    },
+    "Level up" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "升級"
+          }
+        }
+      }
+    },
+    "Live Activity, Dynamic Island and widgets" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "即時動態、靈動島和小工具"
+          }
+        }
+      }
+    },
+    "Lock screen Live Activity" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鎖定畫面即時動態"
+          }
+        }
+      }
+    },
+    "Midnight" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "午夜"
+          }
+        }
+      }
+    },
+    "Midnight stand-up" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "半夜站會"
+          }
+        }
+      }
+    },
+    "Minutes" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分鐘"
+          }
+        }
+      }
+    },
+    "Monday energy: borrowed from Friday." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星期一的能量：跟星期五借的。"
+          }
+        }
+      }
+    },
+    "Monday payslip. {name} needs a second coffee." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "星期一的工資條，{name}需要第二杯咖啡。"
+          }
+        }
+      }
+    },
+    "Morning! Or night. Whichever it is for you." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "早安！還是晚安，看你那邊幾點。"
+          }
+        }
+      }
+    },
+    "Mousey" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鼠鼠"
+          }
+        }
+      }
+    },
+    "Mousey balanced the books to the last crumb." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鼠鼠把帳對到最後一粒麵包屑。"
+          }
+        }
+      }
+    },
+    "Needs the full game." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要完整版。"
+          }
+        }
+      }
+    },
+    "Needs 🪙 %@ and %lld× %@+ at a desk. Wages ×%lld, %lld desks. Your wallet and desks start over; levels stay." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "需要 🪙 %@，且工位上有 %lld 位 %@ 以上同事。薪水 ×%lld，%lld 個工位。錢包與工位重新開始，等級保留。"
+          }
+        }
+      }
+    },
+    "Night shift unlocked. Achievement: Owl Mode." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解鎖夜班成就：貓頭鷹模式。"
+          }
+        }
+      }
+    },
+    "Night shift. I clock in when you clock out." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "夜班。你下班的時候，就是我上班的時候。"
+          }
+        }
+      }
+    },
+    "No free desk. Send someone home first." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "沒有空工位，先請一位同事回家。"
+          }
+        }
+      }
+    },
+    "No purchases found for this Apple ID." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這個 Apple ID 沒有購買紀錄。"
+          }
+        }
+      }
+    },
+    "Nobody here right now." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "目前沒有人。"
+          }
+        }
+      }
+    },
+    "Nomad Husky" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遊牧哈士奇"
+          }
+        }
+      }
+    },
+    "Nomad Husky shipped from four cafés and one airport." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遊牧哈士奇在四間咖啡廳和一個機場交了貨。"
+          }
+        }
+      }
+    },
+    "Not enough coins yet." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錢還不夠。"
+          }
+        }
+      }
+    },
+    "Not now" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "先不用"
+          }
+        }
+      }
+    },
+    "Oat flat white, right? I remembered." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "燕麥拿鐵對吧？我記得。"
+          }
+        }
+      }
+    },
+    "Off the clock" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下班中"
+          }
+        }
+      }
+    },
+    "Office" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辦公室"
+          }
+        }
+      }
+    },
+    "Office Cat" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打工喵"
+          }
+        }
+      }
+    },
+    "Office Cat shipped it. It worked on their machine." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打工喵上線了，在他電腦上是好的。"
+          }
+        }
+      }
+    },
+    "Office admin. The stapler is mine. Ask first." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "行政。釘書機是我的，借之前要先問。"
+          }
+        }
+      }
+    },
+    "Old colleague: comes back at their old level" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "老同事：回來後保留等級"
+          }
+        }
+      }
+    },
+    "On the clock" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上班中"
+          }
+        }
+      }
+    },
+    "On your Lock Screen" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鎖定畫面也看得到"
+          }
+        }
+      }
+    },
+    "One purchase, yours for good. No ads, no loot boxes." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一次購買，永久擁有。沒有廣告，沒有抽卡。"
+          }
+        }
+      }
+    },
+    "Only shows up once you run your own firm." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "要等你自己開公司才會出現。"
+          }
+        }
+      }
+    },
+    "Onsen Capy" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "溫泉水豚"
+          }
+        }
+      }
+    },
+    "Onsen Capy got three people to stand up and stretch. A record." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "溫泉水豚讓三個人站起來伸展了，新紀錄。"
+          }
+        }
+      }
+    },
+    "Optional. It just helps a tiny studio keep going." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完全自願，用來支持小團隊繼續做下去。"
+          }
+        }
+      }
+    },
+    "Overseas engineer. Says good morning at midnight." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "海外工程師。半夜跟你說早安。"
+          }
+        }
+      }
+    },
+    "Overtime logged. {name} logged off three hours ago." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "加班已記錄。{name}三小時前就下線了。"
+          }
+        }
+      }
+    },
+    "PAYSLIP" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工資條"
+          }
+        }
+      }
+    },
+    "Pajama Bear" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡衣熊"
+          }
+        }
+      }
+    },
+    "Pajama Bear never left bed and still beat everyone." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡衣熊沒下過床，業績還是第一。"
+          }
+        }
+      }
+    },
+    "Panda" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "熊貓"
+          }
+        }
+      }
+    },
+    "Panda held one meeting that could have been an email. Progress." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "熊貓只開了一場本來可以寄信就好的會，進步了。"
+          }
+        }
+      }
+    },
+    "Pantry Pals joined. Enjoy!" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "茶水間夥伴已加入！"
+          }
+        }
+      }
+    },
+    "Pantry Pals pack ✓" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "茶水間同事包 ✓"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暫停"
+          }
+        }
+      }
+    },
+    "Paused" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暫停中"
+          }
+        }
+      }
+    },
+    "Paused · %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暫停 · %@"
+          }
+        }
+      }
+    },
+    "Pay check" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工資"
+          }
+        }
+      }
+    },
+    "Payslip" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工資條"
+          }
+        }
+      }
+    },
+    "Payslip printed. The printer is proud of you." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工資條印好了，印表機為你驕傲。"
+          }
+        }
+      }
+    },
+    "Payslip reminder" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工資條提醒"
+          }
+        }
+      }
+    },
+    "Pengu" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "企鵝"
+          }
+        }
+      }
+    },
+    "Pengu kept the servers up all day. Nobody noticed. That's the job." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "企鵝讓伺服器整天沒掛，沒人發現，這就是工作。"
+          }
+        }
+      }
+    },
+    "Petie" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "麻糬 Petie"
+          }
+        }
+      }
+    },
+    "Petie: \"Employee of the month, as an intern? Mum will be so proud.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Petie：「實習生也能當最佳員工？我媽會很驕傲。」"
+          }
+        }
+      }
+    },
+    "Plans the team outings. Mostly plans for Friday." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "負責規劃團康活動，主要是規劃週五。"
+          }
+        }
+      }
+    },
+    "Privacy policy" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "隱私權政策"
+          }
+        }
+      }
+    },
+    "Product manager. Small change, should be quick. (It won't.)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "產品經理。小改動，應該很快。（不會。）"
+          }
+        }
+      }
+    },
+    "Programmer. It works on my machine." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工程師。在我電腦上是可以跑的。"
+          }
+        }
+      }
+    },
+    "Purchase failed. Please try again." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購買失敗，請再試一次。"
+          }
+        }
+      }
+    },
+    "Purchases" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購買"
+          }
+        }
+      }
+    },
+    "Purchases restored." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已恢復購買。"
+          }
+        }
+      }
+    },
+    "QA. Tell me your bug. I'm a very good listener." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "測試。把你的 bug 說給我聽，我很會聽。"
+          }
+        }
+      }
+    },
+    "Quack. That means I found a bug already." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "呱。意思是我已經找到一個 bug 了。"
+          }
+        }
+      }
+    },
+    "Quick one: can we ship everything by tomorrow?" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "簡單問一下：明天能全部上線嗎？"
+          }
+        }
+      }
+    },
+    "Rage Face" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "爆表臉"
+          }
+        }
+      }
+    },
+    "Rage Face shipped the roadmap. Version 1 of 14." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "爆表臉交出了路線圖，14 版中的第 1 版。"
+          }
+        }
+      }
+    },
+    "Remind me at 18:30" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "18:30 提醒我"
+          }
+        }
+      }
+    },
+    "Remote Crew joined. Say hi on the call!" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遠端小組已加入，上線打個招呼吧！"
+          }
+        }
+      }
+    },
+    "Remote Crew pack ✓" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遠端小組同事包 ✓"
+          }
+        }
+      }
+    },
+    "Reporting for duty! Where's the coffee machine?" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "報到！咖啡機在哪？"
+          }
+        }
+      }
+    },
+    "Restocked the snacks" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "零食補好了"
+          }
+        }
+      }
+    },
+    "Restore purchases" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "恢復購買"
+          }
+        }
+      }
+    },
+    "Resume" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續"
+          }
+        }
+      }
+    },
+    "Rewrite number nine" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第九版改稿"
+          }
+        }
+      }
+    },
+    "Ribbit" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "呱呱"
+          }
+        }
+      }
+    },
+    "Ribbit closed 99 tickets. The 100th was \"have you tried turning it off\"." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "呱呱結了 99 張單，第 100 張是「重開機試過了嗎」。"
+          }
+        }
+      }
+    },
+    "Roster" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同事名冊"
+          }
+        }
+      }
+    },
+    "Rubber Duck" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小黃鴨"
+          }
+        }
+      }
+    },
+    "Rubber Duck listened to every bug today. They all fixed themselves." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小黃鴨聽了今天每個 bug，它們都自己好了。"
+          }
+        }
+      }
+    },
+    "Runs the pantry espresso machine. Knows everyone's order and every secret." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "掌管茶水間咖啡機。記得每個人的點單，也知道每個八卦。"
+          }
+        }
+      }
+    },
+    "Sakura" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "櫻花"
+          }
+        }
+      }
+    },
+    "Sakura Mochi" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "櫻葉餅"
+          }
+        }
+      }
+    },
+    "Sakura Mochi wrote this payslip line. Then rewrote it. Then this one." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "櫻葉餅寫了這句，又改了，然後改成這句。"
+          }
+        }
+      }
+    },
+    "Sales. Every stranger is a friend I haven't invoiced yet." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "業務。每個陌生人都是還沒開發票的朋友。"
+          }
+        }
+      }
+    },
+    "Saturday or Sunday, the coins don't mind." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週六週日，金幣都不介意。"
+          }
+        }
+      }
+    },
+    "Scapegoat. It was probably me. It's always me." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "背鍋俠。大概是我吧，每次都是我。"
+          }
+        }
+      }
+    },
+    "Send home (keeps their level)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請回家（保留等級）"
+          }
+        }
+      }
+    },
+    "Session done: +🪙 %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本輪結束：+🪙 %@"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定"
+          }
+        }
+      }
+    },
+    "Share or save" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享或儲存"
+          }
+        }
+      }
+    },
+    "Share today's payslip" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享今日工資條"
+          }
+        }
+      }
+    },
+    "Shift done! Your first coworker just walked in. Hire them, it's on the house." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下班了！第一位同事剛好走進來，免費雇用吧。"
+          }
+        }
+      }
+    },
+    "Shift over!" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下班囉！"
+          }
+        }
+      }
+    },
+    "Shift pay ≈ 🪙 %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本輪薪水 ≈ 🪙 %@"
+          }
+        }
+      }
+    },
+    "Shifts" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上班"
+          }
+        }
+      }
+    },
+    "Shifts (payslip)" : {
+      "comment" : "Payslip row: how many focus sessions you did today.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shifts"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上班輪次"
+          }
+        }
+      }
+    },
+    "Shoulders down. Deep breath. Now, about your posture." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "肩膀放鬆，深呼吸。來談談你的坐姿。"
+          }
+        }
+      }
+    },
+    "Side project energy. {name} approves." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "滿滿副業能量，{name}表示讚許。"
+          }
+        }
+      }
+    },
+    "Signature move: %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "招牌動作：%@"
+          }
+        }
+      }
+    },
+    "Silly Bean" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "憨憨豆"
+          }
+        }
+      }
+    },
+    "Size" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尺寸"
+          }
+        }
+      }
+    },
+    "Slacker" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摸魚型"
+          }
+        }
+      }
+    },
+    "Small steps still count. {name} counted them." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "小小一步也算數，{name}幫你數了。"
+          }
+        }
+      }
+    },
+    "So many rounds. {name} is calling it a tournament." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "上了這麼多輪，{name}說這是錦標賽。"
+          }
+        }
+      }
+    },
+    "Somehow my fault" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "怎麼又是我的鍋"
+          }
+        }
+      }
+    },
+    "Sorry! I'm not sure what for yet, but sorry." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "對不起！還不知道為什麼，但先道歉。"
+          }
+        }
+      }
+    },
+    "Sound effects" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "音效"
+          }
+        }
+      }
+    },
+    "Special day, special payslip. Same coins though." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "特別的日子，特別的工資條。金幣倒是一樣。"
+          }
+        }
+      }
+    },
+    "Strategic nap" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "戰略性午睡"
+          }
+        }
+      }
+    },
+    "Strawberry Daifuku" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "草莓大福"
+          }
+        }
+      }
+    },
+    "Strawberry Daifuku greeted 400 visitors. None were real. Still counts." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "草莓大福接待了 400 位訪客，沒一個是真的，但還是算數。"
+          }
+        }
+      }
+    },
+    "Support" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持"
+          }
+        }
+      }
+    },
+    "Support. Have you tried turning it off and on again?" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "客服。請問您重新開機試過了嗎？"
+          }
+        }
+      }
+    },
+    "Supporter pack" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "支持者包"
+          }
+        }
+      }
+    },
+    "Synergy speech" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "綜效演講"
+          }
+        }
+      }
+    },
+    "TGIF. {name} brought snacks to celebrate." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "感謝老天星期五，{name}帶了零食慶祝。"
+          }
+        }
+      }
+    },
+    "Team lead. My calendar is %@ meetings about meetings." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "主管。我的行事曆九成是開會討論怎麼開會。"
+          }
+        }
+      }
+    },
+    "Thank you for calling Cubiclings. How can I help?" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "感謝您致電卷王小崽，請問有什麼能幫您？"
+          }
+        }
+      }
+    },
+    "Thank you for supporting Cubiclings ♥" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "謝謝你支持卷王小崽 ♥"
+          }
+        }
+      }
+    },
+    "Thank you! Unlocked." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "謝謝支持！已解鎖。"
+          }
+        }
+      }
+    },
+    "The App Store isn't reachable right now." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暫時連不上 App Store。"
+          }
+        }
+      }
+    },
+    "The Boss thanks everyone for their synergy. Bonus pending." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "老闆感謝大家的綜效，獎金待定。"
+          }
+        }
+      }
+    },
+    "The Boss. Let's circle back on that, synergistically." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "老闆。這件事我們再對齊一下，形成閉環。"
+          }
+        }
+      }
+    },
+    "The office party was {name} and a cupcake." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辦公室派對只有{name}和一個杯子蛋糕。"
+          }
+        }
+      }
+    },
+    "The office plant grew 1 mm. Inspired by you." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辦公室盆栽長高了 1 公釐，被你激勵的。"
+          }
+        }
+      }
+    },
+    "The office ran on autopilot. The autopilot was {name}." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辦公室今天自動駕駛，駕駛員是{name}。"
+          }
+        }
+      }
+    },
+    "The week has started. {name} has not." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這週開始了，{name}還沒開始。"
+          }
+        }
+      }
+    },
+    "They already left." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "他已經走了。"
+          }
+        }
+      }
+    },
+    "This session 🪙 %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本輪 🪙 %@"
+          }
+        }
+      }
+    },
+    "Thrilled to join. (Draft 4: \"Happy to be here.\")" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "很高興加入。（第四版：「很開心來這裡。」）"
+          }
+        }
+      }
+    },
+    "Time-zone Ghost" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時差飄飄"
+          }
+        }
+      }
+    },
+    "Time-zone Ghost fixed everything while you slept." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時差飄飄趁你睡覺把問題全修好了。"
+          }
+        }
+      }
+    },
+    "Today" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日"
+          }
+        }
+      }
+    },
+    "Today's KPI: existing. Achieved." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日 KPI：活著。已達成。"
+          }
+        }
+      }
+    },
+    "Today's mood: on time, on task, on snacks." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日狀態：準時、專心、有零食。"
+          }
+        }
+      }
+    },
+    "Today's pay" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日工資"
+          }
+        }
+      }
+    },
+    "Today's pay and focus status." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日工資和專注狀態。"
+          }
+        }
+      }
+    },
+    "Today's pay and your crew." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日工資和同事們。"
+          }
+        }
+      }
+    },
+    "Today's payslip" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日工資條"
+          }
+        }
+      }
+    },
+    "Total calm" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "情緒穩定"
+          }
+        }
+      }
+    },
+    "Unknown coworker" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "神秘同事"
+          }
+        }
+      }
+    },
+    "Unlock" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解鎖"
+          }
+        }
+      }
+    },
+    "Unlock the full game" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解鎖完整版"
+          }
+        }
+      }
+    },
+    "Unlock the full game to hire" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解鎖完整版即可雇用"
+          }
+        }
+      }
+    },
+    "Unlock the full game to job hop" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "解鎖完整版即可跳槽"
+          }
+        }
+      }
+    },
+    "Unlocked. Thank you!" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已解鎖，謝謝支持！"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本"
+          }
+        }
+      }
+    },
+    "Waiting for approval." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待批准中。"
+          }
+        }
+      }
+    },
+    "Waiting for inspiration" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "等待靈感降臨"
+          }
+        }
+      }
+    },
+    "Walks past the job market in the full game." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完整版的人才市場才會出現。"
+          }
+        }
+      }
+    },
+    "Warm-up complete. Main event pending." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暖身完成，正式比賽待定。"
+          }
+        }
+      }
+    },
+    "Week closed. {name} is shutting the windows." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本週結算，{name}正在關窗。"
+          }
+        }
+      }
+    },
+    "Weekend shift. The office is quiet and slightly confused." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週末班，辦公室安靜又有點困惑。"
+          }
+        }
+      }
+    },
+    "Welcome aboard! I'm Petie. Clock in for a 1-minute trial shift and watch the coins roll in." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歡迎入職！我是麻糬 Petie。先上一分鐘試用班，看看薪水怎麼進帳。"
+          }
+        }
+      }
+    },
+    "Welcome to the office! Oh wait, that's my line for visitors." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歡迎光臨！啊不對，這是我對客人說的。"
+          }
+        }
+      }
+    },
+    "Welcome to the team! Clock in whenever you need to focus; the office earns a little while you're away. Want a payslip reminder at clock-out time?" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歡迎新同事！需要專注就上班，你不在時辦公室也會慢慢賺錢。要不要在下班時間提醒你看工資條？"
+          }
+        }
+      }
+    },
+    "Wellness coach. Prescribes hot baths and long breaks." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健康顧問。處方是泡溫泉和長長的休息。"
+          }
+        }
+      }
+    },
+    "Which desk gets the afternoon sun?" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "哪個位子下午曬得到太陽？"
+          }
+        }
+      }
+    },
+    "Who deployed on a Friday? Nobody? Good." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "誰星期五上線的？沒有？很好。"
+          }
+        }
+      }
+    },
+    "With a one-liner from your coworkers" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "還有同事的一句吐槽"
+          }
+        }
+      }
+    },
+    "Works from a different café every week. Ask about the Wi-Fi." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每週換一間咖啡廳上班。問就是在找 Wi-Fi。"
+          }
+        }
+      }
+    },
+    "Works from home. Camera off, for reasons." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "居家辦公。鏡頭關著，自有原因。"
+          }
+        }
+      }
+    },
+    "Works with or without the full game" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "有沒有完整版都能用"
+          }
+        }
+      }
+    },
+    "You out-worked the coffee machine. It's resting now." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你比咖啡機還能撐，它已經去休息了。"
+          }
+        }
+      }
+    },
+    "You're a supporter ♥" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你是支持者 ♥"
+          }
+        }
+      }
+    },
+    "You're on mute" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你沒開麥"
+          }
+        }
+      }
+    },
+    "Your chair missed you. {name} sat in it, just to keep it warm." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你的椅子很想你，{name}先幫你坐熱了。"
+          }
+        }
+      }
+    },
+    "Your crew earned about 🪙 %@ this session." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "這一輪同事們大約賺了 🪙 %@。"
+          }
+        }
+      }
+    },
+    "Your payslip is ready. See who carried the team today." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日工資條已生成，看看今天誰最捲。"
+          }
+        }
+      }
+    },
+    "lifetime 🪙 %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "累計 🪙 %@"
+          }
+        }
+      }
+    },
+    "next in %llds" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 秒後換人"
+          }
+        }
+      }
+    },
+    "today" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日工資"
+          }
+        }
+      }
+    },
+    "{name} barely had time to say hi." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}還來不及打招呼你就走了。"
+          }
+        }
+      }
+    },
+    "{name} came in wearing pyjamas. Dress code: weekend." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}穿睡衣來上班，服裝規定：週末。"
+          }
+        }
+      }
+    },
+    "{name} decorated your desk while you weren't looking." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}趁你不注意佈置了你的桌子。"
+          }
+        }
+      }
+    },
+    "{name} did your shift for you. They'd like a raise." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}幫你上完了整天班，想談加薪。"
+          }
+        }
+      }
+    },
+    "{name} filed today under \"strategic recharge\"." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}把今天歸檔為「策略性充電」。"
+          }
+        }
+      }
+    },
+    "{name} has already mentally left for the weekend." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}的靈魂已經先去放週末了。"
+          }
+        }
+      }
+    },
+    "{name} has been carrying the team. Quietly. Smugly." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}默默扛起整個團隊，還有點得意。"
+          }
+        }
+      }
+    },
+    "{name} has requested you be studied by science." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}申請把你送去做科學研究。"
+          }
+        }
+      }
+    },
+    "{name} is already planning tomorrow's coffee order." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}已經在規劃明天的咖啡訂單。"
+          }
+        }
+      }
+    },
+    "{name} is asleep on the keyboard. That's on you." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}趴在鍵盤上睡著了，這要算你的。"
+          }
+        }
+      }
+    },
+    "{name} is updating their résumé to \"worked with you\"." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}履歷上新增一行：「曾與你共事」。"
+          }
+        }
+      }
+    },
+    "{name} lost count of your clock-ins. So did the clock." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}數不清你打了幾次卡，打卡機也數不清。"
+          }
+        }
+      }
+    },
+    "{name} says you're their favourite boss. You're their only boss." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}說你是他最喜歡的老闆。你也是唯一的老闆。"
+          }
+        }
+      }
+    },
+    "{name} turned the lights off twice. You didn't notice." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}關了兩次燈，你都沒發現。"
+          }
+        }
+      }
+    },
+    "{name} wants this payslip framed." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}想把這張工資條裱起來。"
+          }
+        }
+      }
+    },
+    "{name} wore their serious face today. It lasted ten minutes." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}今天擺出認真臉，維持了十分鐘。"
+          }
+        }
+      }
+    },
+    "{name}: \"Don't open your laptop until Monday. Promise.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「答應我，週一前別打開電腦。」"
+          }
+        }
+      }
+    },
+    "{name}: \"Go see your people. The office will wait.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「去陪重要的人吧，辦公室會等你。」"
+          }
+        }
+      }
+    },
+    "{name}: \"In, out, in, out. Are you a door?\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「進進出出的，你是門嗎？」"
+          }
+        }
+      }
+    },
+    "{name}: \"It's Friday. My brain clocked out at noon.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「星期五了，我的腦子中午就下班了。」"
+          }
+        }
+      }
+    },
+    "{name}: \"It's dark outside. Are we a startup now?\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「外面都黑了，我們變新創了嗎？」"
+          }
+        }
+      }
+    },
+    "{name}: \"Monday survived. That's the whole review.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「撐過星期一，這就是整份考核。」"
+          }
+        }
+      }
+    },
+    "{name}: \"No meetings, no focus, no problems.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「沒開會、沒專注、沒煩惱。」"
+          }
+        }
+      }
+    },
+    "{name}: \"Not bad. Not bad at all.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「不錯喔，真的不錯。」"
+          }
+        }
+      }
+    },
+    "{name}: \"Only four more days. I counted twice.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「還有四天，我數了兩遍。」"
+          }
+        }
+      }
+    },
+    "{name}: \"Remember to touch some grass today.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「今天記得出去曬曬太陽。」"
+          }
+        }
+      }
+    },
+    "{name}: \"Rest days count too. Says so in my contract.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「休息日也算工作日，我合約上寫的。」"
+          }
+        }
+      }
+    },
+    "{name}: \"Short shift. Quality over quantity, right?\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「班雖短，重質不重量，對吧？」"
+          }
+        }
+      }
+    },
+    "{name}: \"Solid day. Same time tomorrow?\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「今天很穩，明天同一時間？」"
+          }
+        }
+      }
+    },
+    "{name}: \"Stretch. Water. Then keep going, legend.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「伸展、喝水，然後繼續，傳奇人物。」"
+          }
+        }
+      }
+    },
+    "{name}: \"The moon is out. So should you be.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「月亮都上班了，你可以下班了。」"
+          }
+        }
+      }
+    },
+    "{name}: \"Three hours? Are you okay? Blink twice.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「三小時？你還好嗎？好的話眨兩下眼。」"
+          }
+        }
+      }
+    },
+    "{name}: \"Tomorrow we hire someone to do the hiring.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「明天我們來雇一個負責雇人的人。」"
+          }
+        }
+      }
+    },
+    "{name}: \"Tomorrow, maybe one more round?\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「明天要不要多上一輪？」"
+          }
+        }
+      }
+    },
+    "{name}: \"We did a business today.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「我們今天有在做生意喔。」"
+          }
+        }
+      }
+    },
+    "{name}: \"Whatever it is, it'll still be broken tomorrow.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「不管是什麼，明天它還是會壞著。」"
+          }
+        }
+      }
+    },
+    "{name}: \"Working on a holiday? Festive dedication.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「節日還上班？好有節日氣氛的敬業。」"
+          }
+        }
+      }
+    },
+    "{name}: \"Working on the weekend? I'm telling your friends.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「週末還上班？我要跟你朋友告狀。」"
+          }
+        }
+      }
+    },
+    "{name}: \"Zero minutes. Bold. I respect it.\"" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "{name}：「今天零分鐘，好有膽，我尊重。」"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

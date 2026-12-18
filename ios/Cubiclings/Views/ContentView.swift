@@ -45,38 +45,38 @@ struct HeaderView: View {
                 Text(store.company.name)
                     .font(Theme.pixelFont(15))
                 Spacer()
-                if store.supporter { Text("♥").font(.caption).foregroundStyle(Theme.accent) }
+                if store.supporter { Text(verbatim: "♥").font(.caption).foregroundStyle(Theme.accent) }
                 if store.tutorial == .done {
                     Button { showingRoster = true } label: {
                         Image(systemName: "person.3.fill").font(.body)
                     }
-                    .accessibilityLabel(L.t("Roster", "同事名冊"))
+                    .accessibilityLabel(L.t("Roster"))
                     Button { store.showingPayslip = true } label: {
                         Image(systemName: "doc.text.fill").font(.body)
                     }
-                    .accessibilityLabel(L.t("Today's payslip", "今日工資條"))
+                    .accessibilityLabel(L.t("Today's payslip"))
                     .accessibilityIdentifier("openPayslip")
                 }
                 Button { showingSettings = true } label: {
                     Image(systemName: "gearshape.fill").font(.body)
                 }
-                .accessibilityLabel(L.t("Settings", "設定"))
+                .accessibilityLabel(L.t("Settings"))
             }
             HStack(alignment: .firstTextBaseline) {
-                Text("🪙").font(.title2).accessibilityHidden(true)
+                Text(verbatim: "🪙").font(.title2).accessibilityHidden(true)
                 Text(L.coins(store.wallet))
                     .font(Theme.pixelFont(34))
-                    .accessibilityLabel(L.t("\(L.coins(store.wallet)) coins", "\(L.coins(store.wallet)) 金幣"))
+                    .accessibilityLabel(L.t("\(L.coins(store.wallet)) coins"))
                     .contentTransition(.numericText())
                     .animation(.default, value: Int(store.wallet))
                 Spacer()
             }
             HStack {
-                Text(L.t("Today", "今日") + " " + L.coins(store.today))
+                Text(L.t("Today") + " " + L.coins(store.today))
                 Spacer()
                 Text(store.focusing
-                     ? L.t("\(L.coins(store.focusRate))/min while focused", "專注中 \(L.coins(store.focusRate))/分")
-                     : L.t("\(L.coins(store.idleRate))/min while away", "離開時 \(L.coins(store.idleRate))/分"))
+                     ? L.t("\(L.coins(store.focusRate))/min while focused")
+                     : L.t("\(L.coins(store.idleRate))/min while away"))
             }
             .font(.footnote.monospaced())
             .opacity(0.75)
@@ -92,17 +92,13 @@ struct TutorialBanner: View {
     private var text: String {
         switch store.tutorial {
         case .welcome:
-            return L.t("Welcome aboard! I'm Petie. Clock in for a 1-minute trial shift and watch the coins roll in.",
-                       "歡迎入職！我是麻糬 Petie。先上一分鐘試用班，看看薪水怎麼進帳。")
+            return L.t("Welcome aboard! I'm Petie. Clock in for a 1-minute trial shift and watch the coins roll in.")
         case .trial:
-            return L.t("Focus mode pays full wages. Stay with it, someone is on their way in…",
-                       "專注時薪水全額發放。撐住，好像有人要來報到了……")
+            return L.t("Focus mode pays full wages. Stay with it, someone is on their way in…")
         case .meetCat:
-            return L.t("Shift done! Your first coworker just walked in. Hire them, it's on the house.",
-                       "下班了！第一位同事剛好走進來，免費雇用吧。")
+            return L.t("Shift done! Your first coworker just walked in. Hire them, it's on the house.")
         case .payslipHint, .done:
-            return L.t("Welcome to the team! Clock in whenever you need to focus; the office earns a little while you're away. Want a payslip reminder at clock-out time?",
-                       "歡迎新同事！需要專注就上班，你不在時辦公室也會慢慢賺錢。要不要在下班時間提醒你看工資條？")
+            return L.t("Welcome to the team! Clock in whenever you need to focus; the office earns a little while you're away. Want a payslip reminder at clock-out time?")
         }
     }
 
@@ -115,7 +111,7 @@ struct TutorialBanner: View {
                 Text(text).font(.callout)
                 if store.tutorial == .payslipHint {
                     HStack {
-                        Button(L.t("Remind me at 18:30", "18:30 提醒我")) {
+                        Button(L.t("Remind me at 18:30")) {
                             Task {
                                 _ = await (store.hooks as? SystemIntegration)?.enableReminders()
                                 store.setTutorial(.done)
@@ -123,7 +119,7 @@ struct TutorialBanner: View {
                         }
                         .buttonStyle(.borderedProminent)
                         .tint(Theme.accent)
-                        Button(L.t("Not now", "先不用")) { store.setTutorial(.done) }
+                        Button(L.t("Not now")) { store.setTutorial(.done) }
                             .buttonStyle(.bordered)
                     }
                     .controlSize(.small)

@@ -65,7 +65,7 @@ struct DeskView: View {
                     SpriteView(coworker: c, frame: frame, size: 64)
                         .padding(.bottom, 10)
                 } else {
-                    Text(L.t("Empty desk", "空工位"))
+                    Text(L.t("Empty desk"))
                         .font(.caption2)
                         .opacity(0.5)
                         .padding(.bottom, 34)
@@ -84,8 +84,8 @@ struct DeskView: View {
     }
 
     private var accessibilityText: String {
-        guard let c = coworker else { return L.t("Empty desk", "空工位") }
-        return L.t("\(c.name), \(c.job), level \(store.level(of: c))", "\(c.name)，\(c.job)，等級 \(store.level(of: c))")
+        guard let c = coworker else { return L.t("Empty desk") }
+        return L.t("\(c.name), \(c.job), level \(store.level(of: c))")
     }
 }
 
@@ -99,21 +99,20 @@ struct CoworkerSheet: View {
             VStack(spacing: 12) {
                 SignatureSprite(coworker: c, size: 96)
                 Text(c.name).font(Theme.pixelFont(20))
-                Text(L.t("Signature move: \(c.signature.name)", "招牌動作：\(c.signature.name)"))
+                Text(L.t("Signature move: \(c.signature.title)"))
                     .font(.caption.weight(.semibold))
                     .opacity(0.75)
-                Text("\(c.job) · \(c.style.label) · \(c.rarity.label)")
+                Text(verbatim: "\(c.job) · \(c.style.label) · \(c.rarity.label)")
                     .font(.subheadline)
                 Text(c.intro)
                     .font(.callout.italic())
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
-                Text(L.t("Level \(store.level(of: c))", "等級 \(store.level(of: c))"))
-                Text(L.t("\(L.coins(store.rate(of: c, focus: true)))/min focused · \(L.coins(store.rate(of: c, focus: false)))/min away",
-                         "專注 \(L.coins(store.rate(of: c, focus: true)))/分 · 離開 \(L.coins(store.rate(of: c, focus: false)))/分"))
+                Text(L.t("Level \(store.level(of: c))"))
+                Text(L.t("\(L.coins(store.rate(of: c, focus: true)))/min focused · \(L.coins(store.rate(of: c, focus: false)))/min away"))
                     .font(.footnote.monospaced())
                 if desk != 0 {
-                    Button(L.t("Send home (keeps their level)", "請回家（保留等級）"), role: .destructive) {
+                    Button(L.t("Send home (keeps their level)"), role: .destructive) {
                         store.sendHome(desk: desk)
                         dismiss()
                     }

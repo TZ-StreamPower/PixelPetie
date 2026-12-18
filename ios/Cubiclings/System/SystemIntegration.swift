@@ -64,9 +64,8 @@ final class SystemIntegration: OfficeStoreHooks {
         notifications.removePendingNotificationRequests(withIdentifiers: [Self.shiftEndID])
         guard store.focusing, !store.paused, store.focusRemaining > 0 else { return }
         let content = UNMutableNotificationContent()
-        content.title = L.t("Shift over!", "下班囉！")
-        content.body = L.t("Your crew earned about 🪙 \(L.coins(store.activityState().estimatedPay)) this session.",
-                           "這一輪同事們大約賺了 🪙 \(L.coins(store.activityState().estimatedPay))。")
+        content.title = L.t("Shift over!")
+        content.body = L.t("Your crew earned about 🪙 \(L.coins(store.activityState().estimatedPay)) this session.")
         content.sound = .default
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: TimeInterval(store.focusRemaining), repeats: false)
         notifications.add(UNNotificationRequest(identifier: Self.shiftEndID, content: content, trigger: trigger))
@@ -77,9 +76,8 @@ final class SystemIntegration: OfficeStoreHooks {
         let granted = (try? await notifications.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
         guard granted else { return false }
         let content = UNMutableNotificationContent()
-        content.title = L.t("Clock-out time", "下班時間到")
-        content.body = L.t("Your payslip is ready. See who carried the team today.",
-                           "今日工資條已生成，看看今天誰最捲。")
+        content.title = L.t(LocalizedStringResource("Clock-out time (notification)", defaultValue: "Clock-out time"))
+        content.body = L.t("Your payslip is ready. See who carried the team today.")
         content.sound = .default
         var when = DateComponents()
         when.hour = hour
