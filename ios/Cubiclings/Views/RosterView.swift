@@ -77,7 +77,11 @@ struct RosterCard: View {
         let level = store.level(of: coworker)
         let met = level > 0
         VStack(spacing: 10) {
-            SpriteView(coworker: coworker, frame: met ? .wave : .idle, grey: !met, size: 104)
+            if met {
+                SignatureSprite(coworker: coworker, size: 104)
+            } else {
+                SpriteView(coworker: coworker, frame: .idle, grey: true, size: 104)
+            }
             Text(met ? coworker.name : "???").font(Theme.pixelFont(20))
             HStack(spacing: 6) {
                 RarityBadge(rarity: coworker.rarity)
@@ -85,6 +89,8 @@ struct RosterCard: View {
             }
             if met {
                 Text(coworker.intro).font(.callout.italic()).multilineTextAlignment(.center)
+                Text(L.t("Signature move: \(coworker.signature.name)", "招牌動作：\(coworker.signature.name)"))
+                    .font(.caption.weight(.semibold))
                 Text(L.t("Level \(level)", "等級 \(level)")).font(.footnote.monospaced())
             } else {
                 Text(whereToFind).font(.callout).multilineTextAlignment(.center)

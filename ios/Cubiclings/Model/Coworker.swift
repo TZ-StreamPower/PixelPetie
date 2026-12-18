@@ -167,10 +167,48 @@ struct Coworker: Hashable, Identifiable {
     static let all: [Coworker] = (0..<UInt8(PPO_COWORKERS)).compactMap { Coworker(index: $0) }
 }
 
-/// Sprite frames we use (sprites::FrameId in the core).
-enum SpriteFrame: Int32 {
-    case idle = 0, blink = 1, sleep = 5, happy = 6, workLeft = 9, workRight = 10, yawn = 11
-    case celebrate = 14, laugh = 22, wave = 26
+/// Every sprite frame in the shared core (sprites::FrameId), same order.
+enum SpriteFrame: Int32, CaseIterable {
+    case idle = 0, blink, tapLeft, tapRight, eat, sleep, happy, love, hungry
+    case workLeft, workRight, yawn, lookLeft, lookRight, celebrate, pat
+    case sad, cry, angry, shock, smug, dizzy, laugh, shy, speechless
+    case sweat, wave, rage, starry, wink, pout, sleepy
+}
+
+/// A coworker's signature move: a short loop of frames with a name.
+struct SignatureMove {
+    let frames: [SpriteFrame]
+    let nameEn: String
+    let nameZhHant: String
+
+    var name: String { L.t(nameEn, nameZhHant) }
+}
+
+extension Coworker {
+    var signature: SignatureMove {
+        Coworker.signatures[key] ?? SignatureMove(frames: [.wave, .happy], nameEn: "Friendly wave", nameZhHant: "揮手打招呼")
+    }
+
+    private static let signatures: [String: SignatureMove] = [
+        "mochi": SignatureMove(frames: [.starry, .happy, .starry, .wave], nameEn: "First-day sparkle", nameZhHant: "第一天的閃亮眼神"),
+        "daifuku": SignatureMove(frames: [.wave, .happy, .wave, .wink], nameEn: "Front desk welcome", nameZhHant: "櫃檯熱情招呼"),
+        "sakuramochi": SignatureMove(frames: [.pout, .speechless, .pout, .smug], nameEn: "Rewrite number nine", nameZhHant: "第九版改稿"),
+        "cat": SignatureMove(frames: [.sleepy, .yawn, .sleepy, .smug], nameEn: "Waiting for inspiration", nameZhHant: "等待靈感降臨"),
+        "dog": SignatureMove(frames: [.happy, .wave, .happy, .starry], nameEn: "Closing the deal", nameZhHant: "成交！"),
+        "mouse": SignatureMove(frames: [.sweat, .shock, .sweat, .happy], nameEn: "Checking the books", nameZhHant: "對帳中"),
+        "bunny": SignatureMove(frames: [.shy, .happy, .shy, .love], nameEn: "Restocked the snacks", nameZhHant: "零食補好了"),
+        "frog": SignatureMove(frames: [.laugh, .wink, .laugh, .happy], nameEn: "Have you tried restarting?", nameZhHant: "請問重開機了嗎？"),
+        "penguin": SignatureMove(frames: [.sweat, .shock, .sweat, .celebrate], nameEn: "Hotfix on Friday", nameZhHant: "週五緊急上線"),
+        "duck": SignatureMove(frames: [.shock, .laugh, .celebrate, .smug], nameEn: "Found a bug", nameZhHant: "抓到 bug 了"),
+        "ghost": SignatureMove(frames: [.wink, .sleepy, .wink, .laugh], nameEn: "3 a.m. shift", nameZhHant: "凌晨三點的班"),
+        "office_cat": SignatureMove(frames: [.workLeft, .angry, .workRight, .speechless], nameEn: "It works on my machine", nameZhHant: "我電腦上是好的"),
+        "lazy_bear": SignatureMove(frames: [.sleep, .sleepy, .yawn, .sleep], nameEn: "Strategic nap", nameZhHant: "戰略性午睡"),
+        "rage_face": SignatureMove(frames: [.angry, .rage, .angry, .sweat], nameEn: "Deadline moved up", nameZhHant: "死線提前了"),
+        "jinx": SignatureMove(frames: [.shock, .sweat, .sad, .cry], nameEn: "Somehow my fault", nameZhHant: "怎麼又是我的鍋"),
+        "silly_bean": SignatureMove(frames: [.smug, .laugh, .smug, .celebrate], nameEn: "Synergy speech", nameZhHant: "綜效演講"),
+        "panda": SignatureMove(frames: [.speechless, .dizzy, .speechless, .sleepy], nameEn: "Back-to-back meetings", nameZhHant: "連環會議"),
+        "capybara": SignatureMove(frames: [.smug, .sleepy, .smug, .love], nameEn: "Total calm", nameZhHant: "情緒穩定"),
+    ]
 }
 
 /// Renders coworker sprites from the shared core into cached CGImages.
