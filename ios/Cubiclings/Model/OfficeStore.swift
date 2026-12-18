@@ -55,7 +55,7 @@ struct Company {
     let nameEn: String
     let nameZhHant: String
 
-    var name: String { L.t(nameEn, nameZhHant) }
+    var name: String { L.pick(nameEn, nameZhHant) }
 
     static func at(_ index: Int) -> Company {
         let c = ppo_company_info_at(UInt8(index))

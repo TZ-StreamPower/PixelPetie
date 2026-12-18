@@ -40,8 +40,8 @@ struct OfficeWidget: Widget {
             OfficeWidgetView(entry: entry)
                 .containerBackground(Theme.paper, for: .widget)
         }
-        .configurationDisplayName(L.t("Office", "辦公室"))
-        .description(L.t("Today's pay and your crew.", "今日工資和同事們。"))
+        .configurationDisplayName(L.t("Office"))
+        .description(L.t("Today's pay and your crew."))
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }
@@ -65,8 +65,8 @@ struct LockScreenWidget: Widget {
             LockRectangularView(snapshot: entry.snapshot, date: entry.date)
                 .containerBackground(.clear, for: .widget)
         }
-        .configurationDisplayName(L.t("Pay check", "工資"))
-        .description(L.t("Today's pay and focus status.", "今日工資和專注狀態。"))
+        .configurationDisplayName(L.t("Pay check"))
+        .description(L.t("Today's pay and focus status."))
         .supportedFamilies([.accessoryRectangular])
     }
 }
@@ -88,8 +88,7 @@ struct FocusLiveActivity: Widget {
                     timer.font(.title2.monospacedDigit().weight(.heavy)).foregroundStyle(Theme.accent)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    Text(L.t("Shift pay ≈ 🪙 \(L.coins(context.state.estimatedPay))",
-                             "本輪薪水 ≈ 🪙 \(L.coins(context.state.estimatedPay))"))
+                    Text(L.t("Shift pay ≈ 🪙 \(L.coins(context.state.estimatedPay))"))
                         .font(.caption.monospacedDigit())
                 }
             } compactLeading: {

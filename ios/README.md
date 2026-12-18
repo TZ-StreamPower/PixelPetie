@@ -24,7 +24,9 @@ every push (`ios` job in `.github/workflows/ci.yml`).
 |---|---|
 | `project.yml` | XcodeGen spec: app target (compiles `../core/src` directly), unit tests |
 | `Cubiclings/Model/OfficeStore.swift` | Owns the core office, settles it every second, saves to Application Support |
-| `Cubiclings/Model/Coworker.swift` | Coworker names (EN / 繁中) and sprite rendering from the core |
+| `Cubiclings/Model/Coworker.swift` | Coworker names, intros and lines (English; translations in the catalog) and sprite rendering from the core |
+| `Shared/Localizable.xcstrings` | String Catalog: every string the app and widgets show, English source + Traditional Chinese |
+| `Cubiclings/InfoPlist.xcstrings` | Localized home-screen name and the Photos permission prompt |
 | `Cubiclings/Views/` | Header, desks, job market (conveyor), job hop, focus bar |
 | `CubiclingsTests/` | XCTest on the simulator |
 
@@ -36,3 +38,26 @@ until StoreKit arrives in M4.
 - Target `CubiclingsWidgets` (WidgetKit extension) holds the home-screen widgets, the lock-screen widget and the focus Live Activity. It compiles the shared core too, so sprites render the same way.
 - App and extension share `group.com.pixelpetie.cubiclings`: the save file and `widget.json` (the snapshot widgets project forward). Register this App Group for both bundle ids in the developer portal before the first device build.
 - Launch with `-widgets` to see every widget and the Live Activity laid out at real sizes (CI screenshots this). `-hour N` pins the office window's sky.
+
+## Strings (English and 繁體中文)
+
+Every string the app shows is in the String Catalog `Shared/Localizable.xcstrings` (app and widget
+extension both bundle it). In code, write the English text and look it up with `L.t`:
+
+```swift
+Text(L.t("Level \(level)"))   // key "Level %lld"; zh-Hant "等級 %lld"
+```
+
+- The English literal is the key; `\(…)` becomes `%@` (strings) or `%lld` (integers). In a zh-Hant value
+  that reorders them, use positional placeholders (`%2$@`, `%1$lld`).
+- Don't write a literal `%` in a key: interpolate `L.percent(10)` instead.
+- When one English text needs two translations, give it its own key:
+  `L.t(LocalizedStringResource("Shifts (payslip)", defaultValue: "Shifts"))`.
+- Coworker names, intros, hire lines, boasts, signature moves and payslip roasts are English in Swift
+  tables (`Coworker.swift`, `Roasts.swift`); their Chinese is in the catalog too.
+- Company names and job titles come from the shared core (`core/library.json`), so `L.pick(en, zh)`
+  chooses between the core's two strings.
+- `L.t` resolves in the app's own language (Settings → Language, or the system's), not only the device's.
+
+Open the catalog in Xcode to edit translations. `python3 tools/check_strings.py` (also in CI) fails when a
+string in code has no catalog entry, an entry has no zh-Hant, or an entry is unused.

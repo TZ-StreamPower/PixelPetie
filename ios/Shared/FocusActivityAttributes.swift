@@ -18,7 +18,7 @@ struct FocusActivityAttributes: Codable, Hashable {
     var companyEn: String
     var companyZh: String
 
-    var companyName: String { L.t(companyEn, companyZh) }
+    var companyName: String { L.pick(companyEn, companyZh) }
 }
 
 #if canImport(ActivityKit)

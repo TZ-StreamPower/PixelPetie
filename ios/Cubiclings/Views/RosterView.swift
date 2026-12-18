@@ -11,7 +11,7 @@ struct RosterView: View {
         let met = Coworker.all.filter { store.level(of: $0) > 0 }.count
         NavigationStack {
             ScrollView {
-                Text(L.t("\(met) of \(Coworker.all.count) met", "已認識 \(met) / \(Coworker.all.count) 位"))
+                Text(L.t("\(met) of \(Coworker.all.count) met"))
                     .font(.footnote.monospaced()).opacity(0.7)
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 14) {
                     ForEach(Coworker.all) { c in
@@ -22,7 +22,7 @@ struct RosterView: View {
                                 Text(level > 0 ? c.name : "???").font(.caption.weight(.semibold)).lineLimit(1)
                                 HStack(spacing: 4) {
                                     RarityBadge(rarity: c.rarity)
-                                    if level > 0 { Text("Lv \(level)").font(.caption2.monospaced()) }
+                                    if level > 0 { Text(verbatim: "Lv \(level)").font(.caption2.monospaced()) }
                                 }
                                 Text(level > 0 ? c.job : " ").font(.caption2).opacity(0.7).lineLimit(1)
                             }
@@ -37,10 +37,10 @@ struct RosterView: View {
             }
             .background(Theme.paper.ignoresSafeArea())
             .foregroundStyle(Theme.ink)
-            .navigationTitle(L.t("Roster", "同事名冊"))
+            .navigationTitle(L.t("Roster"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button(L.t("Done", "完成")) { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button(L.t("Done")) { dismiss() } }
             }
             .sheet(item: $selected) { RosterCard(coworker: $0).presentationDetents([.medium]) }
         }
@@ -65,15 +65,15 @@ struct RosterCard: View {
 
     private var whereToFind: String {
         if coworker.inPack && !store.available(coworker) {
-            return L.t("Comes with the Pantry Pals coworker pack.", "購買「茶水間夥伴」同事包後加入。")
+            return L.t("Comes with the Pantry Pals coworker pack.")
         }
         if !coworker.isFree && !coworker.inPack && !store.fullGame {
-            return L.t("Walks past the job market in the full game.", "完整版的人才市場才會出現。")
+            return L.t("Walks past the job market in the full game.")
         }
         if coworker.rarity == .ssr {
-            return L.t("Only shows up once you run your own firm.", "要等你自己開公司才會出現。")
+            return L.t("Only shows up once you run your own firm.")
         }
-        return L.t("Keep an eye on the job market.", "留意人才市場，總會走過來的。")
+        return L.t("Keep an eye on the job market.")
     }
 
     var body: some View {
@@ -92,9 +92,9 @@ struct RosterCard: View {
             }
             if met {
                 Text(coworker.intro).font(.callout.italic()).multilineTextAlignment(.center)
-                Text(L.t("Signature move: \(coworker.signature.name)", "招牌動作：\(coworker.signature.name)"))
+                Text(L.t("Signature move: \(coworker.signature.title)"))
                     .font(.caption.weight(.semibold))
-                Text(L.t("Level \(level)", "等級 \(level)")).font(.footnote.monospaced())
+                Text(L.t("Level \(level)")).font(.footnote.monospaced())
             } else {
                 Text(whereToFind).font(.callout).multilineTextAlignment(.center)
             }

@@ -52,106 +52,106 @@ enum Roasts {
         let dayNumber = Int(day.calendar.startOfDay(for: day.date).timeIntervalSince1970 / 86400)
         let hash = UInt64(bitPattern: Int64(dayNumber)) &* 2_654_435_761
         let pick = pool[Int(hash % UInt64(pool.count))]
-        return L.t(pick.en, pick.zh).replacingOccurrences(of: "{name}", with: bestName)
+        return L.t(pick.text).replacingOccurrences(of: "{name}", with: bestName)
     }
 
+    /// `{name}` is replaced with the employee of the month's name after the lookup.
     struct Line {
         let when: When
-        let en: String
-        let zh: String
+        let text: LocalizedStringResource
     }
 
     static let lines: [Line] = [
         // No focus today.
-        Line(when: .zeroFocus, en: "{name}: \"Zero minutes. Bold. I respect it.\"", zh: "{name}：「今天零分鐘，好有膽，我尊重。」"),
-        Line(when: .zeroFocus, en: "{name} did your shift for you. They'd like a raise.", zh: "{name}幫你上完了整天班，想談加薪。"),
-        Line(when: .zeroFocus, en: "The office ran on autopilot. The autopilot was {name}.", zh: "辦公室今天自動駕駛，駕駛員是{name}。"),
-        Line(when: .zeroFocus, en: "{name}: \"Rest days count too. Says so in my contract.\"", zh: "{name}：「休息日也算工作日，我合約上寫的。」"),
-        Line(when: .zeroFocus, en: "Your chair missed you. {name} sat in it, just to keep it warm.", zh: "你的椅子很想你，{name}先幫你坐熱了。"),
-        Line(when: .zeroFocus, en: "{name}: \"No meetings, no focus, no problems.\"", zh: "{name}：「沒開會、沒專注、沒煩惱。」"),
-        Line(when: .zeroFocus, en: "Today's KPI: existing. Achieved.", zh: "今日 KPI：活著。已達成。"),
-        Line(when: .zeroFocus, en: "{name} filed today under \"strategic recharge\".", zh: "{name}把今天歸檔為「策略性充電」。"),
+        Line(when: .zeroFocus, text: "{name}: \"Zero minutes. Bold. I respect it.\""),
+        Line(when: .zeroFocus, text: "{name} did your shift for you. They'd like a raise."),
+        Line(when: .zeroFocus, text: "The office ran on autopilot. The autopilot was {name}."),
+        Line(when: .zeroFocus, text: "{name}: \"Rest days count too. Says so in my contract.\""),
+        Line(when: .zeroFocus, text: "Your chair missed you. {name} sat in it, just to keep it warm."),
+        Line(when: .zeroFocus, text: "{name}: \"No meetings, no focus, no problems.\""),
+        Line(when: .zeroFocus, text: "Today's KPI: existing. Achieved."),
+        Line(when: .zeroFocus, text: "{name} filed today under \"strategic recharge\"."),
 
         // Working late.
-        Line(when: .lateNight, en: "{name}: \"It's dark outside. Are we a startup now?\"", zh: "{name}：「外面都黑了，我們變新創了嗎？」"),
-        Line(when: .lateNight, en: "{name} turned the lights off twice. You didn't notice.", zh: "{name}關了兩次燈，你都沒發現。"),
-        Line(when: .lateNight, en: "Overtime logged. {name} logged off three hours ago.", zh: "加班已記錄。{name}三小時前就下線了。"),
-        Line(when: .lateNight, en: "{name}: \"The moon is out. So should you be.\"", zh: "{name}：「月亮都上班了，你可以下班了。」"),
-        Line(when: .lateNight, en: "Night shift unlocked. Achievement: Owl Mode.", zh: "解鎖夜班成就：貓頭鷹模式。"),
-        Line(when: .lateNight, en: "{name} is asleep on the keyboard. That's on you.", zh: "{name}趴在鍵盤上睡著了，這要算你的。"),
-        Line(when: .lateNight, en: "{name}: \"Whatever it is, it'll still be broken tomorrow.\"", zh: "{name}：「不管是什麼，明天它還是會壞著。」"),
-        Line(when: .lateNight, en: "Late again. {name} has started leaving you snacks.", zh: "又加班了，{name}開始在你桌上放零食。"),
+        Line(when: .lateNight, text: "{name}: \"It's dark outside. Are we a startup now?\""),
+        Line(when: .lateNight, text: "{name} turned the lights off twice. You didn't notice."),
+        Line(when: .lateNight, text: "Overtime logged. {name} logged off three hours ago."),
+        Line(when: .lateNight, text: "{name}: \"The moon is out. So should you be.\""),
+        Line(when: .lateNight, text: "Night shift unlocked. Achievement: Owl Mode."),
+        Line(when: .lateNight, text: "{name} is asleep on the keyboard. That's on you."),
+        Line(when: .lateNight, text: "{name}: \"Whatever it is, it'll still be broken tomorrow.\""),
+        Line(when: .lateNight, text: "Late again. {name} has started leaving you snacks."),
 
         // Three hours or more.
-        Line(when: .marathon, en: "{name}: \"Three hours? Are you okay? Blink twice.\"", zh: "{name}：「三小時？你還好嗎？好的話眨兩下眼。」"),
-        Line(when: .marathon, en: "Certified Cubicling of the Day. {name} is mildly threatened.", zh: "本日卷王認證。{name}感到些許威脅。"),
-        Line(when: .marathon, en: "{name} has requested you be studied by science.", zh: "{name}申請把你送去做科學研究。"),
-        Line(when: .marathon, en: "Focus level: dangerously productive.", zh: "專注等級：危險地有生產力。"),
-        Line(when: .marathon, en: "{name}: \"Stretch. Water. Then keep going, legend.\"", zh: "{name}：「伸展、喝水，然後繼續，傳奇人物。」"),
-        Line(when: .marathon, en: "HR would like a word about your stamina.", zh: "人資想跟你聊聊你的體力。"),
-        Line(when: .marathon, en: "{name} is updating their résumé to \"worked with you\".", zh: "{name}履歷上新增一行：「曾與你共事」。"),
-        Line(when: .marathon, en: "You out-worked the coffee machine. It's resting now.", zh: "你比咖啡機還能撐，它已經去休息了。"),
+        Line(when: .marathon, text: "{name}: \"Three hours? Are you okay? Blink twice.\""),
+        Line(when: .marathon, text: "Certified Cubicling of the Day. {name} is mildly threatened."),
+        Line(when: .marathon, text: "{name} has requested you be studied by science."),
+        Line(when: .marathon, text: "Focus level: dangerously productive."),
+        Line(when: .marathon, text: "{name}: \"Stretch. Water. Then keep going, legend.\""),
+        Line(when: .marathon, text: "HR would like a word about your stamina."),
+        Line(when: .marathon, text: "{name} is updating their résumé to \"worked with you\"."),
+        Line(when: .marathon, text: "You out-worked the coffee machine. It's resting now."),
 
         // Under half an hour.
-        Line(when: .short, en: "{name}: \"Short shift. Quality over quantity, right?\"", zh: "{name}：「班雖短，重質不重量，對吧？」"),
-        Line(when: .short, en: "A cameo appearance. The office was honoured.", zh: "客串登場，辦公室深感榮幸。"),
-        Line(when: .short, en: "{name} barely had time to say hi.", zh: "{name}還來不及打招呼你就走了。"),
-        Line(when: .short, en: "Small steps still count. {name} counted them.", zh: "小小一步也算數，{name}幫你數了。"),
-        Line(when: .short, en: "{name}: \"Tomorrow, maybe one more round?\"", zh: "{name}：「明天要不要多上一輪？」"),
-        Line(when: .short, en: "Warm-up complete. Main event pending.", zh: "暖身完成，正式比賽待定。"),
+        Line(when: .short, text: "{name}: \"Short shift. Quality over quantity, right?\""),
+        Line(when: .short, text: "A cameo appearance. The office was honoured."),
+        Line(when: .short, text: "{name} barely had time to say hi."),
+        Line(when: .short, text: "Small steps still count. {name} counted them."),
+        Line(when: .short, text: "{name}: \"Tomorrow, maybe one more round?\""),
+        Line(when: .short, text: "Warm-up complete. Main event pending."),
 
         // Lots of sessions.
-        Line(when: .manySessions, en: "{name} lost count of your clock-ins. So did the clock.", zh: "{name}數不清你打了幾次卡，打卡機也數不清。"),
-        Line(when: .manySessions, en: "So many rounds. {name} is calling it a tournament.", zh: "上了這麼多輪，{name}說這是錦標賽。"),
-        Line(when: .manySessions, en: "{name}: \"In, out, in, out. Are you a door?\"", zh: "{name}：「進進出出的，你是門嗎？」"),
-        Line(when: .manySessions, en: "Consistency award goes to you. {name} made the trophy.", zh: "最佳穩定獎頒給你，獎盃是{name}做的。"),
+        Line(when: .manySessions, text: "{name} lost count of your clock-ins. So did the clock."),
+        Line(when: .manySessions, text: "So many rounds. {name} is calling it a tournament."),
+        Line(when: .manySessions, text: "{name}: \"In, out, in, out. Are you a door?\""),
+        Line(when: .manySessions, text: "Consistency award goes to you. {name} made the trophy."),
 
         // Special days.
-        Line(when: .holiday, en: "{name}: \"Working on a holiday? Festive dedication.\"", zh: "{name}：「節日還上班？好有節日氣氛的敬業。」"),
-        Line(when: .holiday, en: "Holiday pay unlocked. Just kidding, it's the usual.", zh: "解鎖節日加班費——開玩笑的，照舊。"),
-        Line(when: .holiday, en: "{name} decorated your desk while you weren't looking.", zh: "{name}趁你不注意佈置了你的桌子。"),
-        Line(when: .holiday, en: "Special day, special payslip. Same coins though.", zh: "特別的日子，特別的工資條。金幣倒是一樣。"),
-        Line(when: .holiday, en: "{name}: \"Go see your people. The office will wait.\"", zh: "{name}：「去陪重要的人吧，辦公室會等你。」"),
-        Line(when: .holiday, en: "The office party was {name} and a cupcake.", zh: "辦公室派對只有{name}和一個杯子蛋糕。"),
+        Line(when: .holiday, text: "{name}: \"Working on a holiday? Festive dedication.\""),
+        Line(when: .holiday, text: "Holiday pay unlocked. Just kidding, it's the usual."),
+        Line(when: .holiday, text: "{name} decorated your desk while you weren't looking."),
+        Line(when: .holiday, text: "Special day, special payslip. Same coins though."),
+        Line(when: .holiday, text: "{name}: \"Go see your people. The office will wait.\""),
+        Line(when: .holiday, text: "The office party was {name} and a cupcake."),
 
         // Fridays.
-        Line(when: .friday, en: "{name}: \"It's Friday. My brain clocked out at noon.\"", zh: "{name}：「星期五了，我的腦子中午就下班了。」"),
-        Line(when: .friday, en: "Friday payslip: the most beautiful document of the week.", zh: "星期五的工資條：一週最美的文件。"),
-        Line(when: .friday, en: "{name} has already mentally left for the weekend.", zh: "{name}的靈魂已經先去放週末了。"),
-        Line(when: .friday, en: "Week closed. {name} is shutting the windows.", zh: "本週結算，{name}正在關窗。"),
-        Line(when: .friday, en: "{name}: \"Don't open your laptop until Monday. Promise.\"", zh: "{name}：「答應我，週一前別打開電腦。」"),
-        Line(when: .friday, en: "TGIF. {name} brought snacks to celebrate.", zh: "感謝老天星期五，{name}帶了零食慶祝。"),
+        Line(when: .friday, text: "{name}: \"It's Friday. My brain clocked out at noon.\""),
+        Line(when: .friday, text: "Friday payslip: the most beautiful document of the week."),
+        Line(when: .friday, text: "{name} has already mentally left for the weekend."),
+        Line(when: .friday, text: "Week closed. {name} is shutting the windows."),
+        Line(when: .friday, text: "{name}: \"Don't open your laptop until Monday. Promise.\""),
+        Line(when: .friday, text: "TGIF. {name} brought snacks to celebrate."),
 
         // Mondays.
-        Line(when: .monday, en: "{name}: \"Monday survived. That's the whole review.\"", zh: "{name}：「撐過星期一，這就是整份考核。」"),
-        Line(when: .monday, en: "Monday payslip. {name} needs a second coffee.", zh: "星期一的工資條，{name}需要第二杯咖啡。"),
-        Line(when: .monday, en: "The week has started. {name} has not.", zh: "這週開始了，{name}還沒開始。"),
-        Line(when: .monday, en: "{name}: \"Only four more days. I counted twice.\"", zh: "{name}：「還有四天，我數了兩遍。」"),
-        Line(when: .monday, en: "Monday energy: borrowed from Friday.", zh: "星期一的能量：跟星期五借的。"),
-        Line(when: .monday, en: "{name} wore their serious face today. It lasted ten minutes.", zh: "{name}今天擺出認真臉，維持了十分鐘。"),
+        Line(when: .monday, text: "{name}: \"Monday survived. That's the whole review.\""),
+        Line(when: .monday, text: "Monday payslip. {name} needs a second coffee."),
+        Line(when: .monday, text: "The week has started. {name} has not."),
+        Line(when: .monday, text: "{name}: \"Only four more days. I counted twice.\""),
+        Line(when: .monday, text: "Monday energy: borrowed from Friday."),
+        Line(when: .monday, text: "{name} wore their serious face today. It lasted ten minutes."),
 
         // Weekends.
-        Line(when: .weekend, en: "{name}: \"Working on the weekend? I'm telling your friends.\"", zh: "{name}：「週末還上班？我要跟你朋友告狀。」"),
-        Line(when: .weekend, en: "Weekend shift. The office is quiet and slightly confused.", zh: "週末班，辦公室安靜又有點困惑。"),
-        Line(when: .weekend, en: "{name} came in wearing pyjamas. Dress code: weekend.", zh: "{name}穿睡衣來上班，服裝規定：週末。"),
-        Line(when: .weekend, en: "Side project energy. {name} approves.", zh: "滿滿副業能量，{name}表示讚許。"),
-        Line(when: .weekend, en: "{name}: \"Remember to touch some grass today.\"", zh: "{name}：「今天記得出去曬曬太陽。」"),
-        Line(when: .weekend, en: "Saturday or Sunday, the coins don't mind.", zh: "週六週日，金幣都不介意。"),
+        Line(when: .weekend, text: "{name}: \"Working on the weekend? I'm telling your friends.\""),
+        Line(when: .weekend, text: "Weekend shift. The office is quiet and slightly confused."),
+        Line(when: .weekend, text: "{name} came in wearing pyjamas. Dress code: weekend."),
+        Line(when: .weekend, text: "Side project energy. {name} approves."),
+        Line(when: .weekend, text: "{name}: \"Remember to touch some grass today.\""),
+        Line(when: .weekend, text: "Saturday or Sunday, the coins don't mind."),
 
         // Any other day.
-        Line(when: .any, en: "{name}: \"Solid day. Same time tomorrow?\"", zh: "{name}：「今天很穩，明天同一時間？」"),
-        Line(when: .any, en: "Employee of the month {name} would like to thank their manager: you.", zh: "本月最佳員工{name}感謝主管：也就是你。"),
-        Line(when: .any, en: "{name} has been carrying the team. Quietly. Smugly.", zh: "{name}默默扛起整個團隊，還有點得意。"),
-        Line(when: .any, en: "Another honest day's work. The coins agree.", zh: "又是踏實的一天，金幣也同意。"),
-        Line(when: .any, en: "{name}: \"We did a business today.\"", zh: "{name}：「我們今天有在做生意喔。」"),
-        Line(when: .any, en: "Today's mood: on time, on task, on snacks.", zh: "今日狀態：準時、專心、有零食。"),
-        Line(when: .any, en: "{name} wants this payslip framed.", zh: "{name}想把這張工資條裱起來。"),
-        Line(when: .any, en: "{name}: \"Not bad. Not bad at all.\"", zh: "{name}：「不錯喔，真的不錯。」"),
-        Line(when: .any, en: "The office plant grew 1 mm. Inspired by you.", zh: "辦公室盆栽長高了 1 公釐，被你激勵的。"),
-        Line(when: .any, en: "{name} says you're their favourite boss. You're their only boss.", zh: "{name}說你是他最喜歡的老闆。你也是唯一的老闆。"),
-        Line(when: .any, en: "Clocked out with dignity. {name} gave a slow clap.", zh: "有尊嚴地下班，{name}給你慢慢鼓掌。"),
-        Line(when: .any, en: "{name}: \"Tomorrow we hire someone to do the hiring.\"", zh: "{name}：「明天我們來雇一個負責雇人的人。」"),
-        Line(when: .any, en: "Payslip printed. The printer is proud of you.", zh: "工資條印好了，印表機為你驕傲。"),
-        Line(when: .any, en: "{name} is already planning tomorrow's coffee order.", zh: "{name}已經在規劃明天的咖啡訂單。"),
+        Line(when: .any, text: "{name}: \"Solid day. Same time tomorrow?\""),
+        Line(when: .any, text: "Employee of the month {name} would like to thank their manager: you."),
+        Line(when: .any, text: "{name} has been carrying the team. Quietly. Smugly."),
+        Line(when: .any, text: "Another honest day's work. The coins agree."),
+        Line(when: .any, text: "{name}: \"We did a business today.\""),
+        Line(when: .any, text: "Today's mood: on time, on task, on snacks."),
+        Line(when: .any, text: "{name} wants this payslip framed."),
+        Line(when: .any, text: "{name}: \"Not bad. Not bad at all.\""),
+        Line(when: .any, text: "The office plant grew 1 mm. Inspired by you."),
+        Line(when: .any, text: "{name} says you're their favourite boss. You're their only boss."),
+        Line(when: .any, text: "Clocked out with dignity. {name} gave a slow clap."),
+        Line(when: .any, text: "{name}: \"Tomorrow we hire someone to do the hiring.\""),
+        Line(when: .any, text: "Payslip printed. The printer is proud of you."),
+        Line(when: .any, text: "{name} is already planning tomorrow's coffee order."),
     ]
 }

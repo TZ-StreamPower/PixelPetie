@@ -25,7 +25,7 @@ struct CoinLabel: View {
 
     var body: some View {
         HStack(spacing: 3) {
-            Text("🪙").font(font)
+            Text(verbatim: "🪙").font(font)
             Text(L.coins(value)).font(font.monospacedDigit()).minimumScaleFactor(0.6).lineLimit(1)
         }
     }
@@ -47,7 +47,7 @@ struct OfficeSmallView: View {
                     .frame(maxWidth: .infinity)
             }
             Spacer(minLength: 0)
-            Text(L.t("Today", "今日")).font(.caption2).opacity(0.7)
+            Text(L.t("Today")).font(.caption2).opacity(0.7)
             CoinLabel(value: est.today, font: .title3.weight(.heavy))
             if focusing, let start = snapshot.focusStart, let end = snapshot.focusEnd {
                 FocusTimerText(start: start, end: end, pausedRemaining: nil)
@@ -84,17 +84,17 @@ struct OfficeMediumView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(snapshot.companyName).font(.caption.weight(.heavy)).lineLimit(1)
                 CoinLabel(value: est.today, font: .title2.weight(.heavy))
-                Text(L.t("today", "今日工資")).font(.caption2).opacity(0.7)
+                Text(L.t("today")).font(.caption2).opacity(0.7)
                 Spacer(minLength: 0)
                 if let start = snapshot.focusStart, let end = snapshot.focusEnd, snapshot.isFocusing(at: date) {
                     FocusTimerText(start: start, end: end, pausedRemaining: nil)
                         .font(.headline.monospacedDigit())
                         .foregroundStyle(Theme.accent)
                 } else if let left = snapshot.pausedRemaining {
-                    Text(L.t("Paused · \(L.clock(left))", "暫停 · \(L.clock(left))")).font(.caption.monospacedDigit())
+                    Text(L.t("Paused · \(L.clock(left))")).font(.caption.monospacedDigit())
                 } else {
                     Link(destination: AppGroup.clockInURL) {
-                        Text(L.t("Clock in", "上班"))
+                        Text(L.t("Clock in"))
                             .font(.subheadline.weight(.heavy))
                             .foregroundStyle(.white)
                             .frame(maxWidth: .infinity)
@@ -116,16 +116,16 @@ struct LockRectangularView: View {
     var body: some View {
         let est = snapshot.estimate(at: date)
         VStack(alignment: .leading, spacing: 1) {
-            Text("Cubiclings").font(.caption2.weight(.heavy)).widgetAccentable()
+            Text(verbatim: "Cubiclings").font(.caption2.weight(.heavy)).widgetAccentable()
             CoinLabel(value: est.today, font: .headline)
             if let start = snapshot.focusStart, let end = snapshot.focusEnd, snapshot.isFocusing(at: date) {
                 HStack(spacing: 4) {
-                    Text(L.t("Focusing", "專注中"))
+                    Text(L.t("Focusing"))
                     FocusTimerText(start: start, end: end, pausedRemaining: nil).monospacedDigit()
                 }
                 .font(.caption)
             } else {
-                Text(snapshot.pausedRemaining != nil ? L.t("Paused", "暫停中") : L.t("Off the clock", "下班中"))
+                Text(snapshot.pausedRemaining != nil ? L.t("Paused") : L.t("Off the clock"))
                     .font(.caption)
             }
         }
@@ -147,12 +147,12 @@ struct FocusActivityView: View {
                 HStack {
                     Text(attributes.companyName).font(.caption.weight(.heavy))
                     Spacer()
-                    Text(state.pausedRemaining == nil ? L.t("On the clock", "上班中") : L.t("Paused", "暫停中"))
+                    Text(state.pausedRemaining == nil ? L.t("On the clock") : L.t("Paused"))
                         .font(.caption2).opacity(0.7)
                 }
                 FocusTimerText(start: state.start, end: state.end, pausedRemaining: state.pausedRemaining)
                     .font(.system(size: 30, weight: .heavy, design: .monospaced))
-                Text(L.t("Shift pay ≈ 🪙 \(L.coins(state.estimatedPay))", "本輪薪水 ≈ 🪙 \(L.coins(state.estimatedPay))"))
+                Text(L.t("Shift pay ≈ 🪙 \(L.coins(state.estimatedPay))"))
                     .font(.caption.monospacedDigit())
             }
         }

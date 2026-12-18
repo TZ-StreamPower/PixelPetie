@@ -33,50 +33,50 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section(L.t("Shifts", "上班")) {
-                    Picker(L.t("Default shift", "預設時長"), selection: $minutes) {
-                        ForEach([15, 25, 45, 60], id: \.self) { Text(L.t("\($0) min", "\($0) 分鐘")).tag($0) }
+                Section(L.t("Shifts")) {
+                    Picker(L.t("Default shift"), selection: $minutes) {
+                        ForEach([15, 25, 45, 60], id: \.self) { Text(L.t("\($0) min")).tag($0) }
                     }
-                    Toggle(L.t("Payslip reminder", "工資條提醒"), isOn: $remindersOn)
+                    Toggle(L.t("Payslip reminder"), isOn: $remindersOn)
                         .onChange(of: remindersOn) { _, _ in syncReminders() }
                     if remindersOn {
-                        DatePicker(L.t("Clock-out time", "下班時間"), selection: reminderTime, displayedComponents: .hourAndMinute)
+                        DatePicker(L.t("Clock-out time"), selection: reminderTime, displayedComponents: .hourAndMinute)
                     }
-                    Toggle(L.t("Sound effects", "音效"), isOn: $soundOn)
+                    Toggle(L.t("Sound effects"), isOn: $soundOn)
                 }
-                Section(L.t("Language", "語言")) {
-                    Picker(L.t("Language", "語言"), selection: $language) {
-                        Text(L.t("Follow system", "跟隨系統")).tag("")
-                        Text("English").tag("en")
-                        Text("繁體中文").tag("zh-Hant")
+                Section(L.t("Language")) {
+                    Picker(L.t("Language"), selection: $language) {
+                        Text(L.t("Follow system")).tag("")
+                        Text(verbatim: "English").tag("en")
+                        Text(verbatim: "繁體中文").tag("zh-Hant")
                     }
                     .pickerStyle(.inline)
                     .labelsHidden()
                 }
-                Section(L.t("Purchases", "購買")) {
-                    Button(store.fullGame ? L.t("Full game ✓", "完整版 ✓") : L.t("Unlock the full game", "解鎖完整版")) {
+                Section(L.t("Purchases")) {
+                    Button(store.fullGame ? L.t("Full game ✓") : L.t("Unlock the full game")) {
                         showingUnlock = true
                     }
-                    Button(store.pantryPack ? L.t("Pantry Pals pack ✓", "茶水間同事包 ✓") : L.t("Coworker pack: Pantry Pals", "同事包：茶水間夥伴")) {
+                    Button(store.pantryPack ? L.t("Pantry Pals pack ✓") : L.t("Coworker pack: Pantry Pals")) {
                         showingUnlock = true
                     }
-                    Button(L.t("Restore purchases", "恢復購買")) { Task { await purchases.restore() } }
+                    Button(L.t("Restore purchases")) { Task { await purchases.restore() } }
                     if let message = purchases.message { Text(message).font(.footnote) }
                     if store.supporter {
-                        Text(L.t("Thank you for supporting Cubiclings ♥", "謝謝你支持卷王小崽 ♥")).font(.footnote)
+                        Text(L.t("Thank you for supporting Cubiclings ♥")).font(.footnote)
                     }
                 }
                 Section {
-                    Link(L.t("Privacy policy", "隱私權政策"), destination: Links.privacy)
-                    Link(L.t("Contact us", "聯絡我們"), destination: Links.contact)
-                    LabeledContent(L.t("Version", "版本"),
+                    Link(L.t("Privacy policy"), destination: Links.privacy)
+                    Link(L.t("Contact us"), destination: Links.contact)
+                    LabeledContent(L.t("Version"),
                                    value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
                 }
             }
-            .navigationTitle(L.t("Settings", "設定"))
+            .navigationTitle(L.t("Settings"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button(L.t("Done", "完成")) { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button(L.t("Done")) { dismiss() } }
             }
             .sheet(isPresented: $showingUnlock) { UnlockView() }
         }

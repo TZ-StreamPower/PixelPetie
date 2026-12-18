@@ -48,7 +48,7 @@ final class EntitlementTests: XCTestCase {
         XCTAssertEqual(synced, 1)
         XCTAssertTrue(store.supporter)
         XCTAssertFalse(store.fullGame)
-        XCTAssertEqual(purchases.message, L.t("Purchases restored.", "已恢復購買。"))
+        XCTAssertEqual(purchases.message, L.t("Purchases restored."))
     }
 
     func testRefundTakesTheUnlockBack() async {
@@ -69,12 +69,12 @@ final class EntitlementTests: XCTestCase {
         let purchases = makePurchases(store)
         await purchases.restore()
         XCTAssertFalse(store.fullGame)
-        XCTAssertEqual(purchases.message, L.t("No purchases found for this Apple ID.", "這個 Apple ID 沒有購買紀錄。"))
+        XCTAssertEqual(purchases.message, L.t("No purchases found for this Apple ID."))
     }
 
     func testBuyWithoutStoreShowsMessage() async {
         let purchases = makePurchases(makeStore())
         await purchases.buy(Purchases.ID.fullGame)  // products never loaded
-        XCTAssertEqual(purchases.message, L.t("The App Store isn't reachable right now.", "暫時連不上 App Store。"))
+        XCTAssertEqual(purchases.message, L.t("The App Store isn't reachable right now."))
     }
 }

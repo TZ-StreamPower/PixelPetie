@@ -17,6 +17,8 @@ jobs:
           python3 tools/sprite_compiler.py --check
           python3 tools/scene_compiler.py --check
           python3 tools/item_compiler.py --check
+      - name: iOS String Catalog covers every string in zh-Hant
+        run: python3 tools/check_strings.py
       - name: Build & test core
         run: |
           cmake -S . -B build -DPIXELPETIE_BUILD_DESKTOP=OFF

@@ -8,16 +8,16 @@ struct StoreFrameView: View {
 
     private var caption: (title: String, subtitle: String) {
         switch page {
-        case 1: return (L.t("Focus pays. Literally.", "專注就有薪水"),
-                        L.t("Every focused minute pays your crew", "每專注一分鐘，同事們就領一分鐘薪水"))
-        case 2: return (L.t("Hire a pixel crew", "雇用你的像素同事"),
-                        L.t("18 coworkers, each with a work style", "18 位同事，捲王、摸魚各有個性"))
-        case 3: return (L.t("Job hop to bigger offices", "一路跳槽到自己開公司"),
-                        L.t("Garage to startup to your own firm", "車庫、新創、大廠，最後自己當老闆"))
-        case 4: return (L.t("Share today's payslip", "分享今日工資條"),
-                        L.t("With a one-liner from your coworkers", "還有同事的一句吐槽"))
-        default: return (L.t("On your Lock Screen", "鎖定畫面也看得到"),
-                         L.t("Live Activity, Dynamic Island and widgets", "即時動態、靈動島和小工具"))
+        case 1: return (L.t("Focus pays. Literally."),
+                        L.t("Every focused minute pays your crew"))
+        case 2: return (L.t("Hire a pixel crew"),
+                        L.t("18 coworkers, each with a work style"))
+        case 3: return (L.t("Job hop to bigger offices"),
+                        L.t("Garage to startup to your own firm"))
+        case 4: return (L.t("Share today's payslip"),
+                        L.t("With a one-liner from your coworkers"))
+        default: return (L.t("On your Lock Screen"),
+                         L.t("Live Activity, Dynamic Island and widgets"))
         }
     }
 

@@ -18,7 +18,7 @@ struct WidgetSnapshot: Codable, Equatable {
 
     static let offlineCapSeconds: TimeInterval = 8 * 3600
 
-    var companyName: String { L.t(companyEn, companyZh) }
+    var companyName: String { L.pick(companyEn, companyZh) }
 
     /// The coworker the widgets show: the rarest one at a desk other than Petie, else Petie.
     var featured: Int { Self.featured(desks: desks) }

@@ -33,7 +33,7 @@ struct SpriteView: View {
                 .interpolation(.none)
                 .resizable()
                 .frame(width: size, height: size)
-                .accessibilityLabel(grey ? L.t("Unknown coworker", "神秘同事") : coworker.name)
+                .accessibilityLabel(grey ? L.t("Unknown coworker") : coworker.name)
         } else {
             Color.clear.frame(width: size, height: size)
         }
