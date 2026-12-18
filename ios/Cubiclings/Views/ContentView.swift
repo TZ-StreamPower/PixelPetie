@@ -16,6 +16,7 @@ struct ContentView: View {
                     DeskGridView()
                     if store.tutorial >= .meetCat {
                         CandidateCard()
+                        if store.tutorial == .done { WorkOrdersCard() }
                         HopCard().id("hop")
                     }
                 }

@@ -54,6 +54,12 @@
 - [x] 核心：同事数 21 → 24、权益位 `kPack2`；两个同事包互相独立；Pantry Pals 时代的存档（21 项数组）照常读取
 - [ ] 第三个同事包（候选：节日限定）
 
+## Cubiclings 留存
+
+- [x] 工单（[07 首发方案](strategy/07-ios-launch-plan.md#1-玩法怎么从电脑搬到手机)里的「完成一条待办拿一笔奖金」）：主界面「工单」卡片 + 清单页，写待办、点一下完成；每天前 3 张发奖金，每张 = 当前专注时薪 × 5 分钟（随同事和公司增长，空办公室也至少 1 个 N 同事的 5 分钟），第 4 张起照常完成但不发钱；奖金不记在任何同事名下（不影响本月最佳员工）；工资条多一行「工单」
+- [x] 核心：`Office::completeOrder` / `ordersLeftToday`、`Economy::orderBonusMinutes` / `ordersPerDay`、存档字段 `todayOrders`（跨天归零）；待办标题只存在手机上（`orders.json`，和存档同目录），不进核心
+- [ ] 内测后按数据调整每天张数和奖金
+
 ## Cubiclings 上架准备
 
 - [x] App 图标：像素 Petie 在工位敲键盘（`tools/make_app_icon.py` 用核心精灵生成，1024×1024）

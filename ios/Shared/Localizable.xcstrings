@@ -91,6 +91,16 @@
         }
       }
     },
+    "%lld open" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 張待處理"
+          }
+        }
+      }
+    },
     "18 coworkers, each with a work style" : {
       "localizations" : {
         "zh-Hant" : {
@@ -147,6 +157,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "會計。你口袋裡的零錢我已經算好了。"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新增"
+          }
+        }
+      }
+    },
+    "Add a to-do. Close it for a bonus." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "寫下待辦，完成就領獎金。"
           }
         }
       }
@@ -237,6 +267,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "咖啡豆拉了 64 杯濃縮，整間公司都靠它運轉。"
+          }
+        }
+      }
+    },
+    "Bonus 🪙 %@ · %lld left today" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "獎金 🪙 %1$@ · 今天還剩 %2$lld 張"
           }
         }
       }
@@ -428,6 +468,26 @@
         }
       }
     },
+    "Closed today" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天完成"
+          }
+        }
+      }
+    },
+    "Closes the order" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成這張工單"
+          }
+        }
+      }
+    },
     "Closing the deal" : {
       "localizations" : {
         "zh-Hant" : {
@@ -544,6 +604,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "預設時長"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除"
           }
         }
       }
@@ -704,6 +774,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這裡歡迎每個人。週五有零食。"
+          }
+        }
+      }
+    },
+    "Expense report" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "報帳"
           }
         }
       }
@@ -1448,6 +1528,16 @@
         }
       }
     },
+    "New work order" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新增工單"
+          }
+        }
+      }
+    },
     "Night shift unlocked. Achievement: Owl Mode." : {
       "localizations" : {
         "zh-Hant" : {
@@ -1668,12 +1758,42 @@
         }
       }
     },
+    "Open" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待處理"
+          }
+        }
+      }
+    },
     "Optional. It just helps a tiny studio keep going." : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "完全自願，用來支持小團隊繼續做下去。"
+          }
+        }
+      }
+    },
+    "Order closed! +🪙 %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工單完成！+🪙 %@"
+          }
+        }
+      }
+    },
+    "Order closed. Today's bonuses are claimed; more tomorrow." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工單完成。今天的獎金領完了，明天再來。"
           }
         }
       }
@@ -2024,6 +2144,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "遠端小組同事包 ✓"
+          }
+        }
+      }
+    },
+    "Reply to the client" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回覆客戶"
           }
         }
       }
@@ -2575,6 +2705,16 @@
         }
       }
     },
+    "The first %lld orders you close each day pay 🪙 %@ each: %lld left today. The bonus grows with your team." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每天前 %1$lld 張完成的工單各發 🪙 %2$@ 獎金，今天還剩 %3$lld 張。同事越多，獎金越高。"
+          }
+        }
+      }
+    },
     "The office party was {name} and a cupcake." : {
       "localizations" : {
         "zh-Hant" : {
@@ -2681,6 +2821,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今日 KPI：活著。已達成。"
+          }
+        }
+      }
+    },
+    "Today's bonuses claimed" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天的獎金領完了"
           }
         }
       }
@@ -2801,6 +2951,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已解鎖，謝謝支持！"
+          }
+        }
+      }
+    },
+    "Update the slides" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "改簡報"
           }
         }
       }
@@ -2941,6 +3101,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "還有同事的一句吐槽"
+          }
+        }
+      }
+    },
+    "Work orders" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工單"
           }
         }
       }

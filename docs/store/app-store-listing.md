@@ -64,6 +64,9 @@ A new job seeker walks past every 90 seconds. Hire them with your wages, or hire
 JOB HOP
 Fill your desks, save up and bring the right team, then job hop from a garage workshop to a startup, big tech, a listed company and finally your own firm. Each hop multiplies everyone's wages.
 
+WORK ORDERS
+Jot down today's to-dos. Close one and the office pays a bonus: the first three each day pay out, and the bonus grows with your team.
+
 DAILY PAYSLIP
 Clock out and get today's payslip: focus minutes, shifts, today's pay, employee of the month and a one-liner from your coworkers. Share it in 9:16 or 3:4.
 
@@ -109,6 +112,9 @@ No sign-in needed. To test purchases: tap the grey silhouette in the Job market 
 
 跳槽
 坐滿工位、存夠錢、湊齊指定的同事，就能從車庫工作室跳到新創公司、大廠、上市公司，最後自己開公司。每跳一次，所有人的薪水都會翻倍成長。
+
+工單
+寫下今天的待辦，完成一張就發一筆獎金：每天前三張有獎金，同事越多獎金越高。
 
 今日工資條
 下班後收到今日工資條：專注工時、上班輪次、今日工資、本月最佳員工，還有同事的一句吐槽。可選 9:16 或 3:4 分享。

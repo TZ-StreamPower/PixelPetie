@@ -156,6 +156,34 @@ final class OfficeStoreTests: XCTestCase {
         XCTAssertGreaterThan(wav.count, 44)
     }
 
+    func testWorkOrdersPayACappedDailyBonusAndPersist() {
+        let store = makeStore()
+        XCTAssertFalse(store.addOrder("   "))
+        for title in ["Inbox zero", "Expenses", "Slides", "Call the bank"] { XCTAssertTrue(store.addOrder(title)) }
+        XCTAssertEqual(store.orders.open.count, 4)
+        XCTAssertEqual(store.ordersLeftToday, 3)
+        let bonus = store.orderBonus
+        XCTAssertGreaterThan(bonus, 0)
+        let wallet = store.wallet
+        let ids = store.orders.open.map(\.id)
+        XCTAssertEqual(store.closeOrder(ids[0]), bonus)
+        XCTAssertNil(store.closeOrder(ids[0]))  // closing twice pays once
+        XCTAssertEqual(store.wallet, wallet + bonus, accuracy: 0.001)
+        store.closeOrder(ids[1])
+        store.closeOrder(ids[2])
+        XCTAssertEqual(store.ordersLeftToday, 0)
+        XCTAssertEqual(store.closeOrder(ids[3]), 0)  // the fourth closes without pay
+        XCTAssertEqual(store.payslipData().orders, 3)
+        XCTAssertEqual(store.orders.closedToday(now: date).count, 4)
+
+        // A relaunch keeps the board; tomorrow yesterday's closed orders are gone and bonuses are back.
+        XCTAssertTrue(store.addOrder("Tomorrow's thing"))
+        date += 86_400
+        let next = makeStore()
+        XCTAssertEqual(next.orders.items.map(\.title), ["Tomorrow's thing"])
+        XCTAssertEqual(next.ordersLeftToday, 3)
+    }
+
     func testEveryCoworkerHasNamesIntroAndWorkClothes() {
         XCTAssertEqual(Coworker.all.count, 24)
         for c in Coworker.all {

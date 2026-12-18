@@ -86,6 +86,10 @@ final class OfficeStore: ObservableObject {
     @Published var showingPayslip = false
     /// True for a few seconds after a shift runs to the end (full-attendance bonus).
     @Published private(set) var celebrating = false
+    /// The work-order board (to-dos). Closing one pays a bonus for the first few each day.
+    @Published private(set) var orders: WorkOrderList
+    /// Coins the last closed order paid, shown briefly on the board.
+    @Published var lastOrderBonus: Double?
     /// Live Activity, notifications and widgets; nil in tests and the demo office.
     weak var hooks: OfficeStoreHooks?
 
@@ -116,6 +120,7 @@ final class OfficeStore: ObservableObject {
         self.saveURL = saveURL
         self.clock = clock
         self.defaults = defaults
+        self.orders = WorkOrderList(url: saveURL.deletingLastPathComponent().appendingPathComponent("orders.json"))
         ppo_set_utc_offset(office, Int32(TimeZone.current.secondsFromGMT()))
         if !load() {
             ppo_start(office, now, UInt32.random(in: 1...UInt32.max))
@@ -127,6 +132,7 @@ final class OfficeStore: ObservableObject {
         if ppo_tutorial_pending(office) == 0 && step < .payslipHint { step = .done }  // older saves
         tutorial = step
         syncTutorial()
+        orders.prune(now: clock())
     }
 
     /// A filled-in office for screenshots and previews (launch argument `-demo`, plus `-focus`).
@@ -155,6 +161,10 @@ final class OfficeStore: ObservableObject {
 
         """
         _ = text.withCString { ppo_load(store.office, $0) }
+        store.orders = WorkOrderList(url: url.deletingLastPathComponent().appendingPathComponent("orders.json"))
+        for title in [L.t("Reply to the client"), L.t("Expense report"), L.t("Update the slides")] {
+            store.orders.add(title, now: store.clock())
+        }
         ppo_set_utc_offset(store.office, 0)
         if focusing {
             _ = ppo_start_focus(store.office, now - 7 * 60 - 12, 25)
@@ -385,6 +395,43 @@ final class OfficeStore: ObservableObject {
         return earned
     }
 
+    // MARK: - Work orders
+
+    /// Coins the next paid order earns (scales with the team and company).
+    var orderBonus: Double { _ = revision; return ppo_order_bonus(office) }
+    var ordersLeftToday: Int { _ = revision; return Int(ppo_orders_left_today(office, now)) }
+    var ordersPerDay: Int { Int(ppo_orders_per_day(office)) }
+
+    @discardableResult
+    func addOrder(_ title: String) -> Bool {
+        guard orders.add(title, now: clock()) != nil else { return false }
+        orders.save()
+        return true
+    }
+
+    /// Ticks an order off. Returns the bonus it paid (0 once today's paid orders are used up), or nil
+    /// if the order was already closed.
+    @discardableResult
+    func closeOrder(_ id: UUID) -> Double? {
+        guard orders.open.contains(where: { $0.id == id }) else { return nil }
+        let bonus = ppo_complete_order(office, now)
+        _ = orders.close(id, now: clock(), bonus: bonus)
+        orders.save()
+        lastOrderBonus = bonus
+        if bonus > 0 {
+            Sound.play(.coins)
+            save()
+            hooks?.officeChanged(self)
+        }
+        changed()
+        return bonus
+    }
+
+    func removeOrder(_ id: UUID) {
+        orders.remove(id)
+        orders.save()
+    }
+
     // MARK: - Payslip
 
     func payslipData() -> PayslipData {
@@ -395,7 +442,8 @@ final class OfficeStore: ObservableObject {
         let date = clock()
         let roast = Roasts.line(for: .init(focusMinutes: Int(p.focus_min), sessions: Int(p.sessions), date: date),
                                 best: best)
-        return PayslipData(date: date, focusMinutes: Int(p.focus_min), sessions: Int(p.sessions), earned: p.earned,
+        return PayslipData(date: date, focusMinutes: Int(p.focus_min), sessions: Int(p.sessions),
+                           orders: Int(p.orders), earned: p.earned,
                            lifetime: p.lifetime, best: best, companyName: company.name, crew: crew, roast: roast)
     }
 

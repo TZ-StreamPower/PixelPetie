@@ -18,6 +18,8 @@ struct CubiclingsApp: App {
         // UI tests: `-reset` starts a brand-new office; `-timeShift N` moves the clock N seconds ahead.
         if args.contains("-reset") {
             try? FileManager.default.removeItem(at: OfficeStore.defaultSaveURL)
+            try? FileManager.default.removeItem(at: OfficeStore.defaultSaveURL.deletingLastPathComponent()
+                .appendingPathComponent("orders.json"))
             for key in ["tutorialStep", "focusMinutes", "remindersOn"] { UserDefaults.standard.removeObject(forKey: key) }
         }
         if let i = args.firstIndex(of: "-timeShift"), i + 1 < args.count, let shift = TimeInterval(args[i + 1]) {
