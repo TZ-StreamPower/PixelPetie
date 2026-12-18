@@ -13,7 +13,7 @@
 namespace pixelpetie {
 namespace office {
 
-constexpr int kCoworkerCount = 21;   // 18 base (one per species, sprites::SpeciesId order) + packs
+constexpr int kCoworkerCount = 24;   // 18 base (one per species, sprites::SpeciesId order) + packs
 constexpr int kBaseCoworkerCount = 18;
 constexpr int kCompanyCount = 5;
 constexpr int kMaxDesks = 12;
@@ -30,7 +30,7 @@ struct CoworkerDef {
   WorkStyle style;
   Rarity rarity;
   bool free;     // available without the full-game unlock
-  uint8_t pack;  // 0 = base game; otherwise needs that coworker pack (Entitlement kPack1 for 1)
+  uint8_t pack;  // 0 = base game; otherwise needs that coworker pack (see packEntitlement)
 };
 
 struct CompanyDef {
@@ -51,10 +51,10 @@ extern const CompanyDef kCompanies[kCompanyCount];
 enum : uint8_t { kMochi = 0, kOfficeCat = 11, kLazyBear = 12 };
 
 // Store entitlements, set by the platform after it verifies a purchase.
-enum Entitlement : uint8_t { kFullGame = 1u << 0, kSupporter = 1u << 1, kPack1 = 1u << 2 };
+enum Entitlement : uint8_t { kFullGame = 1u << 0, kSupporter = 1u << 1, kPack1 = 1u << 2, kPack2 = 1u << 3 };
 
-// Entitlement bit that unlocks a coworker pack (pack 1 = "Pantry Pals").
-constexpr uint8_t packEntitlement(uint8_t pack) { return pack == 1 ? kPack1 : 0; }
+// Entitlement bit that unlocks a coworker pack (pack 1 = "Pantry Pals", pack 2 = "Remote Crew").
+constexpr uint8_t packEntitlement(uint8_t pack) { return pack == 1 ? kPack1 : pack == 2 ? kPack2 : 0; }
 
 // All balancing numbers. Tests and tools/office_sim.cpp read from here.
 struct Economy {

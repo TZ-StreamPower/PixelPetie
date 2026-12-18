@@ -55,7 +55,7 @@ struct Coworker: Hashable, Identifiable {
     var rarity: Rarity { Rarity(rawValue: Int(info.rarity)) ?? .n }
     var style: WorkStyle { WorkStyle(rawValue: Int(info.style)) ?? .balanced }
     var isFree: Bool { info.is_free != 0 }
-    /// 0 = base game, 1 = the Pantry Pals pack.
+    /// 0 = base game, 1 = the Pantry Pals pack, 2 = the Remote Crew pack.
     var pack: Int { Int(info.pack) }
     var inPack: Bool { pack != 0 }
 
@@ -86,6 +86,9 @@ struct Coworker: Hashable, Identifiable {
         "barista": "Bean Barista",
         "friday_cat": "Friday Cat",
         "onsen_capybara": "Onsen Capy",
+        "nomad_husky": "Nomad Husky",
+        "timezone_ghost": "Time-zone Ghost",
+        "pajama_bear": "Pajama Bear",
     ]
 
     /// One-line self-introduction (PRD 4.2), shown in the roster and on the coworker card.
@@ -115,6 +118,9 @@ struct Coworker: Hashable, Identifiable {
         "barista": "Runs the pantry espresso machine. Knows everyone's order and every secret.",
         "friday_cat": "Plans the team outings. Mostly plans for Friday.",
         "onsen_capybara": "Wellness coach. Prescribes hot baths and long breaks.",
+        "nomad_husky": "Works from a different café every week. Ask about the Wi-Fi.",
+        "timezone_ghost": "Overseas engineer. Says good morning at midnight.",
+        "pajama_bear": "Works from home. Camera off, for reasons.",
     ]
 
     /// What they say on their first day (shown under the job market after a hire).
@@ -149,6 +155,9 @@ struct Coworker: Hashable, Identifiable {
         "barista": "Oat flat white, right? I remembered.",
         "friday_cat": "Is it Friday yet? I brought balloons just in case.",
         "onsen_capybara": "Shoulders down. Deep breath. Now, about your posture.",
+        "nomad_husky": "Hi from the beach! You're breaking up a bit.",
+        "timezone_ghost": "Morning! Or night. Whichever it is for you.",
+        "pajama_bear": "Can you hear me? I'll keep my camera off.",
     ]
 
     static let boasts: [String: LocalizedStringResource] = [
@@ -173,6 +182,9 @@ struct Coworker: Hashable, Identifiable {
         "barista": "Bean Barista pulled 64 shots. The office ran on them.",
         "friday_cat": "Friday Cat booked karaoke for a Tuesday. Bold.",
         "onsen_capybara": "Onsen Capy got three people to stand up and stretch. A record.",
+        "nomad_husky": "Nomad Husky shipped from four cafés and one airport.",
+        "timezone_ghost": "Time-zone Ghost fixed everything while you slept.",
+        "pajama_bear": "Pajama Bear never left bed and still beat everyone.",
     ]
 
     static let all: [Coworker] = (0..<UInt8(PPO_COWORKERS)).compactMap { Coworker(index: $0) }
@@ -221,6 +233,9 @@ extension Coworker {
         "barista": SignatureMove(frames: [.workLeft, .workRight, .happy, .wink], name: "Latte art"),
         "friday_cat": SignatureMove(frames: [.starry, .celebrate, .laugh, .celebrate], name: "It's Friday!"),
         "onsen_capybara": SignatureMove(frames: [.sleepy, .love, .sleepy, .happy], name: "Hot spring break"),
+        "nomad_husky": SignatureMove(frames: [.lookLeft, .lookRight, .shock, .celebrate], name: "Hunting for Wi-Fi"),
+        "timezone_ghost": SignatureMove(frames: [.yawn, .wave, .workLeft, .workRight], name: "Midnight stand-up"),
+        "pajama_bear": SignatureMove(frames: [.wave, .wink, .sleepy, .sleep], name: "You're on mute"),
     ]
 }
 

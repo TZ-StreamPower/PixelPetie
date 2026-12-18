@@ -60,6 +60,9 @@ struct SettingsView: View {
                     Button(store.pantryPack ? L.t("Pantry Pals pack ✓") : L.t("Coworker pack: Pantry Pals")) {
                         showingUnlock = true
                     }
+                    Button(store.remoteCrewPack ? L.t("Remote Crew pack ✓") : L.t("Coworker pack: Remote Crew")) {
+                        showingUnlock = true
+                    }
                     Button(L.t("Restore purchases")) { Task { await purchases.restore() } }
                     if let message = purchases.message { Text(message).font(.footnote) }
                     if store.supporter {

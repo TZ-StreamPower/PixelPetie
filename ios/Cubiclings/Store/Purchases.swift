@@ -10,7 +10,9 @@ final class Purchases: ObservableObject {
         static let supporter = "com.pixelpetie.cubiclings.supporter"
         /// Coworker pack 1, "Pantry Pals" (v1.1).
         static let pantryPack = "com.pixelpetie.cubiclings.pack1"
-        static let all = [fullGame, supporter, pantryPack]
+        /// Coworker pack 2, "Remote Crew" (v1.1).
+        static let remoteCrewPack = "com.pixelpetie.cubiclings.pack2"
+        static let all = [fullGame, supporter, pantryPack, remoteCrewPack]
     }
 
     @Published private(set) var products: [String: Product] = [:]
@@ -30,6 +32,7 @@ final class Purchases: ObservableObject {
         if owned.contains(ID.fullGame) { bits |= UInt8(PPO_ENT_FULL_GAME) }
         if owned.contains(ID.supporter) { bits |= UInt8(PPO_ENT_SUPPORTER) }
         if owned.contains(ID.pantryPack) { bits |= UInt8(PPO_ENT_PACK1) }
+        if owned.contains(ID.remoteCrewPack) { bits |= UInt8(PPO_ENT_PACK2) }
         return bits
     }
 
@@ -103,6 +106,7 @@ final class Purchases: ObservableObject {
         try? await syncWithAppStore()
         await refreshEntitlements()
         message = store?.fullGame == true || store?.supporter == true || store?.pantryPack == true
+            || store?.remoteCrewPack == true
             ? L.t("Purchases restored.")
             : L.t("No purchases found for this Apple ID.")
     }

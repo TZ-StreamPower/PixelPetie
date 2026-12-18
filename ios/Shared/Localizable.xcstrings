@@ -51,6 +51,16 @@
         }
       }
     },
+    "%lld coworkers who work from anywhere, each with work clothes and a signature move" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld 位在哪都能上班的新同事，各有工作服和招牌動作"
+          }
+        }
+      }
+    },
     "%lld min" : {
       "localizations" : {
         "zh-Hant" : {
@@ -271,6 +281,16 @@
         }
       }
     },
+    "Can you hear me? I'll keep my camera off." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "聽得到嗎？我先不開鏡頭喔。"
+          }
+        }
+      }
+    },
     "Capybara" : {
       "localizations" : {
         "zh-Hant" : {
@@ -428,6 +448,16 @@
         }
       }
     },
+    "Comes with the Remote Crew coworker pack." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購買「遠端小組」同事包後加入。"
+          }
+        }
+      }
+    },
     "Company" : {
       "localizations" : {
         "zh-Hant" : {
@@ -474,6 +504,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "同事包：茶水間夥伴"
+          }
+        }
+      }
+    },
+    "Coworker pack: Remote Crew" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同事包：遠端小組"
           }
         }
       }
@@ -858,6 +898,16 @@
         }
       }
     },
+    "Get the Remote Crew pack to hire" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購買遠端小組同事包即可雇用"
+          }
+        }
+      }
+    },
     "Get the pack" : {
       "localizations" : {
         "zh-Hant" : {
@@ -914,6 +964,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請問重開機了嗎？"
+          }
+        }
+      }
+    },
+    "Hi from the beach! You're breaking up a bit." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "海邊跟大家問好！你那邊有點卡。"
           }
         }
       }
@@ -994,6 +1054,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "週五緊急上線"
+          }
+        }
+      }
+    },
+    "Hunting for Wi-Fi" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尋找 Wi-Fi"
           }
         }
       }
@@ -1288,6 +1358,16 @@
         }
       }
     },
+    "Midnight stand-up" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "半夜站會"
+          }
+        }
+      }
+    },
     "Minutes" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1314,6 +1394,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "星期一的工資條，{name}需要第二杯咖啡。"
+          }
+        }
+      }
+    },
+    "Morning! Or night. Whichever it is for you." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "早安！還是晚安，看你那邊幾點。"
           }
         }
       }
@@ -1404,6 +1494,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "目前沒有人。"
+          }
+        }
+      }
+    },
+    "Nomad Husky" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遊牧哈士奇"
+          }
+        }
+      }
+    },
+    "Nomad Husky shipped from four cafés and one airport." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遊牧哈士奇在四間咖啡廳和一個機場交了貨。"
           }
         }
       }
@@ -1568,6 +1678,16 @@
         }
       }
     },
+    "Overseas engineer. Says good morning at midnight." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "海外工程師。半夜跟你說早安。"
+          }
+        }
+      }
+    },
     "Overtime logged. {name} logged off three hours ago." : {
       "localizations" : {
         "zh-Hant" : {
@@ -1584,6 +1704,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "工資條"
+          }
+        }
+      }
+    },
+    "Pajama Bear" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡衣熊"
+          }
+        }
+      }
+    },
+    "Pajama Bear never left bed and still beat everyone." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "睡衣熊沒下過床，業績還是第一。"
           }
         }
       }
@@ -1864,6 +2004,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "18:30 提醒我"
+          }
+        }
+      }
+    },
+    "Remote Crew joined. Say hi on the call!" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遠端小組已加入，上線打個招呼吧！"
+          }
+        }
+      }
+    },
+    "Remote Crew pack ✓" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "遠端小組同事包 ✓"
           }
         }
       }
@@ -2485,6 +2645,26 @@
         }
       }
     },
+    "Time-zone Ghost" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時差飄飄"
+          }
+        }
+      }
+    },
+    "Time-zone Ghost fixed everything while you slept." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "時差飄飄趁你睡覺把問題全修好了。"
+          }
+        }
+      }
+    },
     "Today" : {
       "localizations" : {
         "zh-Hant" : {
@@ -2765,6 +2945,26 @@
         }
       }
     },
+    "Works from a different café every week. Ask about the Wi-Fi." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每週換一間咖啡廳上班。問就是在找 Wi-Fi。"
+          }
+        }
+      }
+    },
+    "Works from home. Camera off, for reasons." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "居家辦公。鏡頭關著，自有原因。"
+          }
+        }
+      }
+    },
     "Works with or without the full game" : {
       "localizations" : {
         "zh-Hant" : {
@@ -2791,6 +2991,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你是支持者 ♥"
+          }
+        }
+      }
+    },
+    "You're on mute" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你沒開麥"
           }
         }
       }

@@ -64,6 +64,9 @@ struct RosterCard: View {
     let coworker: Coworker
 
     private var whereToFind: String {
+        if coworker.pack == 2 && !store.available(coworker) {
+            return L.t("Comes with the Remote Crew coworker pack.")
+        }
         if coworker.inPack && !store.available(coworker) {
             return L.t("Comes with the Pantry Pals coworker pack.")
         }

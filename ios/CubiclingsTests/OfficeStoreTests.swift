@@ -101,7 +101,7 @@ final class OfficeStoreTests: XCTestCase {
     func testPurchasesMapToEntitlementsAndPersist() {
         XCTAssertEqual(Purchases.bits(for: []), 0)
         XCTAssertEqual(Purchases.bits(for: [Purchases.ID.fullGame]), UInt8(PPO_ENT_FULL_GAME))
-        XCTAssertEqual(Purchases.bits(for: Set(Purchases.ID.all)), UInt8(PPO_ENT_FULL_GAME | PPO_ENT_SUPPORTER | PPO_ENT_PACK1))
+        XCTAssertEqual(Purchases.bits(for: Set(Purchases.ID.all)), UInt8(PPO_ENT_FULL_GAME | PPO_ENT_SUPPORTER | PPO_ENT_PACK1 | PPO_ENT_PACK2))
         XCTAssertEqual(Purchases.bits(for: [Purchases.ID.pantryPack]), UInt8(PPO_ENT_PACK1))
 
         let store = makeStore()
@@ -157,7 +157,7 @@ final class OfficeStoreTests: XCTestCase {
     }
 
     func testEveryCoworkerHasNamesIntroAndWorkClothes() {
-        XCTAssertEqual(Coworker.all.count, 21)
+        XCTAssertEqual(Coworker.all.count, 24)
         for c in Coworker.all {
             XCTAssertNotNil(Coworker.names[c.key], c.key)
             for table in [Coworker.names, Coworker.intros, Coworker.hireLines, Coworker.boasts] {
@@ -200,7 +200,7 @@ final class OfficeStoreTests: XCTestCase {
 
     func testPantryPalsPackUnlocksItsThreeCoworkers() {
         let store = makeStore()
-        let pack = Coworker.all.filter { $0.inPack }
+        let pack = Coworker.all.filter { $0.pack == 1 }
         XCTAssertEqual(pack.map(\.key), ["barista", "friday_cat", "onsen_capybara"])
         XCTAssertTrue(pack.allSatisfy { !$0.isFree && $0.pack == 1 })
         store.setEntitlements(Purchases.bits(for: [Purchases.ID.fullGame]))
@@ -210,5 +210,24 @@ final class OfficeStoreTests: XCTestCase {
         XCTAssertTrue(store.pantryPack && !store.fullGame)
         XCTAssertTrue(pack.allSatisfy { store.available($0) })
         for c in pack { XCTAssertFalse(c.signature.frames.isEmpty, c.key) }
+    }
+
+    func testRemoteCrewPackUnlocksOnlyItsOwnCoworkers() {
+        let store = makeStore()
+        let crew = Coworker.all.filter { $0.pack == 2 }
+        XCTAssertEqual(crew.map(\.key), ["nomad_husky", "timezone_ghost", "pajama_bear"])
+        XCTAssertEqual(Purchases.bits(for: [Purchases.ID.remoteCrewPack]), UInt8(PPO_ENT_PACK2))
+        store.setEntitlements(Purchases.bits(for: [Purchases.ID.fullGame, Purchases.ID.pantryPack]))
+        XCTAssertFalse(store.remoteCrewPack)
+        XCTAssertTrue(crew.allSatisfy { !store.available($0) })
+        store.setEntitlements(Purchases.bits(for: [Purchases.ID.remoteCrewPack]))
+        XCTAssertTrue(store.remoteCrewPack && !store.pantryPack && !store.fullGame)
+        XCTAssertTrue(crew.allSatisfy { store.available($0) })
+        XCTAssertTrue(Coworker.all.filter { $0.pack == 1 }.allSatisfy { !store.available($0) })
+        for c in crew {
+            XCTAssertNotNil(Coworker.hireLines[c.key], c.key)
+            XCTAssertNotNil(Coworker.boasts[c.key], c.key)
+            XCTAssertNotEqual(L.t(c.signature.name, language: "en"), "Friendly wave", c.key)
+        }
     }
 }

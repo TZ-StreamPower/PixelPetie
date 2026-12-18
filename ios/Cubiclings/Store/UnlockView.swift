@@ -8,6 +8,7 @@ struct UnlockView: View {
 
     private let paidCrew: [Coworker] = Coworker.all.filter { !$0.isFree && !$0.inPack }
     private let pantryCrew: [Coworker] = Coworker.all.filter { $0.pack == 1 }
+    private let remoteCrew: [Coworker] = Coworker.all.filter { $0.pack == 2 }
 
     var body: some View {
         NavigationStack {
@@ -48,6 +49,24 @@ struct UnlockView: View {
                             .font(.headline).foregroundStyle(Theme.accent)
                     } else {
                         buyButton(Purchases.ID.pantryPack, label: L.t("Get the pack"), fallback: "$1.99", prominent: false)
+                    }
+
+                    Divider()
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack(spacing: 6) {
+                            ForEach(remoteCrew) { c in
+                                SpriteView(coworker: c, frame: .wave, grey: !store.remoteCrewPack, size: 52)
+                            }
+                        }
+                        Text(L.t("Coworker pack: Remote Crew")).font(Theme.pixelFont(18))
+                        bullet(L.t("\(remoteCrew.count) coworkers who work from anywhere, each with work clothes and a signature move"))
+                        bullet(L.t("Works with or without the full game"))
+                    }
+                    if store.remoteCrewPack {
+                        Label(L.t("Remote Crew joined. Say hi on the call!"), systemImage: "laptopcomputer")
+                            .font(.headline).foregroundStyle(Theme.accent)
+                    } else {
+                        buyButton(Purchases.ID.remoteCrewPack, label: L.t("Get the pack"), fallback: "$1.99", prominent: false)
                     }
 
                     Divider()
