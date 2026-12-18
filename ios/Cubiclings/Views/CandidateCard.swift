@@ -73,7 +73,9 @@ struct CandidateCard: View {
             if c.locked { purchases.showingUnlock = true } else if store.hire().succeeded { Sound.play(.hire) }
         } label: {
             HStack {
-                if c.locked && c.coworker?.inPack == true {
+                if c.locked && c.coworker?.pack == 2 {
+                    Text(L.t("Get the Remote Crew pack to hire", "購買遠端小組同事包即可雇用"))
+                } else if c.locked && c.coworker?.inPack == true {
                     Text(L.t("Get the Pantry Pals pack to hire", "購買茶水間同事包即可雇用"))
                 } else if c.locked {
                     Text(L.t("Unlock the full game to hire", "解鎖完整版即可雇用"))

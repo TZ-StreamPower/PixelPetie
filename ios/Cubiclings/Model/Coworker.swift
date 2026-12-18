@@ -55,7 +55,7 @@ struct Coworker: Hashable, Identifiable {
     var rarity: Rarity { Rarity(rawValue: Int(info.rarity)) ?? .n }
     var style: WorkStyle { WorkStyle(rawValue: Int(info.style)) ?? .balanced }
     var isFree: Bool { info.is_free != 0 }
-    /// 0 = base game, 1 = the Pantry Pals pack.
+    /// 0 = base game, 1 = the Pantry Pals pack, 2 = the Remote Crew pack.
     var pack: Int { Int(info.pack) }
     var inPack: Bool { pack != 0 }
 
@@ -87,6 +87,9 @@ struct Coworker: Hashable, Identifiable {
         "barista": ("Bean Barista", "咖啡豆"),
         "friday_cat": ("Friday Cat", "週五貓"),
         "onsen_capybara": ("Onsen Capy", "溫泉水豚"),
+        "nomad_husky": ("Nomad Husky", "遊牧哈士奇"),
+        "timezone_ghost": ("Time-zone Ghost", "時差飄飄"),
+        "pajama_bear": ("Pajama Bear", "睡衣熊"),
     ]
 
     /// One-line self-introduction (PRD 4.2), shown in the roster and on the coworker card.
@@ -117,6 +120,9 @@ struct Coworker: Hashable, Identifiable {
         "barista": ("Runs the pantry espresso machine. Knows everyone's order and every secret.", "掌管茶水間咖啡機。記得每個人的點單，也知道每個八卦。"),
         "friday_cat": ("Plans the team outings. Mostly plans for Friday.", "負責規劃團康活動，主要是規劃週五。"),
         "onsen_capybara": ("Wellness coach. Prescribes hot baths and long breaks.", "健康顧問。處方是泡溫泉和長長的休息。"),
+        "nomad_husky": ("Works from a different café every week. Ask about the Wi-Fi.", "每週換一間咖啡廳上班。問就是在找 Wi-Fi。"),
+        "timezone_ghost": ("Overseas engineer. Says good morning at midnight.", "海外工程師。半夜跟你說早安。"),
+        "pajama_bear": ("Works from home. Camera off, for reasons.", "居家辦公。鏡頭關著，自有原因。"),
     ]
 
     /// What they say on their first day (shown under the job market after a hire).
@@ -153,6 +159,9 @@ struct Coworker: Hashable, Identifiable {
         "barista": ("Oat flat white, right? I remembered.", "燕麥拿鐵對吧？我記得。"),
         "friday_cat": ("Is it Friday yet? I brought balloons just in case.", "今天是週五嗎？我先帶了氣球以防萬一。"),
         "onsen_capybara": ("Shoulders down. Deep breath. Now, about your posture.", "肩膀放鬆，深呼吸。來談談你的坐姿。"),
+        "nomad_husky": ("Hi from the beach! You're breaking up a bit.", "海邊跟大家問好！你那邊有點卡。"),
+        "timezone_ghost": ("Morning! Or night. Whichever it is for you.", "早安！還是晚安，看你那邊幾點。"),
+        "pajama_bear": ("Can you hear me? I'll keep my camera off.", "聽得到嗎？我先不開鏡頭喔。"),
     ]
 
     static let boasts: [String: (String, String)] = [
@@ -177,6 +186,9 @@ struct Coworker: Hashable, Identifiable {
         "barista": ("Bean Barista pulled 64 shots. The office ran on them.", "咖啡豆拉了 64 杯濃縮，整間公司都靠它運轉。"),
         "friday_cat": ("Friday Cat booked karaoke for a Tuesday. Bold.", "週五貓把 KTV 訂在週二，很有勇氣。"),
         "onsen_capybara": ("Onsen Capy got three people to stand up and stretch. A record.", "溫泉水豚讓三個人站起來伸展了，新紀錄。"),
+        "nomad_husky": ("Nomad Husky shipped from four cafés and one airport.", "遊牧哈士奇在四間咖啡廳和一個機場交了貨。"),
+        "timezone_ghost": ("Time-zone Ghost fixed everything while you slept.", "時差飄飄趁你睡覺把問題全修好了。"),
+        "pajama_bear": ("Pajama Bear never left bed and still beat everyone.", "睡衣熊沒下過床，業績還是第一。"),
     ]
 
     static let all: [Coworker] = (0..<UInt8(PPO_COWORKERS)).compactMap { Coworker(index: $0) }
@@ -226,6 +238,9 @@ extension Coworker {
         "barista": SignatureMove(frames: [.workLeft, .workRight, .happy, .wink], nameEn: "Latte art", nameZhHant: "拉花"),
         "friday_cat": SignatureMove(frames: [.starry, .celebrate, .laugh, .celebrate], nameEn: "It's Friday!", nameZhHant: "週五啦！"),
         "onsen_capybara": SignatureMove(frames: [.sleepy, .love, .sleepy, .happy], nameEn: "Hot spring break", nameZhHant: "泡湯時間"),
+        "nomad_husky": SignatureMove(frames: [.lookLeft, .lookRight, .shock, .celebrate], nameEn: "Hunting for Wi-Fi", nameZhHant: "尋找 Wi-Fi"),
+        "timezone_ghost": SignatureMove(frames: [.yawn, .wave, .workLeft, .workRight], nameEn: "Midnight stand-up", nameZhHant: "半夜站會"),
+        "pajama_bear": SignatureMove(frames: [.wave, .wink, .sleepy, .sleep], nameEn: "You're on mute", nameZhHant: "你沒開麥"),
     ]
 }
 

@@ -46,6 +46,21 @@
       "productID": "com.pixelpetie.cubiclings.pack1",
       "referenceName": "Coworker Pack 1: Pantry Pals",
       "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6740000004",
+      "localizations": [
+        {
+          "description": "Three coworkers who work from anywhere: Nomad Husky, Time-zone Ghost and Pajama Bear.",
+          "displayName": "Remote Crew",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.pack2",
+      "referenceName": "Coworker Pack 2: Remote Crew",
+      "type": "NonConsumable"
     }
   ],
   "settings": {

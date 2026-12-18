@@ -35,6 +35,10 @@ const CoworkerDef kCoworkers[kCoworkerCount] = {
     {"barista", "Barista", "咖啡師", W::Grinder, R::R, false, 1},
     {"friday_cat", "Events Planner", "活動企劃", W::Slacker, R::SR, false, 1},
     {"onsen_capybara", "Wellness Coach", "健康顧問", W::Balanced, R::SR, false, 1},
+    // Pack 2 "Remote Crew" (遠端小組): work from anywhere, also alternate skins.
+    {"nomad_husky", "Digital Nomad", "數位遊牧", W::Balanced, R::R, false, 2},
+    {"timezone_ghost", "Overseas Engineer", "海外工程師", W::Grinder, R::SR, false, 2},
+    {"pajama_bear", "Remote Worker", "居家辦公", W::Slacker, R::R, false, 2},
 };
 
 const CompanyDef kCompanies[kCompanyCount] = {

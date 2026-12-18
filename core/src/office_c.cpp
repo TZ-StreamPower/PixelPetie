@@ -37,7 +37,10 @@ class RgbaCanvas : public Canvas {
 // Base coworkers wear their species' first skin; pack coworkers wear an alternate skin.
 sprites::SkinId coworkerSkin(uint8_t c) {
   using K = sprites::SkinId;
-  static const K kPackSkins[kCoworkerCount - kBaseCoworkerCount] = {K::CoffeeBean, K::FridayCat, K::OnsenCapybara};
+  static const K kPackSkins[kCoworkerCount - kBaseCoworkerCount] = {
+      K::CoffeeBean, K::FridayCat, K::OnsenCapybara,  // pack 1: Pantry Pals
+      K::Husky, K::GlowGhost, K::HoneyBear,           // pack 2: Remote Crew
+  };
   return c < kBaseCoworkerCount ? sprites::kSpecies[c].firstSkin : kPackSkins[c - kBaseCoworkerCount];
 }
 
@@ -68,6 +71,9 @@ Outfit workOutfit(uint8_t c) {
       {{S::Neck, O::Bib}, {S::Back, O::None}},           // barista: apron
       {{S::Head, O::PartyHat}, {S::Back, O::Balloon}},   // friday cat: events planner
       {{S::Head, O::FlowerCrown}, {S::Back, O::None}},   // onsen capybara: wellness coach
+      {{S::Head, O::StrawHat}, {S::Back, O::Backpack}},  // nomad husky: digital nomad
+      {{S::Head, O::Headphones}, {S::Face, O::RoundGlasses}}, // timezone ghost: always on a call
+      {{S::Head, O::Beanie}, {S::Neck, O::Scarf}},       // pajama bear: works from the duvet
   };
   Outfit o;
   o.skin = coworkerSkin(c);
