@@ -43,6 +43,7 @@ struct HireReveal: View {
                         .rotationEffect(.degrees(context.date.timeIntervalSinceReferenceDate * 20))
                 }
                 .frame(width: 900, height: 900)
+                .frame(width: 0, height: 0)  // draw past the screen without making the overlay 900 points wide
                 Confetti(seed: Int(store.lastHireStamp))
             }
             VStack(spacing: 8) {
