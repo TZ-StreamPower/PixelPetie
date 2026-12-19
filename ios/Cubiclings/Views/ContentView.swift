@@ -20,9 +20,11 @@ struct ContentView: View {
                         } else if let tip = store.currentTip {
                             CoachBanner(tip: tip).transition(.opacity)
                         }
+                        // The first coworker walks in right under Petie's note, where the newcomer can't miss them.
+                        if store.tutorial == .meetCat { CandidateCard() }
                         DeskGridView()
-                        if store.tutorial >= .meetCat {
-                            CandidateCard().id("candidate")
+                        if store.tutorial > .meetCat {
+                            CandidateCard()
                             if store.tutorial == .done { WorkOrdersCard() }
                             HopCard().id("hop")
                         }
@@ -33,16 +35,7 @@ struct ContentView: View {
                 }
                 // Inset instead of overlay so the last card can always scroll clear of the bar.
                 .safeAreaInset(edge: .bottom) { FocusBar() }
-                .onAppear {
-                    if storeShowsHop { proxy.scrollTo("hop", anchor: .center) }
-                    else if store.tutorial == .meetCat {
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { proxy.scrollTo("candidate", anchor: .center) }
-                    }
-                }
-                // The first coworker walks in below the fold: bring them into view.
-                .onChange(of: store.tutorial) { _, step in
-                    if step == .meetCat { withAnimation { proxy.scrollTo("candidate", anchor: .center) } }
-                }
+                .onAppear { if storeShowsHop { proxy.scrollTo("hop", anchor: .center) } }
                 }
             }
         }
