@@ -16,7 +16,7 @@ struct DeskGridView: View {
         .padding(.horizontal, 10)
         .padding(.top, OfficeBackdrop.wallHeight + 6)
         .padding(.bottom, 10)
-        .background(OfficeBackdrop())
+        .background(OfficeBackdrop(company: store.company.index))
         .clipShape(RoundedRectangle(cornerRadius: 14))
         .sheet(item: Binding(get: { selectedDesk.map { DeskSelection(desk: $0) } },
                              set: { selectedDesk = $0?.desk })) { selection in

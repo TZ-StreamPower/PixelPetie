@@ -135,8 +135,9 @@ final class OfficeStore: ObservableObject {
         orders.prune(now: clock())
     }
 
-    /// A filled-in office for screenshots and previews (launch argument `-demo`, plus `-focus`).
-    static func demo(focusing: Bool = false, rich: Bool = false) -> OfficeStore {
+    /// A filled-in office for screenshots and previews (launch argument `-demo`, plus `-focus`;
+    /// `-company N` picks the company tier, 0…4, default 1).
+    static func demo(focusing: Bool = false, rich: Bool = false, company: Int = 1) -> OfficeStore {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("cubiclings-demo/office.txt")
         try? FileManager.default.removeItem(at: url)
         let store = OfficeStore(saveURL: url, defaults: UserDefaults(suiteName: "cubiclings-demo")!)
@@ -145,7 +146,7 @@ final class OfficeStore: ObservableObject {
         for (i, lv) in [(0, 2), (11, 3), (12, 1), (3, 2), (4, 1)] { levels[i] = lv }
         let desks = [0, 11, 12, 3, 4] + [Int](repeating: Int(PPO_NONE), count: Int(PPO_MAX_DESKS) - 5)
         let text = """
-        company=1
+        company=\(min(max(company, 0), 4))
         entitlements=1
         tutorialHireUsed=1
         wallet=\(rich ? 4_321_000 : 1_846_500)
@@ -154,7 +155,7 @@ final class OfficeStore: ObservableObject {
         day=\(now / 86400)
         todayFocusMin=95
         todaySessions=3
-        hops=1
+        hops=\(min(max(company, 0), 4))
         lastSettle=\(now)
         desks=\(desks.map(String.init).joined(separator: ","))
         level=\(levels.map(String.init).joined(separator: ","))
@@ -462,7 +463,8 @@ final class OfficeStore: ObservableObject {
             companyEn: c.nameEn, companyZh: c.nameZhHant, desks: deskCoworkers,
             focusStart: running ? date : nil,
             focusEnd: running ? date.addingTimeInterval(TimeInterval(focusRemaining)) : nil,
-            pausedRemaining: focusing && paused ? focusRemaining : nil)
+            pausedRemaining: focusing && paused ? focusRemaining : nil,
+            company: c.index)
     }
 
     func activityAttributes() -> FocusActivityAttributes {

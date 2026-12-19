@@ -8,11 +8,16 @@ struct CubiclingsApp: App {
         guard let i = args.firstIndex(of: "-store"), i + 1 < args.count else { return nil }
         return Int(args[i + 1])
     }
+    /// `-company N`: the demo office's company tier (0…4), for screenshots of each office.
+    private static var demoCompany: Int {
+        guard let i = args.firstIndex(of: "-company"), i + 1 < args.count, let n = Int(args[i + 1]) else { return 1 }
+        return n
+    }
     @StateObject private var store: OfficeStore = {
         if args.contains("-demo") || args.contains("-widgets") || args.contains("-store") {
             let page = Self.storePage ?? 0
             return OfficeStore.demo(focusing: args.contains("-focus") || args.contains("-widgets") || page == 1 || page == 5,
-                                    rich: page == 3)
+                                    rich: page == 3, company: Self.demoCompany)
         }
         #if DEBUG
         // UI tests: `-reset` starts a brand-new office; `-timeShift N` moves the clock N seconds ahead.

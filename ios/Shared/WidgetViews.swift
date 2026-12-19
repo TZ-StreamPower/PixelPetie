@@ -69,7 +69,7 @@ struct OfficeMediumView: View {
         let focusing = snapshot.isFocusing(at: date) || snapshot.pausedRemaining != nil
         HStack(spacing: 12) {
             ZStack(alignment: .bottom) {
-                OfficeBackdrop(hour: Calendar.current.component(.hour, from: date))
+                OfficeBackdrop(company: snapshot.company ?? 0, hour: Calendar.current.component(.hour, from: date))
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 2), count: 3), spacing: 2) {
                     ForEach(Array(snapshot.desks.prefix(6).enumerated()), id: \.offset) { i, index in
                         if let c = Coworker(index: UInt8(clamping: index)) {
