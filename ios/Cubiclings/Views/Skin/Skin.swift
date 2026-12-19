@@ -223,7 +223,7 @@ struct SkinPalette {
     static let stickies = SkinPalette(
         paper: Color(hex: 0xB9834B), ink: Color(hex: 0x3E2A14), card: Color(hex: 0xFFF176),
         gold: Color(hex: 0xFFF176), cta: Color(hex: 0xC5E1A5), blue: Color(hex: 0x42A5F5),
-        good: Color(hex: 0x2E7D32), muted: Color(hex: 0xF3E3CC), tickerText: .white,
+        good: Color(hex: 0x2E7D32), muted: Color(hex: 0x7A5A36), tickerText: .white,
         ctaText: Color(hex: 0x2B2B2B), text: .white, panelText: Color(hex: 0x2B2B2B),
         bubble: .white, bubbleText: Color(hex: 0x2B2B2B)
     )

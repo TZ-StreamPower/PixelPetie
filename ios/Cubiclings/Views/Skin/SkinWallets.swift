@@ -136,7 +136,8 @@ struct TimeClockWallet: View {
             HStack(spacing: 8) {
                 Text(verbatim: "CUBICLINGS · " + L.t("Time clock"))
                     .skinFont(12)
-                    .tracking(2)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
                     .foregroundStyle(Color(hex: 0x6B6553))
                 Spacer()
                 Text(verbatim: "● REC").skinFont(11).foregroundStyle(Color(hex: 0x6B6553))

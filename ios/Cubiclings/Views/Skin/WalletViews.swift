@@ -173,6 +173,7 @@ struct GoldWallet: View {
         .overlay(alignment: .topTrailing) {
             Text(verbatim: Memes.mood(focusing: store.focusing))
                 .skinFont(12, relativeTo: .caption2)
+                .foregroundStyle(p.ink)
                 .padding(.horizontal, 10)
                 .padding(.vertical, 2)
                 .background(Capsule().fill(.white))

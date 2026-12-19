@@ -187,7 +187,9 @@ struct FocusBar: View {
             Color(hex: 0xC3C3C3)
                 .overlay(alignment: .top) { Rectangle().fill(.white).frame(height: 2) }
                 .ignoresSafeArea(edges: .bottom)
-        case .neon, .pills:
+        case .pills:
+            p.paper.ignoresSafeArea(edges: .bottom)
+        case .neon:
             LinearGradient(colors: [p.paper.opacity(0), p.paper, p.paper], startPoint: .top, endPoint: .bottom)
                 .ignoresSafeArea(edges: .bottom)
         case .round:
