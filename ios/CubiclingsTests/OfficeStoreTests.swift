@@ -258,4 +258,40 @@ final class OfficeStoreTests: XCTestCase {
             XCTAssertNotEqual(L.t(c.signature.name, language: "en"), "Friendly wave", c.key)
         }
     }
+
+    func testJobHopStartsMovingDayWithTheOldTeam() throws {
+        // A full-game workshop with enough coins and an R (cat) at a desk: ready to hop.
+        let none = Int(PPO_NONE)
+        let desks = [0, 3, 11] + [Int](repeating: none, count: Int(PPO_MAX_DESKS) - 3)
+        let now = Int(date.timeIntervalSince1970)
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try """
+        company=0
+        entitlements=1
+        tutorialHireUsed=1
+        wallet=700000
+        lastSettle=\(now)
+        desks=\(desks.map(String.init).joined(separator: ","))
+
+        """.write(to: url, atomically: true, encoding: .utf8)
+        let store = makeStore()
+        XCTAssertEqual(store.hopStatus, .ready)
+        XCTAssertNil(store.moving)
+        XCTAssertTrue(store.hop())
+        let move = try XCTUnwrap(store.moving)
+        XCTAssertEqual(move.from, 0)
+        XCTAssertEqual(move.to, 1)
+        XCTAssertEqual(move.to, store.company.index)
+        XCTAssertEqual(move.crew.map(\.key), ["mochi", "cat", "office_cat"])
+        XCTAssertNil(move.frozenAt)
+        // Only Petie comes along to the new office.
+        XCTAssertEqual(store.coworker(atDesk: 0)?.key, "mochi")
+        XCTAssertNil(store.coworker(atDesk: 1))
+    }
+
+    func testFailedHopShowsNoMovingDay() {
+        let store = makeStore()  // free version, first company
+        XCTAssertFalse(store.hop())
+        XCTAssertNil(store.moving)
+    }
 }
