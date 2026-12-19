@@ -78,6 +78,5 @@ struct CoachBanner: View {
         }
         .padding(12)
         .background(RoundedRectangle(cornerRadius: 12).fill(.white.opacity(0.7)))
-        .accessibilityIdentifier("tip.\(tip.rawValue)")
     }
 }
