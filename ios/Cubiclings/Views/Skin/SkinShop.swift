@@ -142,6 +142,11 @@ struct SkinPreview: View {
         case .vending: return Color(hex: 0x7DFF6B)
         case .jar: return Color(hex: 0x6B3A0F)
         case .stock: return p.cta
+        case .gameboy: return Color(hex: 0x0F380F)
+        case .cctv: return Color(hex: 0x7DFF8A)
+        case .merit: return p.gold
+        case .sticky: return Color(hex: 0xC62828)
+        case .checkup: return p.cta
         default: return p.walletText ?? p.ink
         }
     }
@@ -160,8 +165,18 @@ struct SkinPreview: View {
             RoundedRectangle(cornerRadius: 4).fill(Color(hex: 0x9DB26A)).overlay(RoundedRectangle(cornerRadius: 4).stroke(Color(hex: 0x55603A), lineWidth: 2))
         case .jar:
             RoundedRectangle(cornerRadius: 8).fill(p.gold).overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(hex: 0x6B3A0F), lineWidth: 2))
-        case .vending:
+        case .vending, .cctv:
             RoundedRectangle(cornerRadius: 3).fill(Color(hex: 0x0E1A12)).overlay(RoundedRectangle(cornerRadius: 3).stroke(Color(hex: 0x444444), lineWidth: 2))
+        case .sticky:
+            Rectangle().fill(Color(hex: 0xFFF176))
+        case .gameboy:
+            Rectangle().fill(Color(hex: 0x9BBC0F)).overlay(Rectangle().stroke(Color(hex: 0x6F6E7A), lineWidth: 3))
+        case .scroll:
+            Rectangle().fill(p.card).overlay(Rectangle().stroke(p.ink, lineWidth: 1))
+        case .merit:
+            Color.clear
+        case .checkup:
+            RoundedRectangle(cornerRadius: 6).fill(Color.white)
         }
     }
 
@@ -172,6 +187,8 @@ struct SkinPreview: View {
         case .neon: Capsule().fill(LinearGradient(colors: [p.cta, Color(hex: 0xA93BFF)], startPoint: .leading, endPoint: .trailing))
         case .flat: RoundedRectangle(cornerRadius: 4).fill(p.cta)
         case .pill: Capsule().fill(p.cta).overlay(Capsule().stroke(p.gold, lineWidth: 2))
+        case .sticky: Rectangle().fill(p.cta)
+        case .ink: Rectangle().fill(p.cta)
         }
     }
 }

@@ -181,6 +181,96 @@
       "productID": "com.pixelpetie.cubiclings.skin.vending",
       "referenceName": "Skin: Snack Vending",
       "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000013",
+      "localizations": [
+        {
+          "description": "Home screen skin: a cork board of sticky notes.",
+          "displayName": "Skin: Sticky-Note Wall",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.stickies",
+      "referenceName": "Skin: Sticky-Note Wall",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000014",
+      "localizations": [
+        {
+          "description": "Home screen skin: a retro handheld console.",
+          "displayName": "Skin: Handheld Green",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.handheld",
+      "referenceName": "Skin: Handheld Green",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000015",
+      "localizations": [
+        {
+          "description": "Home screen skin: spirit stones and realms.",
+          "displayName": "Skin: Office Cultivation",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.sect",
+      "referenceName": "Skin: Office Cultivation",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000016",
+      "localizations": [
+        {
+          "description": "Home screen skin: a wooden fish that knocks itself.",
+          "displayName": "Skin: Cyber Wooden Fish",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.woodenfish",
+      "referenceName": "Skin: Cyber Wooden Fish",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000017",
+      "localizations": [
+        {
+          "description": "Home screen skin: your pay as a medical report.",
+          "displayName": "Skin: Burnout Checkup",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.checkup",
+      "referenceName": "Skin: Burnout Checkup",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000018",
+      "localizations": [
+        {
+          "description": "Home screen skin: night-vision cameras.",
+          "displayName": "Skin: Meow CCTV",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.cctv",
+      "referenceName": "Skin: Meow CCTV",
+      "type": "NonConsumable"
     }
   ],
   "settings": {

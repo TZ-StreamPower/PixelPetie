@@ -20,6 +20,12 @@ struct HeaderView: View {
             case .receipt: ReceiptWallet(actions: actions)
             case .jar: JarWallet(actions: actions)
             case .vending: VendingWallet(actions: actions)
+            case .sticky: StickyWallet(actions: actions)
+            case .gameboy: HandheldWallet(actions: actions)
+            case .scroll: SectWallet(actions: actions)
+            case .merit: MeritWallet(actions: actions)
+            case .checkup: CheckupWallet(actions: actions)
+            case .cctv: CCTVWallet(actions: actions)
             }
         }
         .sheet(isPresented: $showingSettings) { SettingsView() }
@@ -81,7 +87,7 @@ struct HeaderButtons: View {
                         .font(.system(size: 16, weight: .bold))
                         .neonText(p.ink)
                         .frame(width: 30, height: 30)
-                case .flat, .pill:
+                case .flat, .pill, .sticky, .ink:
                     Image(systemName: symbol)
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(p.walletText ?? p.body)

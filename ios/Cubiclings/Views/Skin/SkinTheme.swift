@@ -49,6 +49,12 @@ enum SkinBackground {
     case aquarium
     /// A night market: dark sky with a string of coloured bulbs across the top.
     case lanterns
+    /// A cork board.
+    case cork
+    /// Rice paper with faint ink-wash mountains.
+    case inkwash
+    /// A light page under a coloured band at the top (a medical report).
+    case header(Color)
     /// A dark radial glow from the top.
     case glow(Color)
 }
@@ -65,6 +71,10 @@ enum PanelStyle {
     case flat(border: Color, fill: Color, radius: CGFloat = 12, line: CGFloat = 2)
     /// White thermal paper with a torn zigzag edge at the bottom.
     case paper
+    /// A sticky note of this colour with a pin.
+    case sticky(Color)
+    /// A cream scroll with dark wooden rods top and bottom.
+    case scroll
 
     var isWindow: Bool { if case .window = self { return true } else { return false } }
     var isChunky: Bool { if case .chunky = self { return true } else { return false } }
@@ -81,6 +91,10 @@ enum ButtonKind {
     case flat
     /// A capsule with a gold rim.
     case pill
+    /// A big sticky note, slightly crooked.
+    case sticky
+    /// A solid ink block with cream serif text.
+    case ink
 }
 
 enum WalletKind {
@@ -100,6 +114,18 @@ enum WalletKind {
     case jar
     /// A vending machine's logo and green LED balance.
     case vending
+    /// A sticky note with the balance and a TODO note beside it.
+    case sticky
+    /// A handheld console's green screen.
+    case gameboy
+    /// A cultivation sect's scroll: spirit stones, a realm and a red seal.
+    case scroll
+    /// Merit in big gold numbers at a cyber temple.
+    case merit
+    /// A medical report: a burnout gauge and a table of results.
+    case checkup
+    /// A CCTV console line: camera, time and the balance.
+    case cctv
 }
 
 enum DeskKind {
@@ -121,6 +147,18 @@ enum DeskKind {
     case stalls
     /// Vending machine slots with price tags.
     case shelf
+    /// Polaroids pinned to the board.
+    case polaroids
+    /// Green-tinted figures on a handheld's screen.
+    case handheld
+    /// Cultivators with a glowing aura and their realm.
+    case immortals
+    /// A big wooden fish that knocks itself, with coworkers sitting below.
+    case woodenFish
+    /// A ward: coworkers as patients in one row.
+    case ward
+    /// A night-vision camera with AI boxes around who's working and who's slacking.
+    case cctv
 }
 
 enum FocusBarKind {
@@ -140,6 +178,12 @@ enum FocusBarKind {
     case keys
     /// Outlined capsule minutes and a capsule button.
     case pills
+    /// Minutes written on a taped paper strip, the chosen one circled in red.
+    case circled
+    /// A handheld's D-pad, A and B buttons.
+    case gamepad
+    /// Incense sticks for minutes: "one stick", "two sticks"…
+    case incense
 }
 
 /// The words a skin swaps in. Nil means the default text.
@@ -214,6 +258,50 @@ extension SkinTheme {
                   button: .chunky, wallet: .vending, desks: .shelf, focusBar: .keys,
                   words: SkinWords(clockIn: L.t("Insert coin · Clock in"), jobMarket: L.t("New arrival")))
     }
+
+    static var stickies: SkinTheme {
+        SkinTheme(palette: .stickies, background: .cork, panel: .sticky(Color(hex: 0xFFF59D)), button: .sticky,
+                  wallet: .sticky, desks: .polaroids, focusBar: .circled,
+                  words: SkinWords(clockIn: L.t("Clock in!! ✍️"), jobMarket: L.t("Help wanted")))
+    }
+
+    static var handheld: SkinTheme {
+        SkinTheme(palette: .handheld,
+                  panel: .flat(border: Color(hex: 0x0F380F), fill: Color(hex: 0x9BBC0F), radius: 2, line: 3),
+                  button: .chunky, wallet: .gameboy, desks: .handheld, focusBar: .gamepad,
+                  words: SkinWords(jobMarket: L.t("A wild coworker appeared!")))
+    }
+
+    static var sect: SkinTheme {
+        SkinTheme(palette: .sect, text: .system(.regular, .serif), numbers: .system(.bold, .serif), background: .inkwash,
+                  panel: .scroll, button: .ink, wallet: .scroll, desks: .immortals, focusBar: .incense,
+                  words: SkinWords(clockIn: L.t("Meditate (clock in)"), jobMarket: L.t("A wanderer seeks the sect"),
+                                   clockOut: L.t("Leave seclusion")))
+    }
+
+    static var woodenFish: SkinTheme {
+        SkinTheme(palette: .woodenFish, text: .system(.regular, .serif), numbers: .system(.bold, .serif),
+                  background: .glow(Color(hex: 0x2A1E0C)),
+                  panel: .flat(border: Color(hex: 0x3A3020), fill: Color(hex: 0x16120C), radius: 0, line: 1),
+                  button: .pill, wallet: .merit, desks: .woodenFish, focusBar: .pills,
+                  words: SkinWords(clockIn: L.t("Knock the fish · Clock in"), jobMarket: L.t("A destined visitor")))
+    }
+
+    static var checkup: SkinTheme {
+        SkinTheme(palette: .checkup, text: .system(.medium, .default), numbers: .system(.bold, .rounded),
+                  background: .header(Color(hex: 0x1E6FD9)),
+                  panel: .flat(border: .clear, fill: .white, radius: 12, line: 0),
+                  button: .flat, wallet: .checkup, desks: .ward, focusBar: .trading,
+                  words: SkinWords(clockIn: L.t("Prescription: clock in"), jobMarket: L.t("Registration desk"),
+                                   clockOut: L.t("Discharge (clock out)")))
+    }
+
+    static var cctv: SkinTheme {
+        SkinTheme(palette: .cctv,
+                  panel: .flat(border: Color(hex: 0x7DFF8A).opacity(0.5), fill: Color(hex: 0x0A140A), radius: 0, line: 1.5),
+                  button: .flat, wallet: .cctv, desks: .cctv, focusBar: .trading, scanlines: true,
+                  words: SkinWords(clockIn: L.t("● Start supervising"), jobMarket: L.t("Door camera: visitor")))
+    }
 }
 
 extension View {
@@ -270,6 +358,39 @@ struct SkinBackdrop: View {
             AquariumBackdrop()
         case .lanterns:
             LanternBackdrop()
+        case .cork:
+            Color(hex: 0xB9834B).overlay(
+                Canvas { ctx, size in
+                    var rng = SplitMix(seed: 42)
+                    for _ in 0..<Int(size.width * size.height / 90) {
+                        let x = CGFloat(rng.next() % UInt64(max(1, size.width)))
+                        let y = CGFloat(rng.next() % UInt64(max(1, size.height)))
+                        let dark = rng.next() % 2 == 0
+                        ctx.fill(Path(CGRect(x: x, y: y, width: 2, height: 2)),
+                                 with: .color(dark ? Color(hex: 0x8C5A2B).opacity(0.6) : Color(hex: 0xD9A56B).opacity(0.5)))
+                    }
+                }
+            )
+        case .inkwash:
+            p.paper.overlay(alignment: .top) {
+                Canvas { ctx, size in
+                    for (left, peak, width, alpha) in [(-0.1, 0.13, 0.55, 0.22), (0.45, 0.2, 0.7, 0.16), (0.2, 0.26, 0.5, 0.1)] {
+                        var hill = Path()
+                        let base = size.height * 0.36
+                        hill.move(to: CGPoint(x: size.width * left, y: base))
+                        hill.addLine(to: CGPoint(x: size.width * (left + width / 2), y: size.height * peak))
+                        hill.addLine(to: CGPoint(x: size.width * (left + width), y: base))
+                        hill.closeSubpath()
+                        ctx.fill(hill, with: .linearGradient(Gradient(colors: [Color(hex: 0x4A4A44).opacity(alpha), .clear]),
+                                                             startPoint: CGPoint(x: 0, y: size.height * peak),
+                                                             endPoint: CGPoint(x: 0, y: base)))
+                    }
+                }
+            }
+        case .header(let band):
+            p.paper.overlay(alignment: .top) {
+                band.frame(height: 210)
+            }
         }
     }
 }

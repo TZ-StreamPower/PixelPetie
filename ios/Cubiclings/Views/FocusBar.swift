@@ -54,6 +54,8 @@ struct FocusBar: View {
                 switch kind {
                 case .taskbar:
                     taskbar
+                case .gamepad:
+                    gamepad
                 case .fingerprint:
                     if store.tutorial != .welcome { MinutePicker(choices: Self.choices, minutes: $minutes) }
                     Button(action: clockIn) {
@@ -97,6 +99,52 @@ struct FocusBar: View {
                 .padding(.horizontal, 8)
         }
         .accessibilityIdentifier("clockIn")
+    }
+
+    /// A handheld's controls: the D-pad and B change the shift length, A clocks in.
+    private var gamepad: some View {
+        let choices = Self.choices
+        let index = choices.firstIndex(of: minutes) ?? 1
+        let step = { (by: Int) in minutes = choices[(index + by + choices.count) % choices.count] }
+        return HStack(alignment: .center) {
+            if store.tutorial != .welcome {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 4).fill(Color(hex: 0x2B2B2B)).frame(width: 96, height: 32)
+                    RoundedRectangle(cornerRadius: 4).fill(Color(hex: 0x2B2B2B)).frame(width: 32, height: 96)
+                    HStack(spacing: 32) {
+                        Button { step(-1) } label: { Color.clear.frame(width: 32, height: 32).contentShape(Rectangle()) }
+                            .accessibilityLabel(L.t("Shorter shift"))
+                        Button { step(1) } label: { Color.clear.frame(width: 32, height: 32).contentShape(Rectangle()) }
+                            .accessibilityLabel(L.t("Longer shift"))
+                    }
+                    .buttonStyle(.plain)
+                }
+                .frame(width: 100, height: 100)
+            }
+            Spacer()
+            VStack(spacing: 4) {
+                if store.tutorial != .welcome {
+                    Button { step(1) } label: { Text(verbatim: "B") }
+                        .buttonStyle(GamepadStyle(size: 52))
+                        .accessibilityLabel(L.t("Change minutes"))
+                    Text(verbatim: "\(minutes)MIN").skinNumber(9).foregroundStyle(Color(hex: 0x2B2A8C))
+                }
+            }
+            .offset(y: 20)
+            VStack(spacing: 4) {
+                Button(action: clockIn) {
+                    Text(verbatim: "A")
+                }
+                .buttonStyle(GamepadStyle(size: 60))
+                .accessibilityLabel(store.tutorial == .welcome ? L.t("Clock in · 1 min") : (skin.theme.words.clockIn ?? L.t("Clock in")))
+                .accessibilityIdentifier("clockIn")
+                Text(store.tutorial == .welcome ? L.t("Clock in · 1 min") : (skin.theme.words.clockIn ?? L.t("Clock in")))
+                    .skinFont(11).foregroundStyle(Color(hex: 0x2B2A8C))
+            }
+            .offset(y: -10)
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
     }
 
     /// A taskbar: the clock-in button where Start would be, the minute buttons, and a tray clock.
@@ -150,8 +198,10 @@ struct FocusBar: View {
             p.paper
                 .overlay(alignment: .top) { Rectangle().fill(p.muted.opacity(0.25)).frame(height: 1) }
                 .ignoresSafeArea(edges: .bottom)
-        case .fingerprint, .keys:
+        case .fingerprint, .keys, .circled, .incense:
             p.paper.ignoresSafeArea(edges: .bottom)
+        case .gamepad:
+            Color(hex: 0xC9C6BF).ignoresSafeArea(edges: .bottom)
         }
     }
 }
@@ -166,6 +216,21 @@ private struct TaskbarStartStyle: ButtonStyle {
         .padding(.horizontal, 10)
         .frame(height: 42)
         .bevel(raised: !configuration.isPressed)
+    }
+}
+
+/// A handheld's round magenta A/B button.
+private struct GamepadStyle: ButtonStyle {
+    let size: CGFloat
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: size * 0.32, weight: .heavy, design: .rounded))
+            .foregroundStyle(.white)
+            .frame(width: size, height: size)
+            .background(Circle().fill(Color(hex: 0x9B2257)))
+            .background(Circle().fill(Color(hex: 0x5E1434)).offset(y: configuration.isPressed ? 1 : 4))
+            .offset(y: configuration.isPressed ? 3 : 0)
     }
 }
 
@@ -234,6 +299,42 @@ struct MinutePicker: View {
                         .accessibilityAddTraits(m == minutes ? .isSelected : [])
                     }
                 }
+            case .circled:
+                HStack {
+                    ForEach(choices, id: \.self) { m in
+                        Button { minutes = m } label: {
+                            Text(verbatim: "\(m)").skinFont(20)
+                                .foregroundStyle(Color(hex: 0x2B2B2B))
+                                .frame(maxWidth: .infinity, minHeight: 40)
+                                .overlay { if m == minutes { Ellipse().stroke(Color(hex: 0xD32F2F), lineWidth: 2.5).padding(.horizontal, 10) } }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(L.t("\(m) min"))
+                        .accessibilityAddTraits(m == minutes ? .isSelected : [])
+                    }
+                    Text(L.t("min")).skinFont(14).foregroundStyle(Color(hex: 0x555555))
+                }
+                .padding(.horizontal, 10)
+                .background(Rectangle().fill(.white).shadow(color: .black.opacity(0.25), radius: 2, y: 2))
+                .overlay(alignment: .top) { Rectangle().fill(.white.opacity(0.6)).frame(width: 60, height: 12).offset(y: -6) }
+                .rotationEffect(.degrees(-1))
+            case .incense:
+                HStack {
+                    ForEach(Array(choices.enumerated()), id: \.element) { i, m in
+                        Button { minutes = m } label: {
+                            Text(Self.incense[min(i, Self.incense.count - 1)])
+                                .skinFont(15)
+                                .foregroundStyle(m == minutes ? Color(hex: 0xC62828) : p.body)
+                                .frame(maxWidth: .infinity, minHeight: 34)
+                                .overlay(alignment: .bottom) {
+                                    if m == minutes { Rectangle().fill(Color(hex: 0xC62828)).frame(height: 2).padding(.horizontal, 6) }
+                                }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(L.t("\(m) min"))
+                        .accessibilityAddTraits(m == minutes ? .isSelected : [])
+                    }
+                }
             case .trading, .keys, .fingerprint, .pills:
                 HStack(spacing: 8) {
                     ForEach(choices, id: \.self) { m in
@@ -265,6 +366,9 @@ struct MinutePicker: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel(L.t("Minutes"))
     }
+
+    /// Shift lengths as incense sticks.
+    static var incense: [String] { [L.t("One stick"), L.t("Two sticks"), L.t("Three sticks"), L.t("An hour's retreat")] }
 
     /// One minute key: flat (trading), plastic (keys, time clock) or a capsule (night market).
     @ViewBuilder

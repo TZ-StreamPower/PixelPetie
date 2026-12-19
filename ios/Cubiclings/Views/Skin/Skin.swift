@@ -22,6 +22,18 @@ enum Skin: String, CaseIterable, Identifiable {
     case nightMarket = "nightmarket"
     /// 06 · "Snack vending": coworkers on vending machine coils.
     case vending
+    /// 07 · "Sticky-note wall": a cork board with sticky notes and polaroids.
+    case stickies
+    /// 08 · "Handheld green": the home screen is a retro handheld console.
+    case handheld
+    /// 09 · "Office cultivation": ink-wash paper, spirit stones and realms.
+    case sect
+    /// 10 · "Cyber wooden fish": a black-and-gold temple where merit counts itself.
+    case woodenFish = "woodenfish"
+    /// 11 · "Burnout checkup": a clean medical report.
+    case checkup
+    /// 12 · "Meow CCTV": a night-vision monitoring room.
+    case cctv
 
     var id: String { rawValue }
 
@@ -36,6 +48,12 @@ enum Skin: String, CaseIterable, Identifiable {
         case .receipt: return .receipt
         case .nightMarket: return .nightMarket
         case .vending: return .vending
+        case .stickies: return .stickies
+        case .handheld: return .handheld
+        case .sect: return .sect
+        case .woodenFish: return .woodenFish
+        case .checkup: return .checkup
+        case .cctv: return .cctv
         }
     }
 
@@ -53,6 +71,12 @@ enum Skin: String, CaseIterable, Identifiable {
         case .receipt: return L.t("Till Receipt")
         case .nightMarket: return L.t("Lucky Night Market")
         case .vending: return L.t("Snack Vending")
+        case .stickies: return L.t("Sticky-Note Wall")
+        case .handheld: return L.t("Handheld Green")
+        case .sect: return L.t("Office Cultivation")
+        case .woodenFish: return L.t("Cyber Wooden Fish")
+        case .checkup: return L.t("Burnout Checkup")
+        case .cctv: return L.t("Meow CCTV")
         }
     }
 
@@ -68,6 +92,12 @@ enum Skin: String, CaseIterable, Identifiable {
         case .receipt: return L.t("The whole office prints out as one long till receipt.")
         case .nightMarket: return L.t("Lantern lights, a lucky jar, and a market stall for every coworker.")
         case .vending: return L.t("Coworkers sit on vending machine coils. Insert coin to clock in.")
+        case .stickies: return L.t("A cork board of sticky notes and polaroids, all in handwriting.")
+        case .handheld: return L.t("A retro handheld: A to clock in, the D-pad to pick minutes.")
+        case .sect: return L.t("Coins are spirit stones, levels are realms, and clocking in is meditation.")
+        case .woodenFish: return L.t("A wooden fish that knocks itself. Every coin is merit.")
+        case .checkup: return L.t("Your pay as a medical report. Burnout index: off the charts.")
+        case .cctv: return L.t("Night-vision cameras. The AI marks who's working and who's reasonably slacking.")
         }
     }
 
@@ -168,6 +198,52 @@ struct SkinPalette {
         gold: Color(hex: 0xFFD23F), cta: Color(hex: 0xFFD23F), blue: Color(hex: 0x3A7BFF),
         good: Color(hex: 0x7DFF6B), muted: Color(hex: 0xF2B8B5), tickerText: Color(hex: 0xFFD23F),
         ctaText: Color(hex: 0x1D1D1D), text: .white, panelText: Color(hex: 0x222222)
+    )
+
+    static let stickies = SkinPalette(
+        paper: Color(hex: 0xB9834B), ink: Color(hex: 0x3E2A14), card: Color(hex: 0xFFF176),
+        gold: Color(hex: 0xFFF176), cta: Color(hex: 0xC5E1A5), blue: Color(hex: 0x42A5F5),
+        good: Color(hex: 0x2E7D32), muted: Color(hex: 0xF3E3CC), tickerText: .white,
+        ctaText: Color(hex: 0x2B2B2B), text: .white, panelText: Color(hex: 0x2B2B2B),
+        bubble: .white, bubbleText: Color(hex: 0x2B2B2B)
+    )
+
+    static let handheld = SkinPalette(
+        paper: Color(hex: 0xC9C6BF), ink: Color(hex: 0x2B2B2B), card: Color(hex: 0x9BBC0F),
+        gold: Color(hex: 0x9BBC0F), cta: Color(hex: 0x9B2257), blue: Color(hex: 0x2B2A8C),
+        good: Color(hex: 0x306230), muted: Color(hex: 0x6F6E7A), tickerText: Color(hex: 0x9BBC0F),
+        text: Color(hex: 0x2B2B2B), panelText: Color(hex: 0x0F380F),
+        bubble: Color(hex: 0x9BBC0F), bubbleText: Color(hex: 0x0F380F)
+    )
+
+    static let sect = SkinPalette(
+        paper: Color(hex: 0xEDE6D6), ink: Color(hex: 0x2B2620), card: Color(hex: 0xF6F0E2),
+        gold: Color(hex: 0xC9A227), cta: Color(hex: 0x2B2620), blue: Color(hex: 0x4F8A65),
+        good: Color(hex: 0x2F5D3A), muted: Color(hex: 0x8A8070), tickerText: Color(hex: 0xF3EBD8),
+        ctaText: Color(hex: 0xF3EBD8), text: Color(hex: 0x2B2620)
+    )
+
+    static let woodenFish = SkinPalette(
+        paper: Color(hex: 0x0E0B08), ink: Color(hex: 0x3A3020), card: Color(hex: 0x16120C),
+        gold: Color(hex: 0xF2C14E), cta: Color(hex: 0x16120C), blue: Color(hex: 0xA45BFF),
+        good: Color(hex: 0xF2C14E), muted: Color(hex: 0x8A7A5A), tickerText: Color(hex: 0xF2C14E),
+        ctaText: Color(hex: 0xF2C14E), text: Color(hex: 0xE8DCC0),
+        bubble: Color(hex: 0x16120C), bubbleText: Color(hex: 0xF2C14E)
+    )
+
+    static let checkup = SkinPalette(
+        paper: Color(hex: 0xEEF3FA), ink: Color(hex: 0x1F2A3A), card: .white,
+        gold: Color(hex: 0xFFB020), cta: Color(hex: 0x1E6FD9), blue: Color(hex: 0x1E6FD9),
+        good: Color(hex: 0x22A06B), muted: Color(hex: 0x8A94A6), tickerText: .white,
+        text: Color(hex: 0x1F2A3A)
+    )
+
+    static let cctv = SkinPalette(
+        paper: Color(hex: 0x050A05), ink: Color(hex: 0x7DFF8A), card: Color(hex: 0x0A140A),
+        gold: Color(hex: 0xFFD23F), cta: Color(hex: 0x7DFF8A), blue: Color(hex: 0x3BB24A),
+        good: Color(hex: 0x7DFF8A), muted: Color(hex: 0x4F8A55), tickerText: Color(hex: 0x050A05),
+        ctaText: Color(hex: 0x050A05), text: Color(hex: 0x7DFF8A),
+        bubble: Color(hex: 0x0A140A), bubbleText: Color(hex: 0x7DFF8A)
     )
 
     static let neon = SkinPalette(

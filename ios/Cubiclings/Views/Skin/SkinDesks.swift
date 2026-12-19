@@ -17,12 +17,13 @@ struct SkinDesks: View {
         case .stalls: StallDesks(select: select)
         case .shelf: ShelfDesks(select: select)
         case .cards, .icons, .glow: EmptyView()
+        default: SkinDesks3(select: select)
         }
     }
 }
 
 /// One desk's coworker (or nothing), animated like the desk cards, with its speech bubble and a tap target.
-private struct DeskSlot<Content: View>: View {
+struct DeskSlot<Content: View>: View {
     @EnvironmentObject private var store: OfficeStore
     let desk: Int
     var bubbleAlignment: Alignment = .top

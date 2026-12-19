@@ -96,6 +96,27 @@ private struct SkinPanelModifier: ViewModifier {
             .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(p.panelText ?? p.body)
             .paperSlip()
+        case .sticky(let note):
+            VStack(alignment: .leading, spacing: 8) {
+                header(font: 16, color: p.panelText ?? p.body)
+                content
+            }
+            .padding(padding)
+            .padding(.top, 4)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(p.panelText ?? p.body)
+            .stickyNote(fill ?? note)
+        case .scroll:
+            VStack(alignment: .leading, spacing: 8) {
+                header(font: 16, color: p.panelText ?? p.body)
+                content
+            }
+            .padding(padding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(p.panelText ?? p.body)
+            .background(fill ?? p.card)
+            .overlay(alignment: .top) { Rectangle().fill(Color(hex: 0x6B4A2A)).frame(height: 6) }
+            .overlay(alignment: .bottom) { Rectangle().fill(Color(hex: 0x6B4A2A)).frame(height: 6) }
         }
     }
 
@@ -175,6 +196,19 @@ extension View {
     /// White till paper with a torn zigzag bottom edge and a soft shadow.
     func paperSlip(fill: Color = .white) -> some View {
         background(ZigzagBottom().fill(fill).shadow(color: .black.opacity(0.25), radius: 3, y: 2))
+    }
+
+    /// A sticky note: flat colour, a soft lifted shadow and a red pin at the top.
+    func stickyNote(_ color: Color, pin: Bool = true) -> some View {
+        background(Rectangle().fill(color).shadow(color: .black.opacity(0.3), radius: 3, x: 1, y: 3))
+            .overlay(alignment: .top) {
+                if pin {
+                    Circle().fill(Color(hex: 0xE2372A)).frame(width: 14, height: 14)
+                        .overlay(Circle().fill(.white.opacity(0.5)).frame(width: 4, height: 4).offset(x: -2, y: -2))
+                        .shadow(color: .black.opacity(0.35), radius: 1, y: 2)
+                        .offset(y: -6)
+                }
+            }
     }
 
     /// A soft neon glow on text.
@@ -259,6 +293,23 @@ struct SkinButtonStyle: ButtonStyle {
                 .frame(maxWidth: .infinity, minHeight: height)
                 .background(shape.fill(isEnabled ? fill : p.muted))
                 .overlay { if role == .secondary { shape.strokeBorder(p.muted.opacity(0.5), lineWidth: 1) } }
+                .opacity(pressed ? 0.8 : 1)
+        case .sticky:
+            configuration.label
+                .skinFont(fontSize + 2, relativeTo: .headline)
+                .foregroundStyle(role == .primary ? p.ctaText : p.ink)
+                .frame(maxWidth: .infinity, minHeight: height + 8)
+                .stickyNote(role == .primary ? p.cta : Color(hex: 0xFFF59D), pin: role == .primary)
+                .rotationEffect(.degrees(pressed ? 0 : (role == .primary ? -1.5 : 1)))
+                .opacity(isEnabled ? 1 : 0.5)
+        case .ink:
+            configuration.label
+                .skinFont(fontSize, relativeTo: .headline)
+                .tracking(role == .primary ? 6 : 1)
+                .foregroundStyle(role == .secondary ? p.ink : p.ctaText)
+                .frame(maxWidth: .infinity, minHeight: height)
+                .background(Rectangle().fill(role == .secondary ? Color.clear : (isEnabled ? fill : p.muted)))
+                .overlay(Rectangle().strokeBorder(p.ink, lineWidth: 2))
                 .opacity(pressed ? 0.8 : 1)
         case .pill:
             configuration.label
