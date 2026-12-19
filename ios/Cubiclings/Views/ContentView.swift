@@ -12,7 +12,11 @@ struct ContentView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     HeaderView()
-                    if store.tutorial < .done { TutorialBanner() }
+                    if store.tutorial < .done {
+                        TutorialBanner()
+                    } else if let tip = store.currentTip {
+                        CoachBanner(tip: tip).transition(.opacity)
+                    }
                     DeskGridView()
                     if store.tutorial >= .meetCat {
                         CandidateCard()
@@ -101,7 +105,7 @@ struct TutorialBanner: View {
         case .welcome:
             return L.t("Welcome aboard! I'm Petie. Clock in for a 1-minute trial shift and watch the coins roll in.")
         case .trial:
-            return L.t("Focus mode pays full wages. Stay with it, someone is on their way in…")
+            return L.t("Focus mode pays full wages. Try locking your phone: the countdown follows you to the Lock Screen. Someone is on their way in…")
         case .meetCat:
             return L.t("Shift done! Your first coworker just walked in. Hire them, it's on the house.")
         case .payslipHint, .done:
@@ -116,6 +120,11 @@ struct TutorialBanner: View {
             }
             VStack(alignment: .leading, spacing: 8) {
                 Text(text).font(.callout)
+                if store.tutorial == .welcome {
+                    Button(L.t("Played before? Skip the trial")) { store.skipTrial() }
+                        .font(.footnote)
+                        .accessibilityIdentifier("skipTrial")
+                }
                 if store.tutorial == .payslipHint {
                     HStack {
                         Button(L.t("Remind me at 18:30")) {

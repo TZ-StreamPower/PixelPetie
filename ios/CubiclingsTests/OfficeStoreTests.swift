@@ -196,6 +196,46 @@ final class OfficeStoreTests: XCTestCase {
         XCTAssertEqual(next.ordersLeftToday, 3)
     }
 
+    func testCoachTipsComeOneAtATimeInOrder() {
+        var c = CoachTip.Context(tutorialDone: false, focusing: false, hopReady: false, shiftEnded: false)
+        XCTAssertNil(CoachTip.next(c, seen: []))  // the first-run guide comes first
+        c.tutorialDone = true
+        XCTAssertEqual(CoachTip.next(c, seen: []), .conveyor)
+        XCTAssertEqual(CoachTip.next(c, seen: [.conveyor]), .workOrders)
+        XCTAssertNil(CoachTip.next(c, seen: [.conveyor, .workOrders]))  // payslip waits for a real shift
+        c.focusing = true
+        XCTAssertEqual(CoachTip.next(c, seen: [.conveyor, .workOrders]), .lockScreen)
+        c.focusing = false
+        c.shiftEnded = true
+        XCTAssertEqual(CoachTip.next(c, seen: [.conveyor, .workOrders, .lockScreen]), .payslip)
+        XCTAssertEqual(CoachTip.next(c, seen: [.conveyor, .workOrders, .lockScreen, .payslip]), .widget)
+        c.hopReady = true
+        XCTAssertEqual(CoachTip.next(c, seen: [.conveyor]), .hop)  // a ready hop jumps the queue
+        XCTAssertNil(CoachTip.next(c, seen: Set(CoachTip.allCases)))
+    }
+
+    func testTipsPersistAndResetAndTrialCanBeSkipped() {
+        let store = makeStore()
+        XCTAssertNil(store.currentTip)
+        store.skipTrial()
+        XCTAssertEqual(store.tutorial, .meetCat)
+        XCTAssertEqual(store.candidate.coworker?.key, "office_cat")  // the free first hire is still there
+        XCTAssertEqual(store.hire(), .hired)
+        XCTAssertEqual(store.tutorial, .payslipHint)
+        store.setTutorial(.done)
+        XCTAssertEqual(store.currentTip, .conveyor)
+        store.dismissTip(.conveyor)
+        XCTAssertEqual(store.currentTip, .workOrders)
+        XCTAssertEqual(makeStore().tipsSeen, [.conveyor])
+        store.startFocus(minutes: 25)
+        XCTAssertEqual(store.currentTip, .lockScreen)
+        store.endFocus()
+        XCTAssertTrue(store.shiftEndedSinceLaunch)
+        store.resetTips()
+        XCTAssertEqual(store.currentTip, .conveyor)
+        XCTAssertTrue(makeStore().tipsSeen.isEmpty)
+    }
+
     func testEveryCoworkerHasNamesIntroAndWorkClothes() {
         XCTAssertEqual(Coworker.all.count, 24)
         for c in Coworker.all {

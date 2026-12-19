@@ -72,6 +72,13 @@ struct SettingsView: View {
                     }
                 }
                 Section {
+                    Button(L.t("Show tips again")) {
+                        store.resetTips()
+                        dismiss()
+                    }
+                    .accessibilityIdentifier("resetTips")
+                }
+                Section {
                     Link(L.t("Privacy policy"), destination: Links.privacy)
                     Link(L.t("Contact us"), destination: Links.contact)
                     LabeledContent(L.t("Version"),
