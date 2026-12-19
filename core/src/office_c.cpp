@@ -150,12 +150,18 @@ int ppo_dismiss(ppo_office* o, uint8_t desk) { return o->office.dismiss(desk) ? 
 int ppo_can_hop(const ppo_office* o) { return static_cast<int>(o->office.canHop()); }
 int ppo_hop(ppo_office* o) { return static_cast<int>(o->office.hop()); }
 
+double ppo_order_bonus(const ppo_office* o) { return coins(o->office.orderBonusMilli()); }
+double ppo_complete_order(ppo_office* o, uint32_t now) { return coins(o->office.completeOrder(at(now))); }
+int ppo_orders_left_today(const ppo_office* o, uint32_t now) { return o->office.ordersLeftToday(at(now)); }
+int ppo_orders_per_day(const ppo_office* o) { return o->office.economy().ordersPerDay; }
+
 ppo_payslip ppo_get_payslip(const ppo_office* o) {
   const Payslip p = o->office.payslip();
   ppo_payslip r;
   r.day = p.day;
   r.focus_min = p.focusMin;
   r.sessions = p.sessions;
+  r.orders = p.orders;
   r.earned = coins(p.earnedMilli);
   r.best_today = p.bestToday;
   r.best_month = p.bestMonth;

@@ -70,6 +70,10 @@ struct Economy {
   uint16_t rarityWeight[static_cast<int>(Rarity::Count)] = {70, 22, 7, 1};
   uint8_t minFocusMin = 1;
   uint8_t maxFocusMin = 120;
+  // Work orders (工单): closing a to-do pays this many minutes of the current
+  // focus rate, for the first few each local day. More can be closed; they just don't pay.
+  uint8_t orderBonusMinutes = 5;
+  uint8_t ordersPerDay = 3;
 };
 
 struct OfficeState {
@@ -108,6 +112,7 @@ struct OfficeState {
   uint32_t day = 0;
   uint32_t todayFocusMin = 0;
   uint16_t todaySessions = 0;
+  uint8_t todayOrders = 0;  // work orders that paid a bonus today
   uint64_t todayMilli = 0;
   uint64_t todayByMilli[kCoworkerCount];
   // This month (local), for "employee of the month".
@@ -134,6 +139,7 @@ struct Payslip {
   uint32_t day;  // local days since 1970-01-01
   uint32_t focusMin;
   uint16_t sessions;
+  uint8_t orders;  // work orders closed with a bonus
   uint64_t earnedMilli;
   uint8_t bestToday;   // kNone if nobody earned
   uint8_t bestMonth;
@@ -189,6 +195,13 @@ class Office {
   int deskCount() const { return kCompanies[s_.company].desks; }
   int freeDesk() const;
   int deskOf(uint8_t coworker) const;
+
+  // Work orders. The platform keeps the to-do list (titles never reach the
+  // core); it calls completeOrder when one is ticked off. Returns the bonus
+  // paid, 0 once today's paid orders are used up.
+  uint64_t orderBonusMilli() const;
+  uint64_t completeOrder(Now now);
+  int ordersLeftToday(Now now) const;
 
   Payslip payslip() const;
 

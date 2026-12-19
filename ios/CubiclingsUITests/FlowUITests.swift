@@ -9,7 +9,7 @@ final class FlowUITests: XCTestCase {
 
     private func launch(_ extra: [String] = []) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + extra
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-morning"] + extra
         app.launch()
         return app
     }
@@ -72,6 +72,29 @@ final class FlowUITests: XCTestCase {
             XCTAssertTrue(app.staticTexts["26 min"].waitForExistence(timeout: 5), "after +\(shift)s")
             app.terminate()
         }
+    }
+
+    /// Work orders: add a to-do, close it, get the bonus; it shows on today's payslip.
+    func testWorkOrderPaysBonus() {
+        let app = finishTutorial()
+        let card = app.buttons["workOrders"]
+        if !card.waitForExistence(timeout: 5) || !card.isHittable { app.swipeUp() }
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        card.tap()
+        let field = app.textFields["newOrder"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("Expense report")
+        app.buttons["addOrder"].tap()
+        let order = app.buttons["Expense report"]
+        XCTAssertTrue(order.waitForExistence(timeout: 5))
+        order.tap()
+        XCTAssertTrue(app.staticTexts["Closed today"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons["Done"].tap()  // not the keyboard's Done key
+        let payslip = app.buttons["openPayslip"]
+        XCTAssertTrue(payslip.waitForExistence(timeout: 5))
+        payslip.tap()
+        XCTAssertTrue(app.staticTexts["Work orders"].waitForExistence(timeout: 5))
     }
 
     func testLockedCandidateOpensUnlockPage() {

@@ -4,6 +4,8 @@ struct PayslipData {
     var date: Date
     var focusMinutes: Int
     var sessions: Int
+    /// Work orders closed with a bonus today.
+    var orders: Int = 0
     var earned: Double
     var lifetime: Double
     var best: Coworker
@@ -86,6 +88,7 @@ struct PayslipCard: View {
             }
             row(L.t("Focus"), L.t("\(data.focusMinutes) min"))
             row(L.t(LocalizedStringResource("Shifts (payslip)", defaultValue: "Shifts")), "\(data.sessions)")
+            if data.orders > 0 { row(L.t("Work orders"), "\(data.orders)") }
             row(L.t("Company"), data.companyName)
             dashed
             HStack(spacing: 12) {

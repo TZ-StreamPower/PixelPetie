@@ -114,6 +114,7 @@ void Office::rollCalendar(Now now) {
     s_.day = d;
     s_.todayFocusMin = 0;
     s_.todaySessions = 0;
+    s_.todayOrders = 0;
     s_.todayMilli = 0;
     std::memset(s_.todayByMilli, 0, sizeof(s_.todayByMilli));
   }
@@ -388,11 +389,40 @@ HopResult Office::hop() {
   return r;
 }
 
+uint64_t Office::orderBonusMilli() const {
+  // Scales with the team and company like focus does; an empty office still
+  // pays one N coworker's minute so the first orders are worth something.
+  uint64_t rate = focusRateMilli();
+  const uint64_t floor = econ_.wageMilli[ri(Rarity::N)] * kCompanies[s_.company].multiplier;
+  if (rate < floor) rate = floor;
+  return rate * econ_.orderBonusMinutes;
+}
+
+int Office::ordersLeftToday(Now now) const {
+  const bool sameDay = localDay(now.sec, s_.utcOffsetSec) == s_.day;
+  const int used = sameDay ? s_.todayOrders : 0;
+  return used < econ_.ordersPerDay ? econ_.ordersPerDay - used : 0;
+}
+
+uint64_t Office::completeOrder(Now now) {
+  settle(now);  // idle income and the day roll first
+  if (s_.todayOrders >= econ_.ordersPerDay) return 0;
+  const uint64_t bonus = orderBonusMilli();
+  // Paid to the office as a whole: it doesn't count toward any coworker's
+  // employee-of-the-month total.
+  s_.walletMilli += bonus;
+  s_.lifetimeMilli += bonus;
+  s_.todayMilli += bonus;
+  ++s_.todayOrders;
+  return bonus;
+}
+
 Payslip Office::payslip() const {
   Payslip p{};
   p.day = s_.day;
   p.focusMin = s_.todayFocusMin;
   p.sessions = s_.todaySessions;
+  p.orders = s_.todayOrders;
   p.earnedMilli = s_.todayMilli;
   p.company = s_.company;
   p.lifetimeMilli = s_.lifetimeMilli;
@@ -444,6 +474,7 @@ const Field kFields[] = {
     OF("day", day, U32),
     OF("todayFocusMin", todayFocusMin, U32),
     OF("todaySessions", todaySessions, U16),
+    OF("todayOrders", todayOrders, U8),
     OF("today", todayMilli, U64),
     OA("todayBy", todayByMilli, U64Arr, kCoworkerCount),
     OF("month", month, U32),

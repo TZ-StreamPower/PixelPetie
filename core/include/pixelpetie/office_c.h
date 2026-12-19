@@ -52,6 +52,7 @@ typedef struct {
   uint32_t day;
   uint32_t focus_min;
   uint16_t sessions;
+  uint8_t orders; /* work orders that paid a bonus */
   double earned;
   uint8_t best_today, best_month, company;
   double lifetime;
@@ -102,6 +103,12 @@ int ppo_hire(ppo_office* o, uint32_t now);
 int ppo_dismiss(ppo_office* o, uint8_t desk);
 int ppo_can_hop(const ppo_office* o);
 int ppo_hop(ppo_office* o);
+
+/* Work orders (to-dos). The app keeps the list; the core only pays. */
+double ppo_order_bonus(const ppo_office* o);                  /* coins the next paid order earns */
+double ppo_complete_order(ppo_office* o, uint32_t now);       /* coins paid, 0 if none left today */
+int ppo_orders_left_today(const ppo_office* o, uint32_t now); /* paid orders left today */
+int ppo_orders_per_day(const ppo_office* o);
 
 ppo_payslip ppo_get_payslip(const ppo_office* o);
 

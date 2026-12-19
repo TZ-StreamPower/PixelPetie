@@ -18,10 +18,18 @@ struct CubiclingsApp: App {
         // UI tests: `-reset` starts a brand-new office; `-timeShift N` moves the clock N seconds ahead.
         if args.contains("-reset") {
             try? FileManager.default.removeItem(at: OfficeStore.defaultSaveURL)
+            try? FileManager.default.removeItem(at: OfficeStore.defaultSaveURL.deletingLastPathComponent()
+                .appendingPathComponent("orders.json"))
             for key in ["tutorialStep", "focusMinutes", "remindersOn"] { UserDefaults.standard.removeObject(forKey: key) }
         }
-        if let i = args.firstIndex(of: "-timeShift"), i + 1 < args.count, let shift = TimeInterval(args[i + 1]) {
-            return OfficeStore(clock: { Date().addingTimeInterval(shift) })
+        var shift: TimeInterval = 0
+        if let i = args.firstIndex(of: "-timeShift"), i + 1 < args.count, let s = TimeInterval(args[i + 1]) { shift = s }
+        // `-morning`: run the clock 12 hours behind in the afternoon, so a test's few-hour jumps stay
+        // on the same local day whatever time CI runs (crossing midnight resets today's payslip).
+        if args.contains("-morning"), Calendar.current.component(.hour, from: Date()) >= 12 { shift -= 12 * 3600 }
+        if shift != 0 {
+            let offset = shift
+            return OfficeStore(clock: { Date().addingTimeInterval(offset) })
         }
         #endif
         return OfficeStore()
