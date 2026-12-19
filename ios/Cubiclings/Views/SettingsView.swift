@@ -20,6 +20,7 @@ struct SettingsView: View {
     @AppStorage(Haptics.settingKey) private var hapticsOn = true
     @AppStorage(L.languageKey) private var language = ""
     @State private var showingUnlock = false
+    @State private var showingSkins = false
 
     private var reminderTime: Binding<Date> {
         Binding {
@@ -65,6 +66,8 @@ struct SettingsView: View {
                     Button(store.remoteCrewPack ? L.t("Remote Crew pack ✓") : L.t("Coworker pack: Remote Crew")) {
                         showingUnlock = true
                     }
+                    Button(L.t("Home screen skins")) { showingSkins = true }
+                        .accessibilityIdentifier("settingsSkins")
                     Button(L.t("Restore purchases")) { Task { await purchases.restore() } }
                     if let message = purchases.message { Text(message).font(.footnote) }
                     if store.supporter {
@@ -91,6 +94,7 @@ struct SettingsView: View {
                 ToolbarItem(placement: .confirmationAction) { Button(L.t("Done")) { dismiss() } }
             }
             .sheet(isPresented: $showingUnlock) { UnlockView() }
+            .sheet(isPresented: $showingSkins) { SkinShopView() }
         }
     }
 

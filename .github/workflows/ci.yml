@@ -145,6 +145,14 @@ jobs:
           xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings -demo -hour 23 -AppleLanguages "(zh-Hant)"
           sleep 6
           xcrun simctl io "$UDID" screenshot "screenshots/night-zh-Hant.png"
+          for skin in intranet neon; do
+            xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings -demo -skin $skin -hour 11 -AppleLanguages "(zh-Hant)"
+            sleep 5
+            xcrun simctl io "$UDID" screenshot "screenshots/skin-$skin-zh-Hant.png"
+          done
+          xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings -demo -skinshop -hour 11 -AppleLanguages "(zh-Hant)"
+          sleep 5
+          xcrun simctl io "$UDID" screenshot "screenshots/skin-shop-zh-Hant.png"
           for lang in en zh-Hant; do
             xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings -widgets -hour 15 -AppleLanguages "($lang)"
             sleep 6

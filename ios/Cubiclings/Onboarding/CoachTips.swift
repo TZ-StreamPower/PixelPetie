@@ -60,6 +60,7 @@ enum CoachTip: String, CaseIterable {
 /// Petie's speech bubble for the current tip.
 struct CoachBanner: View {
     @EnvironmentObject private var store: OfficeStore
+    @Environment(\.skin) private var skin
     let tip: CoachTip
 
     var body: some View {
@@ -68,16 +69,14 @@ struct CoachBanner: View {
                 SpriteView(coworker: petie, frame: tip.frame, size: 40).accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 8) {
-                Text(tip.text).font(Pixel.text(15, relativeTo: .callout))
+                Text(tip.text).skinFont(15, relativeTo: .callout)
                 Button(L.t("Got it")) { withAnimation { store.dismissTip(tip) } }
-                    .buttonStyle(ChunkyButtonStyle(fill: .white, text: Theme.ink, depth: 3, height: 32,
-                                                   font: Pixel.text(14)))
+                    .buttonStyle(SkinButtonStyle(role: .secondary, height: 32, fontSize: 14))
                     .frame(maxWidth: 120)
                     .accessibilityIdentifier("dismissTip")
             }
             Spacer(minLength: 0)
         }
-        .padding(12)
-        .chunky()
+        .skinPanel(title: skin.theme.panel.isWindow ? L.t("Petie") : nil, icon: "💬", padding: 12)
     }
 }

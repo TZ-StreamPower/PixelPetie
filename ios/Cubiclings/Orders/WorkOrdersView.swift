@@ -14,21 +14,19 @@ struct WorkOrdersCard: View {
                 Image(systemName: "checklist").font(.title3.bold()).foregroundStyle(skin.palette.cta)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L.t("Work orders")).font(Pixel.text(17, relativeTo: .headline))
+                    Text(L.t("Work orders")).skinFont(17, relativeTo: .headline)
                     Text(open == 0 ? L.t("Add a to-do. Close it for a bonus.") : L.t("\(open) open"))
-                        .font(Pixel.text(12, relativeTo: .caption)).foregroundStyle(skin.palette.muted)
+                        .skinFont(12, relativeTo: .caption).foregroundStyle(skin.palette.muted)
                 }
                 Spacer()
                 Text(left > 0 ? L.t("Bonus 🪙 \(L.coins(store.orderBonus)) · \(left) left today")
                               : L.t("Today's bonuses claimed"))
-                    .font(Pixel.text(12, relativeTo: .caption))
+                    .skinFont(12, relativeTo: .caption)
                     .multilineTextAlignment(.trailing)
                 Image(systemName: "chevron.right").font(.caption.bold()).accessibilityHidden(true)
             }
-            .foregroundStyle(skin.palette.ink)
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .chunky()
+            .foregroundStyle(skin.theme.panel.isWindow ? .black : skin.palette.body)
+            .skinPanel(title: skin.theme.panel.isWindow ? L.t("Work orders") : nil, icon: "✅")
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("workOrders")

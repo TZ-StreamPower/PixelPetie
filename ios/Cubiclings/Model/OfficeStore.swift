@@ -435,6 +435,8 @@ final class OfficeStore: ObservableObject {
     var focusRemaining: Int { _ = revision; return Int(ppo_focus_remaining(office, now)) }
     var focusPlanned: Int { _ = revision; return Int(ppo_focus_planned(office)) }
     var sessionCoins: Double { _ = revision; return ppo_session_coins(office) }
+    /// Focus sessions finished today (the neon skin's combo counter).
+    var sessionsToday: Int { _ = revision; return Int(ppo_get_payslip(office).sessions) }
 
     func startFocus(minutes: Int) {
         lastSession = nil

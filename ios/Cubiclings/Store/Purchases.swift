@@ -12,7 +12,9 @@ final class Purchases: ObservableObject {
         static let pantryPack = "com.pixelpetie.cubiclings.pack1"
         /// Coworker pack 2, "Remote Crew" (v1.1).
         static let remoteCrewPack = "com.pixelpetie.cubiclings.pack2"
-        static let all = [fullGame, supporter, pantryPack, remoteCrewPack]
+        /// Home-screen skins, one product each (`Skin.productID`).
+        static let skins = Skin.allCases.compactMap(\.productID)
+        static let all = [fullGame, supporter, pantryPack, remoteCrewPack] + skins
     }
 
     @Published private(set) var products: [String: Product] = [:]
@@ -21,6 +23,7 @@ final class Purchases: ObservableObject {
     @Published var showingUnlock = false
 
     private weak var store: OfficeStore?
+    private weak var skins: SkinManager?
     /// Asks Apple for this Apple ID's purchases (may show a sign-in sheet). Tests replace it,
     /// because the local StoreKit test session has nobody to sign in.
     var syncWithAppStore: () async throws -> Void = { try await AppStore.sync() }
@@ -37,10 +40,13 @@ final class Purchases: ObservableObject {
     }
 
     /// Points purchases at an office without listening for updates (tests call this directly).
-    func use(_ store: OfficeStore) { self.store = store }
+    func use(_ store: OfficeStore, skins: SkinManager? = nil) {
+        self.store = store
+        self.skins = skins
+    }
 
-    func attach(_ store: OfficeStore) {
-        use(store)
+    func attach(_ store: OfficeStore, skins: SkinManager? = nil) {
+        use(store, skins: skins)
         updates?.cancel()
         updates = Task { [weak self] in
             for await result in Transaction.updates {
@@ -69,8 +75,12 @@ final class Purchases: ObservableObject {
     }
 
     /// Reads what the Apple ID owns (works offline from StoreKit's cache) into the save.
-    func refreshEntitlements() async {
-        store?.setEntitlements(Self.bits(for: await ownedProducts()))
+    @discardableResult
+    func refreshEntitlements() async -> Set<String> {
+        let owned = await ownedProducts()
+        store?.setEntitlements(Self.bits(for: owned))
+        skins?.setOwned(productIDs: owned)
+        return owned
     }
 
     func buy(_ id: String) async {
@@ -104,9 +114,8 @@ final class Purchases: ObservableObject {
         busy = true
         defer { busy = false }
         try? await syncWithAppStore()
-        await refreshEntitlements()
-        message = store?.fullGame == true || store?.supporter == true || store?.pantryPack == true
-            || store?.remoteCrewPack == true
+        let owned = await refreshEntitlements()
+        message = !owned.intersection(ID.all).isEmpty
             ? L.t("Purchases restored.")
             : L.t("No purchases found for this Apple ID.")
     }

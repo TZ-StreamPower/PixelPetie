@@ -61,13 +61,43 @@
       "productID": "com.pixelpetie.cubiclings.pack2",
       "referenceName": "Coworker Pack 2: Remote Crew",
       "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000005",
+      "localizations": [
+        {
+          "description": "Home screen skin: your office as an old desktop PC.",
+          "displayName": "Skin: Intranet 98",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.intranet",
+      "referenceName": "Skin: Intranet 98",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000006",
+      "localizations": [
+        {
+          "description": "Home screen skin: late-night neon arcade cabinet.",
+          "displayName": "Skin: Overtime Neon",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.neon",
+      "referenceName": "Skin: Overtime Neon",
+      "type": "NonConsumable"
     }
   ],
   "settings": {
     "_failTransactionsEnabled": false,
     "_locale": "en_US",
-    "_storefront": "USA",
-    "_storeKitErrors": []
+    "_storeKitErrors": [],
+    "_storefront": "USA"
   },
   "subscriptionGroups": [],
   "version": {

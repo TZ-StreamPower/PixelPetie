@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@ trial is over. Back to your own skin." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」試穿結束，換回你自己的皮膚。"
+          }
+        }
+      }
+    },
     "%@, %@, level %lld" : {
       "localizations" : {
         "zh-Hant" : {
@@ -97,6 +107,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld 張待處理"
+          }
+        }
+      }
+    },
+    "/min" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "/分"
           }
         }
       }
@@ -257,6 +277,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Apple 無法驗證這筆購買。"
+          }
+        }
+      }
+    },
+    "Away rate" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摸魚速率"
           }
         }
       }
@@ -461,12 +491,32 @@
         }
       }
     },
+    "Buy · %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "購買 · %@"
+          }
+        }
+      }
+    },
     "CERTIFIED" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "牛馬認證"
+          }
+        }
+      }
+    },
+    "CREDITS" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "餘額"
           }
         }
       }
@@ -547,6 +597,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "帶薪摸魚專員。專業地忙著什麼都不做。"
+          }
+        }
+      }
+    },
+    "Chunky outlines, a gold wallet and a notice board. On the house." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "粗描邊、金色錢包加公告欄，免費送你。"
           }
         }
       }
@@ -828,6 +888,16 @@
         }
       }
     },
+    "Desks.exe" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工位.exe"
+          }
+        }
+      }
+    },
     "DevOps. If it's on fire, I'm already in the hard hat." : {
       "localizations" : {
         "zh-Hant" : {
@@ -948,6 +1018,16 @@
         }
       }
     },
+    "Edit" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編輯"
+          }
+        }
+      }
+    },
     "Employee of the month" : {
       "localizations" : {
         "zh-Hant" : {
@@ -974,6 +1054,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "空工位"
+          }
+        }
+      }
+    },
+    "End trial" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結束試穿"
           }
         }
       }
@@ -1048,6 +1138,16 @@
         }
       }
     },
+    "File" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "檔案"
+          }
+        }
+      }
+    },
     "Finance: Expense claims now a streamlined 12 steps." : {
       "localizations" : {
         "zh-Hant" : {
@@ -1104,6 +1204,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "專注就有薪水"
+          }
+        }
+      }
+    },
+    "Focus rate" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搬磚速率"
           }
         }
       }
@@ -1398,6 +1508,16 @@
         }
       }
     },
+    "Help (none)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "說明（沒有）"
+          }
+        }
+      }
+    },
     "Here to learn" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1484,6 +1604,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "解鎖節日加班費——開玩笑的，照舊。"
+          }
+        }
+      }
+    },
+    "Home screen skins" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "首頁皮膚"
           }
         }
       }
@@ -1594,6 +1724,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "實習生。什麼都願意做，只要講兩遍。"
+          }
+        }
+      }
+    },
+    "Intranet 98" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "公司內網 98"
           }
         }
       }
@@ -1738,12 +1878,32 @@
         }
       }
     },
+    "JobMarket.exe" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "人才市場.exe"
+          }
+        }
+      }
+    },
     "Keep an eye on the job market." : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "留意人才市場，總會走過來的。"
+          }
+        }
+      }
+    },
+    "Keep it" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "留下它"
           }
         }
       }
@@ -1784,6 +1944,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "又加班了，{name}開始在你桌上放零食。"
+          }
+        }
+      }
+    },
+    "Late-night arcade cabinet: neon, scanlines, and your wallet as a high score." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "深夜街機台：霓虹、掃描線，錢包就是你的最高分。"
           }
         }
       }
@@ -1894,6 +2064,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "會議在我這是凌晨三點"
+          }
+        }
+      }
+    },
+    "Meme Arcade" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "爆梗街機"
           }
         }
       }
@@ -2348,6 +2528,16 @@
         }
       }
     },
+    "Onboarding wizard" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "入職精靈"
+          }
+        }
+      }
+    },
     "One purchase, yours for good. No ads, no loot boxes." : {
       "localizations" : {
         "zh-Hant" : {
@@ -2434,6 +2624,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "海外工程師。半夜跟你說早安。"
+          }
+        }
+      }
+    },
+    "Overtime Neon" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "深夜加班霓虹"
           }
         }
       }
@@ -2594,6 +2794,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "工資"
+          }
+        }
+      }
+    },
+    "Payroll.xls" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "薪資表.xls"
           }
         }
       }
@@ -2844,6 +3054,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "出紫了！"
+          }
+        }
+      }
+    },
+    "Ready" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "就緒"
           }
         }
       }
@@ -3285,6 +3505,26 @@
         }
       }
     },
+    "Skin shop" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "皮膚商店"
+          }
+        }
+      }
+    },
+    "Skins" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "皮膚"
+          }
+        }
+      }
+    },
     "Slacker" : {
       "localizations" : {
         "zh-Hant" : {
@@ -3395,6 +3635,16 @@
         }
       }
     },
+    "Start grinding" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始搬磚"
+          }
+        }
+      }
+    },
     "Status report?" : {
       "localizations" : {
         "zh-Hant" : {
@@ -3421,6 +3671,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你怎麼還沒走"
+          }
+        }
+      }
+    },
+    "Still working late" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "還在加班"
           }
         }
       }
@@ -3845,6 +4105,46 @@
         }
       }
     },
+    "Try 3 min" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "試穿 3 分鐘"
+          }
+        }
+      }
+    },
+    "Try any skin free for 3 minutes. Buy it once and it's yours on every device." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每款皮膚都能免費試穿 3 分鐘，買一次所有裝置都能用。"
+          }
+        }
+      }
+    },
+    "Trying %@ · %@ left" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "試穿「%1$@」· 剩 %2$@"
+          }
+        }
+      }
+    },
+    "Trying…" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "試穿中…"
+          }
+        }
+      }
+    },
     "Unknown coworker" : {
       "localizations" : {
         "zh-Hant" : {
@@ -3975,6 +4275,16 @@
         }
       }
     },
+    "Wallet" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "錢包"
+          }
+        }
+      }
+    },
     "Want to go home" : {
       "localizations" : {
         "zh-Hant" : {
@@ -4001,6 +4311,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "我們是一家人"
+          }
+        }
+      }
+    },
+    "Wear" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "換上"
+          }
+        }
+      }
+    },
+    "Wearing ✓" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用中 ✓"
           }
         }
       }
@@ -4251,6 +4581,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這一輪同事們大約賺了 🪙 %@。"
+          }
+        }
+      }
+    },
+    "Your office is an old desktop PC. Every hire is a dialog you can only say yes to." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辦公室變成一台老電腦，每次招人都是只能按「是」的對話框。"
           }
         }
       }
@@ -4711,6 +5051,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "{name}：「今天零分鐘，好有膽，我尊重。」"
+          }
+        }
+      }
+    },
+    "▶ INSERT COIN · Clock in" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "▶ 投幣 · 上班"
           }
         }
       }
