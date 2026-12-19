@@ -28,7 +28,7 @@ enum OfficeTier: Int, CaseIterable {
 struct OfficeBackdrop: View {
     /// Height of the wall band, in points (the same for every tier).
     static let wallHeight: CGFloat = 64
-    /// Company tier index, 0…4, the same as `Company.index`.
+    /// Company tier, 0–4 (`store.company.index`). The moving-day animation draws the old and the new office.
     var company: Int = 0
     var hour: Int = OfficeBackdrop.currentHour()
 

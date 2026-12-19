@@ -65,6 +65,17 @@ struct Company {
     }
 }
 
+/// A job hop to show as the moving-day animation (PRD 4.4): who packed up, and the companies
+/// (indices into `Company.at`) they moved between.
+struct MovingDay: Identifiable {
+    let id = UUID()
+    let from: Int
+    let to: Int
+    let crew: [Coworker]
+    /// Holds the animation at this many seconds instead of playing it (`-moving T`, for screenshots).
+    var frozenAt: Double?
+}
+
 /// First-run guide (PRD 4.12): welcome, 1-minute trial shift, free first hire, payslip hint.
 enum TutorialStep: Int, Comparable {
     case welcome = 0, trial, meetCat, payslipHint, done
@@ -90,6 +101,8 @@ final class OfficeStore: ObservableObject {
     @Published private(set) var orders: WorkOrderList
     /// Coins the last closed order paid, shown briefly on the board.
     @Published var lastOrderBonus: Double?
+    /// The job hop that just happened, while its moving-day animation plays.
+    @Published var moving: MovingDay?
     /// Live Activity, notifications and widgets; nil in tests and the demo office.
     weak var hooks: OfficeStoreHooks?
 
@@ -354,13 +367,24 @@ final class OfficeStore: ObservableObject {
 
     @discardableResult
     func hop() -> Bool {
+        let from = company.index
+        let crew = (0..<deskCount).compactMap { coworker(atDesk: $0) }  // the hop empties the desks
         let ok = HopStatus(ppo_hop(office)) == .ready
         if ok {
+            moving = MovingDay(from: from, to: Int(ppo_company(office)), crew: crew)
             save()
             hooks?.officeChanged(self)
         }
         changed()
         return ok
+    }
+
+    /// Shows the moving-day animation from this office to the next one, held at `t` seconds,
+    /// without hopping (screenshots: `-demo -moving T`).
+    func previewMove(at t: Double) {
+        let from = company.index
+        let crew = (0..<deskCount).compactMap { coworker(atDesk: $0) }
+        moving = MovingDay(from: from, to: min(from + 1, Int(PPO_COMPANIES) - 1), crew: crew, frozenAt: t)
     }
 
     // MARK: - Focus
@@ -423,6 +447,8 @@ final class OfficeStore: ObservableObject {
             Sound.play(.coins)
             save()
             hooks?.officeChanged(self)
+        } else {
+            Haptics.play(.orderClosed)
         }
         changed()
         return bonus

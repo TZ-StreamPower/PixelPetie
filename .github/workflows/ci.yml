@@ -161,6 +161,13 @@ jobs:
             sleep 6
             xcrun simctl io "$UDID" screenshot "screenshots/payslip-$lang.png"
           done
+          # Job-hop moving day, held mid-walk and once the new office is lit.
+          for shot in "en 0.9 out" "zh-Hant 2.8 in"; do
+            set -- $shot
+            xcrun simctl launch --terminate-running-process "$UDID" com.pixelpetie.cubiclings -demo -moving "$2" -hour 11 -AppleLanguages "($1)"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "screenshots/moving-$3-$1.png"
+          done
           # Also print small copies into the log, for reviewers who can only read logs.
           for f in screenshots/*.png; do
             sips -Z 900 "$f" --out "/tmp/$(basename "$f")" >/dev/null

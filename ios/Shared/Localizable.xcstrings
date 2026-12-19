@@ -1038,6 +1038,16 @@
         }
       }
     },
+    "Haptics" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "觸感回饋"
+          }
+        }
+      }
+    },
     "Have you tried restarting?" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1508,6 +1518,16 @@
         }
       }
     },
+    "Moving day: the team packs up at %@ and moves to %@." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搬家日：大家在「%@」打包紙箱，搬到「%@」。"
+          }
+        }
+      }
+    },
     "Needs the full game." : {
       "localizations" : {
         "zh-Hant" : {
@@ -1824,6 +1844,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "工資條"
+          }
+        }
+      }
+    },
+    "Packing up at %@…" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在「%@」打包紙箱…"
           }
         }
       }
@@ -2635,6 +2665,16 @@
         }
       }
     },
+    "Tap to skip" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "點一下跳過"
+          }
+        }
+      }
+    },
     "Team lead. My calendar is %@ meetings about meetings." : {
       "localizations" : {
         "zh-Hant" : {
@@ -2975,6 +3015,16 @@
         }
       }
     },
+    "Wages ×%lld · %lld desks" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "薪水 ×%lld · %lld 個工位"
+          }
+        }
+      }
+    },
     "Waiting for approval." : {
       "localizations" : {
         "zh-Hant" : {
@@ -3041,6 +3091,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "歡迎入職！我是麻糬 Petie。先上一分鐘試用班，看看薪水怎麼進帳。"
+          }
+        }
+      }
+    },
+    "Welcome to %@!" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "歡迎來到「%@」！"
           }
         }
       }

@@ -7,7 +7,7 @@ enum Links {
     static let contact = URL(string: "https://tz-streampower.github.io/PixelPetie/support.html")!
 }
 
-/// PRD 4.10: shift length, clock-out reminder, sound, language, purchases, policies.
+/// PRD 4.10: shift length, clock-out reminder, sound, haptics, language, purchases, policies.
 struct SettingsView: View {
     @EnvironmentObject private var store: OfficeStore
     @EnvironmentObject private var purchases: Purchases
@@ -17,6 +17,7 @@ struct SettingsView: View {
     @AppStorage("remindersOn") private var remindersOn = false
     @AppStorage("payslipMinuteOfDay") private var payslipMinute = 18 * 60 + 30
     @AppStorage("soundOn") private var soundOn = true
+    @AppStorage(Haptics.settingKey) private var hapticsOn = true
     @AppStorage(L.languageKey) private var language = ""
     @State private var showingUnlock = false
 
@@ -43,6 +44,7 @@ struct SettingsView: View {
                         DatePicker(L.t("Clock-out time"), selection: reminderTime, displayedComponents: .hourAndMinute)
                     }
                     Toggle(L.t("Sound effects"), isOn: $soundOn)
+                    Toggle(L.t("Haptics"), isOn: $hapticsOn)
                 }
                 Section(L.t("Language")) {
                     Picker(L.t("Language"), selection: $language) {

@@ -63,6 +63,10 @@ struct CubiclingsApp: App {
             .onAppear {
                 if Self.args.contains("-unlock") { purchases.showingUnlock = true }
                 if Self.args.contains("-payslip") { store.showingPayslip = true }
+                // `-moving T`: the job-hop animation held at T seconds, over the demo office.
+                if let i = Self.args.firstIndex(of: "-moving"), i + 1 < Self.args.count, let t = Double(Self.args[i + 1]) {
+                    store.previewMove(at: t)
+                }
                 if !Self.args.contains("-demo") && !Self.args.contains("-widgets") && Self.storePage == nil {
                     purchases.attach(store)
                     store.hooks = system
