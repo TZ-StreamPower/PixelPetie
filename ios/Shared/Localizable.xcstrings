@@ -1038,6 +1038,16 @@
         }
       }
     },
+    "Haptics" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "觸感回饋"
+          }
+        }
+      }
+    },
     "Have you tried restarting?" : {
       "localizations" : {
         "zh-Hant" : {

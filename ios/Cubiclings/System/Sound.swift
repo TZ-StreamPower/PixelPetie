@@ -10,7 +10,10 @@ enum Sound {
     private static var players: [Effect: AVAudioPlayer] = [:]
     private static var prepared = false
 
+    /// Also plays the matching haptic (which has its own setting).
+    @MainActor
     static func play(_ effect: Effect) {
+        Haptics.play(effect)
         guard UserDefaults.standard.object(forKey: "soundOn") as? Bool ?? true else { return }
         if !prepared { prepare() }
         guard let player = players[effect] else { return }
