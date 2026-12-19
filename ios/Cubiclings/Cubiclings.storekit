@@ -61,13 +61,283 @@
       "productID": "com.pixelpetie.cubiclings.pack2",
       "referenceName": "Coworker Pack 2: Remote Crew",
       "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000005",
+      "localizations": [
+        {
+          "description": "Home screen skin: your office as an old desktop PC.",
+          "displayName": "Skin: Intranet 98",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.intranet",
+      "referenceName": "Skin: Intranet 98",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000006",
+      "localizations": [
+        {
+          "description": "Home screen skin: late-night neon arcade cabinet.",
+          "displayName": "Skin: Overtime Neon",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.neon",
+      "referenceName": "Skin: Overtime Neon",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000007",
+      "localizations": [
+        {
+          "description": "Home screen skin: coworkers swim in a fish tank.",
+          "displayName": "Skin: Slacker Aquarium",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.aquarium",
+      "referenceName": "Skin: Slacker Aquarium",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000008",
+      "localizations": [
+        {
+          "description": "Home screen skin: your pay as a stock quote.",
+          "displayName": "Skin: Hustle Stocks",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.stocks",
+      "referenceName": "Skin: Hustle Stocks",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000009",
+      "localizations": [
+        {
+          "description": "Home screen skin: a punch clock with a green LCD.",
+          "displayName": "Skin: Time Clock",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.timeclock",
+      "referenceName": "Skin: Time Clock",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000010",
+      "localizations": [
+        {
+          "description": "Home screen skin: the office as a till receipt.",
+          "displayName": "Skin: Till Receipt",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.receipt",
+      "referenceName": "Skin: Till Receipt",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000011",
+      "localizations": [
+        {
+          "description": "Home screen skin: lantern lights and market stalls.",
+          "displayName": "Skin: Lucky Night Market",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.nightmarket",
+      "referenceName": "Skin: Lucky Night Market",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000012",
+      "localizations": [
+        {
+          "description": "Home screen skin: coworkers on vending machine coils.",
+          "displayName": "Skin: Snack Vending",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.vending",
+      "referenceName": "Skin: Snack Vending",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000013",
+      "localizations": [
+        {
+          "description": "Home screen skin: a cork board of sticky notes.",
+          "displayName": "Skin: Sticky-Note Wall",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.stickies",
+      "referenceName": "Skin: Sticky-Note Wall",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000014",
+      "localizations": [
+        {
+          "description": "Home screen skin: a retro handheld console.",
+          "displayName": "Skin: Handheld Green",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.handheld",
+      "referenceName": "Skin: Handheld Green",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000015",
+      "localizations": [
+        {
+          "description": "Home screen skin: spirit stones and realms.",
+          "displayName": "Skin: Office Cultivation",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.sect",
+      "referenceName": "Skin: Office Cultivation",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000016",
+      "localizations": [
+        {
+          "description": "Home screen skin: a wooden fish that knocks itself.",
+          "displayName": "Skin: Cyber Wooden Fish",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.woodenfish",
+      "referenceName": "Skin: Cyber Wooden Fish",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000017",
+      "localizations": [
+        {
+          "description": "Home screen skin: your pay as a medical report.",
+          "displayName": "Skin: Burnout Checkup",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.checkup",
+      "referenceName": "Skin: Burnout Checkup",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000018",
+      "localizations": [
+        {
+          "description": "Home screen skin: night-vision cameras.",
+          "displayName": "Skin: Meow CCTV",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.cctv",
+      "referenceName": "Skin: Meow CCTV",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000019",
+      "localizations": [
+        {
+          "description": "Home screen skin: a red exam answer sheet.",
+          "displayName": "Skin: Exam Answer Sheet",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.exam",
+      "referenceName": "Skin: Exam Answer Sheet",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000020",
+      "localizations": [
+        {
+          "description": "Home screen skin: the company's own newspaper.",
+          "displayName": "Skin: Extra! Extra!",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.newspaper",
+      "referenceName": "Skin: Extra! Extra!",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000021",
+      "localizations": [
+        {
+          "description": "Home screen skin: a burnout weather app.",
+          "displayName": "Skin: Burnout Forecast",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.weather",
+      "referenceName": "Skin: Burnout Forecast",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000022",
+      "localizations": [
+        {
+          "description": "Home screen skin: a staff badge on a lanyard.",
+          "displayName": "Skin: Staff Badge",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.badge",
+      "referenceName": "Skin: Staff Badge",
+      "type": "NonConsumable"
     }
   ],
   "settings": {
     "_failTransactionsEnabled": false,
     "_locale": "en_US",
-    "_storefront": "USA",
-    "_storeKitErrors": []
+    "_storeKitErrors": [],
+    "_storefront": "USA"
   },
   "subscriptionGroups": [],
   "version": {

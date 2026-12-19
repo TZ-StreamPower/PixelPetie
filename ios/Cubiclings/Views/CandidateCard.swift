@@ -4,17 +4,11 @@ import SwiftUI
 struct CandidateCard: View {
     @EnvironmentObject private var store: OfficeStore
     @EnvironmentObject private var purchases: Purchases
+    @Environment(\.skin) private var skin
 
     var body: some View {
         let c = store.candidate
         VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text(L.t("Job market")).font(Theme.pixelFont(14))
-                Spacer()
-                Text(L.t("next in \(c.secondsLeft)s"))
-                    .font(.caption.monospaced())
-                    .opacity(0.6)
-            }
             if let who = c.coworker {
                 HStack(spacing: 12) {
                     SpriteView(coworker: who, frame: c.locked ? .idle : (c.secondsLeft % 2 == 0 ? .wave : .idle),
@@ -22,22 +16,21 @@ struct CandidateCard: View {
                         .offset(x: walkOffset(c.secondsLeft))
                     VStack(alignment: .leading, spacing: 4) {
                         HStack(spacing: 6) {
-                            Text(c.locked ? "???" : who.name).font(.headline)
-                            Text(who.rarity.label)
-                                .font(.caption2.bold())
-                                .padding(.horizontal, 5)
-                                .background(Capsule().fill(Theme.rarity(who.rarity)))
-                                .foregroundStyle(.white)
+                            Text(c.locked ? "???" : who.name).skinFont(17, relativeTo: .headline)
+                            PixelTag(text: who.rarity.label, fill: Theme.rarity(who.rarity), size: 11)
                         }
-                        if !c.locked {
-                            Text(verbatim: "\(who.job) · \(who.style.label)").font(.caption)
+                        Group {
+                            if !c.locked {
+                                Text(verbatim: "\(who.job) · \(who.style.label)")
+                            }
+                            if c.atDesk {
+                                Text(L.t("Already on your team: hiring again levels them up"))
+                            } else if c.rehire {
+                                Text(L.t("Old colleague: comes back at their old level"))
+                            }
                         }
-                        if c.atDesk {
-                            Text(L.t("Already on your team: hiring again levels them up")).font(.caption2)
-                        } else if c.rehire {
-                            Text(L.t("Old colleague: comes back at their old level"))
-                                .font(.caption2)
-                        }
+                        .skinFont(12, relativeTo: .caption)
+                        .foregroundStyle(skin.palette.muted)
                     }
                     Spacer(minLength: 0)
                 }
@@ -45,18 +38,19 @@ struct CandidateCard: View {
                 if let hired = store.lastHired, store.lastHire == .hired || store.lastHire == .rehired {
                     HStack(alignment: .top, spacing: 6) {
                         SpriteView(coworker: hired, frame: .happy, size: 24)
-                        Text(verbatim: "\(hired.name): \u{201C}\(hired.hireLine)\u{201D}").font(.caption.italic())
+                        Text(verbatim: "\(hired.name): \u{201C}\(hired.hireLine)\u{201D}")
+                            .skinFont(12, relativeTo: .caption)
                     }
                 }
                 if let outcome = store.lastHire, !outcome.succeeded {
-                    Text(message(outcome)).font(.caption).foregroundStyle(Theme.accent)
+                    Text(message(outcome)).skinFont(12, relativeTo: .caption).foregroundStyle(skin.palette.cta)
                 }
             } else {
-                Text(L.t("Nobody here right now.")).font(.callout)
+                Text(L.t("Nobody here right now."))
             }
         }
-        .padding(14)
-        .background(RoundedRectangle(cornerRadius: 14).fill(.white.opacity(0.75)))
+        .skinPanel(title: skin.theme.words.jobMarket ?? L.t("Job market"), trailing: L.t("next in \(c.secondsLeft)s"),
+                   icon: "📇", fill: skin.theme.panel.isChunky ? .white : nil)
     }
 
     private func walkOffset(_ secondsLeft: Int) -> CGFloat {
@@ -90,10 +84,11 @@ struct CandidateCard: View {
                     Text((c.atDesk ? L.t("Level up") : L.t("Hire")) + "  🪙 " + L.coins(c.price))
                 }
             }
-            .frame(maxWidth: .infinity)
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .padding(.horizontal, 8)
         }
-        .buttonStyle(.borderedProminent)
-        .tint(c.locked ? .gray : Theme.accent)
+        .buttonStyle(SkinButtonStyle(role: c.locked ? .accent : .primary))
         .disabled(!c.locked && c.price > store.wallet)
         .accessibilityIdentifier("hire")
     }
@@ -113,6 +108,7 @@ struct CandidateCard: View {
 struct HopCard: View {
     @EnvironmentObject private var store: OfficeStore
     @EnvironmentObject private var purchases: Purchases
+    @Environment(\.skin) private var skin
 
     var body: some View {
         let company = store.company
@@ -120,19 +116,17 @@ struct HopCard: View {
         if status != .lastCompany {
             let next = Company.at(company.index + 1)
             VStack(alignment: .leading, spacing: 6) {
-                Text(L.t("Job hop to \(next.name)")).font(Theme.pixelFont(14))
                 Text(L.t("Needs 🪙 \(L.coins(company.hopCost)) and \(company.requiredCount)× \(company.requiredRarity.label)+ at a desk. Wages ×\(next.multiplier), \(next.desks) desks. Your wallet and desks start over; levels stay."))
-                    .font(.caption)
+                    .skinFont(12, relativeTo: .caption)
+                    .foregroundStyle(skin.palette.muted)
                 Button(status == .locked ? L.t("Unlock the full game to job hop")
                                          : L.t("Job hop")) {
                     if status == .locked { purchases.showingUnlock = true } else if store.hop() { Sound.play(.hop) }
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(SkinButtonStyle(role: .accent, height: 40, fontSize: 16))
                 .disabled(status != .ready && status != .locked)
             }
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 14).fill(.white.opacity(0.5)))
+            .skinPanel(title: L.t("Job hop to \(next.name)"), icon: "🚚")
         }
     }
 }

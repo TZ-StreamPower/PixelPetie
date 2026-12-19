@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Cubiclings">
+<meta name="theme-color" content="#FFF3D6">
+<title>Cubiclings · Web demo</title>
+<meta name="claude:search" content="A playable web demo of Cubiclings, a pixel-art office idle game. Clock in to focus, hire pixel coworkers, close work orders, job hop to bigger companies and try 19 home-screen skins. Looks like a retro arcade phone app.">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="style.css">
+<script>try{localStorage.setItem("_t","1");localStorage.removeItem("_t")}catch(e){const m=new Map();Object.defineProperty(window,"localStorage",{value:{getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k)}})}</script>
+</head>
+<body>
+<div id="app" class="skin">
+  <div id="demo" class="demo"></div>
+  <div id="trial"></div>
+  <main class="home">
+    <section id="header"></section>
+    <section id="ticker"></section>
+    <section id="banner"></section>
+    <section id="desks"></section>
+    <section id="market"></section>
+  </main>
+  <nav id="bar" class="barwrap"></nav>
+  <div id="loading" class="loading"><div>🪙</div><div>Cubiclings</div></div>
+</div>
+<div id="sheet"><div id="sheetCard"></div></div>
+<div id="toast" role="status"></div>
+<noscript>This demo needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

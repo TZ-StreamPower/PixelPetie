@@ -40,6 +40,7 @@ struct CubiclingsApp: App {
         return OfficeStore()
     }()
     @StateObject private var purchases = Purchases()
+    @StateObject private var skins = SkinManager(forced: SkinManager.launchSkin())
     @AppStorage(L.languageKey) private var language = ""
     private let system = SystemIntegration()
     @Environment(\.scenePhase) private var scenePhase
@@ -60,6 +61,7 @@ struct CubiclingsApp: App {
             .dynamicTypeSize(...DynamicTypeSize.accessibility2)
             .environmentObject(store)
             .environmentObject(purchases)
+            .environmentObject(skins)
             .onAppear {
                 if Self.args.contains("-unlock") { purchases.showingUnlock = true }
                 if Self.args.contains("-payslip") { store.showingPayslip = true }
@@ -68,7 +70,7 @@ struct CubiclingsApp: App {
                     store.previewMove(at: t)
                 }
                 if !Self.args.contains("-demo") && !Self.args.contains("-widgets") && Self.storePage == nil {
-                    purchases.attach(store)
+                    purchases.attach(store, skins: skins)
                     store.hooks = system
                     system.store = store
                     system.focusChanged(store)  // pick up a session that was running before a relaunch

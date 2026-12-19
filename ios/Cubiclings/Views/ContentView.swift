@@ -3,102 +3,65 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject private var store: OfficeStore
     @EnvironmentObject private var purchases: Purchases
+    @EnvironmentObject private var skins: SkinManager
     @Environment(\.storeShowsHop) private var storeShowsHop
 
     var body: some View {
+        let skin = skins.current
         ZStack {
-            Theme.paper.ignoresSafeArea()
-            ScrollViewReader { proxy in
-            ScrollView {
-                VStack(spacing: 16) {
-                    HeaderView()
-                    if store.tutorial < .done {
-                        TutorialBanner()
-                    } else if let tip = store.currentTip {
-                        CoachBanner(tip: tip).transition(.opacity)
+            SkinBackdrop().ignoresSafeArea()
+            VStack(spacing: 0) {
+                SkinTrialBanner()
+                if skin.theme.ticker { NoticeTicker(lines: Memes.notices) }
+                ScrollViewReader { proxy in
+                ScrollView {
+                    VStack(spacing: 14) {
+                        HeaderView()
+                        if store.tutorial < .done {
+                            TutorialBanner()
+                        } else if let tip = store.currentTip {
+                            CoachBanner(tip: tip).transition(.opacity)
+                        }
+                        // The first coworker walks in right under Petie's note, where the newcomer can't miss them.
+                        if store.tutorial == .meetCat { CandidateCard() }
+                        DeskGridView()
+                        if store.tutorial > .meetCat {
+                            CandidateCard()
+                            if store.tutorial == .done { WorkOrdersCard() }
+                            HopCard().id("hop")
+                        }
                     }
-                    DeskGridView()
-                    if store.tutorial >= .meetCat {
-                        CandidateCard()
-                        if store.tutorial == .done { WorkOrdersCard() }
-                        HopCard().id("hop")
-                    }
+                    .padding(.horizontal, 14)
+                    .padding(.top, 16)
+                    .padding(.bottom, 16)
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 8)
-                .padding(.bottom, 16)
+                // Inset instead of overlay so the last card can always scroll clear of the bar.
+                .safeAreaInset(edge: .bottom) { FocusBar() }
+                .onAppear { if storeShowsHop { proxy.scrollTo("hop", anchor: .center) } }
+                }
             }
-            // Inset instead of overlay so the last card can always scroll clear of the bar.
-            .safeAreaInset(edge: .bottom) { FocusBar() }
-            .onAppear { if storeShowsHop { proxy.scrollTo("hop", anchor: .center) } }
-            }
+            if skin.theme.scanlines { Scanlines().ignoresSafeArea() }
         }
+        .overlay { HireReveal() }
         .overlay {
             if let move = store.moving {
                 MovingDayView(move: move) { withAnimation(.easeOut(duration: 0.3)) { store.moving = nil } }
                     .transition(.opacity)
             }
         }
-        .foregroundStyle(Theme.ink)
+        .environment(\.skin, skin)
+        .foregroundStyle(skin.palette.body)
+        .font(skin.theme.font(15))
+        .animation(.easeInOut(duration: 0.25), value: skin)
         .sheet(isPresented: $purchases.showingUnlock) { UnlockView() }
         .sheet(isPresented: $store.showingPayslip) { PayslipSheet() }
-    }
-}
-
-struct HeaderView: View {
-    @EnvironmentObject private var store: OfficeStore
-    @State private var showingSettings = false
-    @State private var showingRoster = false
-
-    var body: some View {
-        VStack(spacing: 6) {
-            HStack {
-                Text(store.company.name)
-                    .font(Theme.pixelFont(15))
-                Spacer()
-                if store.supporter { Text(verbatim: "♥").font(.caption).foregroundStyle(Theme.accent) }
-                if store.tutorial == .done {
-                    Button { showingRoster = true } label: {
-                        Image(systemName: "person.3.fill").font(.body)
-                    }
-                    .accessibilityLabel(L.t("Roster"))
-                    Button { store.showingPayslip = true } label: {
-                        Image(systemName: "doc.text.fill").font(.body)
-                    }
-                    .accessibilityLabel(L.t("Today's payslip"))
-                    .accessibilityIdentifier("openPayslip")
-                }
-                Button { showingSettings = true } label: {
-                    Image(systemName: "gearshape.fill").font(.body)
-                }
-                .accessibilityLabel(L.t("Settings"))
-            }
-            HStack(alignment: .firstTextBaseline) {
-                Text(verbatim: "🪙").font(.title2).accessibilityHidden(true)
-                Text(L.coins(store.wallet))
-                    .font(Theme.pixelFont(34))
-                    .accessibilityLabel(L.t("\(L.coins(store.wallet)) coins"))
-                    .contentTransition(.numericText())
-                    .animation(.default, value: Int(store.wallet))
-                Spacer()
-            }
-            HStack {
-                Text(L.t("Today") + " " + L.coins(store.today))
-                Spacer()
-                Text(store.focusing
-                     ? L.t("\(L.coins(store.focusRate))/min while focused")
-                     : L.t("\(L.coins(store.idleRate))/min while away"))
-            }
-            .font(.footnote.monospaced())
-            .opacity(0.75)
-        }
-        .sheet(isPresented: $showingSettings) { SettingsView() }
-        .sheet(isPresented: $showingRoster) { RosterView() }
+        .sheet(isPresented: $skins.showingShop) { SkinShopView() }
     }
 }
 
 struct TutorialBanner: View {
     @EnvironmentObject private var store: OfficeStore
+    @Environment(\.skin) private var skin
 
     private var text: String {
         switch store.tutorial {
@@ -119,7 +82,7 @@ struct TutorialBanner: View {
                 SpriteView(coworker: petie, frame: store.tutorial == .trial ? .workLeft : .happy, size: 48)
             }
             VStack(alignment: .leading, spacing: 8) {
-                Text(text).font(.callout)
+                Text(text).skinFont(15, relativeTo: .callout)
                 if store.tutorial == .welcome {
                     Button(L.t("Played before? Skip the trial")) { store.skipTrial() }
                         .font(.footnote)
@@ -133,17 +96,14 @@ struct TutorialBanner: View {
                                 store.setTutorial(.done)
                             }
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(Theme.accent)
+                        .buttonStyle(SkinButtonStyle(role: .primary, height: 34, fontSize: 14))
                         Button(L.t("Not now")) { store.setTutorial(.done) }
-                            .buttonStyle(.bordered)
+                            .buttonStyle(SkinButtonStyle(role: .secondary, height: 34, fontSize: 14))
                     }
-                    .controlSize(.small)
                 }
             }
             Spacer(minLength: 0)
         }
-        .padding(12)
-        .background(RoundedRectangle(cornerRadius: 12).fill(.white.opacity(0.7)))
+        .skinPanel(title: skin.theme.panel.isWindow ? L.t("Petie") : nil, icon: "💬", padding: 12)
     }
 }

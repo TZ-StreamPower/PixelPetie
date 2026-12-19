@@ -20,3 +20,4 @@ __pycache__/
 
 # Never commit the Steamworks SDK (licensed, not redistributable)
 third_party/steamworks/
+build-web/
