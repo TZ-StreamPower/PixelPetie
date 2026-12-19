@@ -65,6 +65,8 @@ targets:
         ITSAppUsesNonExemptEncryption: false
         NSSupportsLiveActivities: true
         UIUserInterfaceStyle: Light
+        # Pixel fonts (SIL OFL, licences next to them): Fusion Pixel 12px for text, Press Start 2P for big numbers.
+        UIAppFonts: [FusionPixel12-TC.ttf, PressStart2P.ttf]
         NSPhotoLibraryAddUsageDescription: Save your payslip to Photos so you can share it.
         CFBundleURLTypes:
           - CFBundleURLName: com.pixelpetie.cubiclings

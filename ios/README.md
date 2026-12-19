@@ -28,6 +28,9 @@ every push (`ios` job in `.github/workflows/ci.yml`).
 | `Shared/Localizable.xcstrings` | String Catalog: every string the app and widgets show, English source + Traditional Chinese |
 | `Cubiclings/InfoPlist.xcstrings` | Localized home-screen name and the Photos permission prompt |
 | `Cubiclings/Views/` | Header, desks, job market (conveyor), job hop and its moving-day animation, focus bar |
+| `Cubiclings/Views/Skin/` | Home-screen skins (`Skin`, palettes) and the arcade kit: chunky panels and buttons, tags, speech bubbles, stamp, notice ticker |
+| `Cubiclings/Model/Memes.swift` | Meme copy: ticker notices, desk speech bubbles, mood sticker, hire-reveal banners |
+| `Cubiclings/Resources/Fonts/` | Pixel fonts, SIL OFL: Fusion Pixel 12px (zh_hant) for text, Press Start 2P for big numbers |
 | `CubiclingsTests/` | XCTest on the simulator |
 
 `-demo -moving T` shows the job-hop moving-day animation held at T seconds (0–3), for screenshots.

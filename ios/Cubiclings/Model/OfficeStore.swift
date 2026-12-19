@@ -91,6 +91,8 @@ final class OfficeStore: ObservableObject {
     @Published var lastHire: HireOutcome?
     /// Who joined last, for their first-day line.
     @Published private(set) var lastHired: Coworker?
+    /// Counts hires and rehires since launch, so the hire reveal plays once per hire (even the same coworker twice).
+    @Published private(set) var lastHireStamp = 0
     /// Coins from the session that just ended (clocked out or ran out), until the next clock-in.
     @Published var lastSession: Double?
     @Published private(set) var tutorial: TutorialStep = .welcome
@@ -381,7 +383,10 @@ final class OfficeStore: ObservableObject {
         let who = candidate.coworker  // read before hiring: the slot empties afterwards
         let outcome = HireOutcome(ppo_hire(office, now))
         lastHire = outcome
-        if outcome == .hired || outcome == .rehired { lastHired = who }
+        if outcome == .hired || outcome == .rehired {
+            lastHired = who
+            lastHireStamp += 1
+        }
         if outcome.succeeded {
             save()
             hooks?.officeChanged(self)

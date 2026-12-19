@@ -3,6 +3,7 @@ import SwiftUI
 /// Main-screen card: how many orders are open and how many paid closes are left today.
 struct WorkOrdersCard: View {
     @EnvironmentObject private var store: OfficeStore
+    @Environment(\.skin) private var skin
     @State private var showingBoard = false
 
     var body: some View {
@@ -10,23 +11,24 @@ struct WorkOrdersCard: View {
         let left = store.ordersLeftToday
         Button { showingBoard = true } label: {
             HStack(spacing: 12) {
-                Image(systemName: "checklist").font(.title3).foregroundStyle(Theme.accent)
+                Image(systemName: "checklist").font(.title3.bold()).foregroundStyle(skin.palette.cta)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L.t("Work orders")).font(Theme.pixelFont(14))
+                    Text(L.t("Work orders")).font(Pixel.text(17, relativeTo: .headline))
                     Text(open == 0 ? L.t("Add a to-do. Close it for a bonus.") : L.t("\(open) open"))
-                        .font(.caption).opacity(0.75)
+                        .font(Pixel.text(12, relativeTo: .caption)).foregroundStyle(skin.palette.muted)
                 }
                 Spacer()
                 Text(left > 0 ? L.t("Bonus 🪙 \(L.coins(store.orderBonus)) · \(left) left today")
                               : L.t("Today's bonuses claimed"))
-                    .font(.caption.monospaced())
+                    .font(Pixel.text(12, relativeTo: .caption))
                     .multilineTextAlignment(.trailing)
-                Image(systemName: "chevron.right").font(.caption).opacity(0.5).accessibilityHidden(true)
+                Image(systemName: "chevron.right").font(.caption.bold()).accessibilityHidden(true)
             }
+            .foregroundStyle(skin.palette.ink)
             .padding(14)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 14).fill(.white.opacity(0.5)))
+            .chunky()
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("workOrders")

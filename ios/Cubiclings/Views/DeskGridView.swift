@@ -2,22 +2,27 @@ import SwiftUI
 
 struct DeskGridView: View {
     @EnvironmentObject private var store: OfficeStore
+    @Environment(\.skin) private var skin
     @State private var selectedDesk: Int?
 
     private var columns: [GridItem] { Array(repeating: GridItem(.flexible(), spacing: 10), count: 3) }
 
     var body: some View {
-        LazyVGrid(columns: columns, spacing: 10) {
+        LazyVGrid(columns: columns, spacing: 12) {
             ForEach(0..<store.deskCount, id: \.self) { desk in
                 DeskView(desk: desk, coworker: store.coworker(atDesk: desk))
                     .onTapGesture { if store.coworker(atDesk: desk) != nil { selectedDesk = desk } }
             }
         }
         .padding(.horizontal, 10)
-        .padding(.top, OfficeBackdrop.wallHeight + 6)
-        .padding(.bottom, 10)
+        .padding(.top, OfficeBackdrop.wallHeight + 14)
+        .padding(.bottom, 12)
         .background(OfficeBackdrop(company: store.company.index))
-        .clipShape(RoundedRectangle(cornerRadius: 14))
+        .overlay(alignment: .top) {
+            // The wall's skirting line, inked like the rest of the skin.
+            Rectangle().fill(skin.palette.ink).frame(height: 3).offset(y: OfficeBackdrop.wallHeight)
+        }
+        .chunky(radius: 8)
         .sheet(item: Binding(get: { selectedDesk.map { DeskSelection(desk: $0) } },
                              set: { selectedDesk = $0?.desk })) { selection in
             CoworkerSheet(desk: selection.desk)
@@ -33,6 +38,7 @@ private struct DeskSelection: Identifiable {
 
 struct DeskView: View {
     @EnvironmentObject private var store: OfficeStore
+    @Environment(\.skin) private var skin
     let desk: Int
     let coworker: Coworker?
 
@@ -58,26 +64,63 @@ struct DeskView: View {
     }
 
     var body: some View {
+        let p = skin.palette
+        let shape = RoundedRectangle(cornerRadius: 6, style: .continuous)
         VStack(spacing: 2) {
             ZStack(alignment: .bottom) {
-                RoundedRectangle(cornerRadius: 6).fill(.white.opacity(0.18))
                 if let c = coworker {
-                    SpriteView(coworker: c, frame: frame, size: 64)
+                    SpriteView(coworker: c, frame: frame, size: 68)
                         .padding(.bottom, 10)
                 } else {
-                    Text(L.t("Empty desk"))
-                        .font(.caption2)
-                        .opacity(0.5)
-                        .padding(.bottom, 34)
+                    VStack(spacing: 2) {
+                        Text(L.t("Empty desk"))
+                        Text(verbatim: Memes.hiring)
+                    }
+                    .font(Pixel.text(12, relativeTo: .caption2))
+                    .foregroundStyle(p.muted)
+                    .padding(.bottom, 30)
                 }
                 Rectangle().fill(Theme.desk).frame(height: 12)
                     .overlay(alignment: .bottom) { Rectangle().fill(Theme.deskDark).frame(height: 3) }
             }
-            .frame(height: 92)
+            .frame(height: 88)
+            .overlay(alignment: .bottomTrailing) {
+                if let c = coworker {
+                    PixelTag(text: "Lv\(store.level(of: c))", fill: store.level(of: c) >= 3 ? p.gold : p.blue,
+                             textColor: store.level(of: c) >= 3 ? p.ink : .white, size: 10)
+                        .padding(.trailing, 4)
+                        .padding(.bottom, 16)
+                }
+            }
             Text(coworker?.name ?? " ")
-                .font(.caption2.weight(.semibold))
+                .font(Pixel.text(12, relativeTo: .caption2))
                 .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .padding(.bottom, 4)
         }
+        .padding(.top, 6)
+        .background {
+            if coworker == nil {
+                shape.fill(p.card.opacity(0.55))
+                    .overlay(shape.strokeBorder(p.muted, style: StrokeStyle(lineWidth: 2.5, dash: [6, 4])))
+            } else {
+                shape.fill(p.card)
+                    .overlay(shape.strokeBorder(p.ink, lineWidth: 3))
+                    .background(shape.fill(p.ink).offset(x: 3, y: 3))
+            }
+        }
+        .overlay(alignment: .top) {
+            if let c = coworker, let line = Memes.bubble(for: c, desk: desk, tick: store.revision, focusing: store.focusing) {
+                SpeechBubble(text: line)
+                    .offset(y: -14)
+                    .transition(.scale(scale: 0.6, anchor: .bottomLeading).combined(with: .opacity))
+                    .accessibilityHidden(true)
+            }
+        }
+        .animation(.spring(duration: 0.25), value: coworker.flatMap {
+            Memes.bubble(for: $0, desk: desk, tick: store.revision, focusing: store.focusing)
+        })
+        .zIndex(Double(desk))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(accessibilityText)
         .accessibilityAddTraits(coworker == nil ? [] : .isButton)
@@ -123,3 +166,4 @@ struct CoworkerSheet: View {
         }
     }
 }
+

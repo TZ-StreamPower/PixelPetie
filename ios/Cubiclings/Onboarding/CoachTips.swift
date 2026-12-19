@@ -68,15 +68,16 @@ struct CoachBanner: View {
                 SpriteView(coworker: petie, frame: tip.frame, size: 40).accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: 8) {
-                Text(tip.text).font(.callout)
+                Text(tip.text).font(Pixel.text(15, relativeTo: .callout))
                 Button(L.t("Got it")) { withAnimation { store.dismissTip(tip) } }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+                    .buttonStyle(ChunkyButtonStyle(fill: .white, text: Theme.ink, depth: 3, height: 32,
+                                                   font: Pixel.text(14)))
+                    .frame(maxWidth: 120)
                     .accessibilityIdentifier("dismissTip")
             }
             Spacer(minLength: 0)
         }
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 12).fill(.white.opacity(0.7)))
+        .chunky()
     }
 }
