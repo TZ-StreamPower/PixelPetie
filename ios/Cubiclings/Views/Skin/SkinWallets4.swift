@@ -3,12 +3,12 @@ import SwiftUI
 // Wallets for the fourth batch of skins: an exam answer sheet, a newspaper front page, a weather app and a
 // staff badge.
 
-private func rateLabel(_ store: OfficeStore) -> String {
+@MainActor private func rateLabel(_ store: OfficeStore) -> String {
     L.coins(store.focusing ? store.focusRate : store.idleRate) + L.t("/min")
 }
 
 /// How burnt out the office feels: higher with every shift today, nearly maxed while you focus.
-func burnoutIndex(_ store: OfficeStore) -> Int {
+@MainActor func burnoutIndex(_ store: OfficeStore) -> Int {
     store.focusing ? 98 : min(97, 62 + store.sessionsToday * 9)
 }
 

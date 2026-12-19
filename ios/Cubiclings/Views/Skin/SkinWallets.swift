@@ -4,7 +4,7 @@ import SwiftUI
 // vending machine display. Each shows the balance, today's pay, the current rate and the header buttons.
 
 /// "+13.8/min" for whichever rate applies right now.
-private func currentRate(_ store: OfficeStore) -> String {
+@MainActor private func currentRate(_ store: OfficeStore) -> String {
     L.coins(store.focusing ? store.focusRate : store.idleRate) + L.t("/min")
 }
 

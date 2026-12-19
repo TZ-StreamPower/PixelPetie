@@ -3,7 +3,7 @@ import SwiftUI
 // Wallets for the third batch of skins: sticky notes, a handheld console, a cultivation sect's scroll,
 // a cyber temple's merit counter, a burnout checkup report and a CCTV console.
 
-private func rateText(_ store: OfficeStore) -> String {
+@MainActor private func rateText(_ store: OfficeStore) -> String {
     L.coins(store.focusing ? store.focusRate : store.idleRate) + L.t("/min")
 }
 
