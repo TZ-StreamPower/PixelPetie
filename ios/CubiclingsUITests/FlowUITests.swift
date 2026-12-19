@@ -97,6 +97,27 @@ final class FlowUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Work orders"].waitForExistence(timeout: 5))
     }
 
+    /// Returning players can skip the trial shift; tips then explain the office one at a time.
+    func testSkipTrialThenCoachTips() {
+        let app = launch(["-reset"])
+        let skip = app.buttons["skipTrial"]
+        XCTAssertTrue(skip.waitForExistence(timeout: 10))
+        skip.tap()
+        let hire = app.buttons["hire"]
+        XCTAssertTrue(hire.waitForExistence(timeout: 5))
+        XCTAssertTrue(hire.label.contains("Hire for free"), hire.label)
+        hire.tap()
+        let notNow = app.buttons["Not now"]
+        XCTAssertTrue(notNow.waitForExistence(timeout: 5))
+        notNow.tap()
+        let gotIt = app.buttons["dismissTip"]
+        XCTAssertTrue(gotIt.waitForExistence(timeout: 5))  // conveyor tip
+        gotIt.tap()
+        XCTAssertTrue(gotIt.waitForExistence(timeout: 5))  // work orders tip
+        gotIt.tap()
+        XCTAssertFalse(gotIt.waitForExistence(timeout: 2))  // the payslip tip waits for a real shift
+    }
+
     func testLockedCandidateOpensUnlockPage() {
         let app = launch(["-reset", "-unlock"])
         XCTAssertTrue(app.staticTexts["Full game"].waitForExistence(timeout: 10))

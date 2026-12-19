@@ -131,6 +131,16 @@
         }
       }
     },
+    "A new job seeker walks by every 90 seconds. Hire them with wages. Hiring someone you already have levels them up." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "人才市場每 90 秒走過一位求職者，用薪水雇下他們。再次雇用已有的同事，就是幫他升級。"
+          }
+        }
+      }
+    },
     "A supporter badge on your crew" : {
       "localizations" : {
         "zh-Hant" : {
@@ -167,6 +177,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "新增"
+          }
+        }
+      }
+    },
+    "Add a Cubiclings widget to your Home Screen to see today's pay and clock in with one tap. Touch and hold the Home Screen, then find Cubiclings in the widget gallery." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "把卷王小崽小工具加到主畫面，今日工資一眼就看到，點一下就能打卡。長按主畫面，在小工具列表裡找到卷王小崽。"
           }
         }
       }
@@ -818,12 +838,12 @@
         }
       }
     },
-    "Focus mode pays full wages. Stay with it, someone is on their way in…" : {
+    "Focus mode pays full wages. Try locking your phone: the countdown follows you to the Lock Screen. Someone is on their way in…" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "專注時薪水全額發放。撐住，好像有人要來報到了……"
+            "value" : "專注時領全薪。試試鎖上手機：倒數會跟著你到鎖定畫面。有人正在來的路上…"
           }
         }
       }
@@ -994,6 +1014,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "購買同事包"
+          }
+        }
+      }
+    },
+    "Got it" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "知道了"
+          }
+        }
+      }
+    },
+    "Got to-dos today? Add them as work orders. The first 3 you close each day pay a bonus." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今天有待辦嗎？寫成工單吧。每天前 3 張完成的工單有獎金。"
           }
         }
       }
@@ -1558,6 +1598,16 @@
         }
       }
     },
+    "Nice shift! Tap the payslip at the top to see today's pay and what your coworkers think of it." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "辛苦了！點上方的工資條，看看今天賺了多少、同事怎麼說。"
+          }
+        }
+      }
+    },
     "Night shift unlocked. Achievement: Owl Mode." : {
       "localizations" : {
         "zh-Hant" : {
@@ -2038,6 +2088,16 @@
         }
       }
     },
+    "Played before? Skip the trial" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "玩過了？跳過體驗"
+          }
+        }
+      }
+    },
     "Privacy policy" : {
       "localizations" : {
         "zh-Hant" : {
@@ -2471,6 +2531,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "肩膀放鬆，深呼吸。來談談你的坐姿。"
+          }
+        }
+      }
+    },
+    "Show tips again" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新顯示小提示"
           }
         }
       }
@@ -3205,6 +3275,16 @@
         }
       }
     },
+    "You can lock your phone now. The countdown stays on your Lock Screen and in the Dynamic Island, and the shift keeps paying." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在可以鎖上手機了。倒數會留在鎖定畫面和靈動島上，這一輪照樣領薪水。"
+          }
+        }
+      }
+    },
     "You out-worked the coffee machine. It's resting now." : {
       "localizations" : {
         "zh-Hant" : {
@@ -3261,6 +3341,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今日工資條已生成，看看今天誰最捲。"
+          }
+        }
+      }
+    },
+    "Your team is ready to job hop! A bigger company multiplies everyone's wages. Your wallet and desks start over; levels stay." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "團隊可以跳槽了！去更大的公司，所有人的薪水都會翻倍。錢包和工位會重新開始，等級保留。"
           }
         }
       }

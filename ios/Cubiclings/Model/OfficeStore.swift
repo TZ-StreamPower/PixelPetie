@@ -94,6 +94,10 @@ final class OfficeStore: ObservableObject {
     /// Coins from the session that just ended (clocked out or ran out), until the next clock-in.
     @Published var lastSession: Double?
     @Published private(set) var tutorial: TutorialStep = .welcome
+    /// Coach tips already dismissed (see CoachTip).
+    @Published private(set) var tipsSeen: Set<CoachTip> = []
+    /// A shift after the first-run guide has ended since launch.
+    @Published private(set) var shiftEndedSinceLaunch = false
     @Published var showingPayslip = false
     /// True for a few seconds after a shift runs to the end (full-attendance bonus).
     @Published private(set) var celebrating = false
@@ -113,6 +117,7 @@ final class OfficeStore: ObservableObject {
     private let clock: () -> Date
     private let defaults: UserDefaults
     private static let tutorialKey = "tutorialStep"
+    static let tipsKey = "coachTipsSeen"
 
     /// In the app group when the build has one (so widgets can share it), else Application Support.
     /// A save from before the app group existed is moved across once.
@@ -144,6 +149,7 @@ final class OfficeStore: ObservableObject {
         var step = TutorialStep(rawValue: defaults.integer(forKey: Self.tutorialKey)) ?? .welcome
         if ppo_tutorial_pending(office) == 0 && step < .payslipHint { step = .done }  // older saves
         tutorial = step
+        tipsSeen = Set((defaults.stringArray(forKey: Self.tipsKey) ?? []).compactMap(CoachTip.init(rawValue:)))
         syncTutorial()
         orders.prune(now: clock())
     }
@@ -183,6 +189,7 @@ final class OfficeStore: ObservableObject {
             _ = ppo_start_focus(store.office, now - 7 * 60 - 12, 25)
         }
         store.setTutorial(.done)
+        for tip in CoachTip.allCases { store.dismissTip(tip) }  // screenshots show the office, not tips
         store.changed()
         return store
     }
@@ -214,6 +221,7 @@ final class OfficeStore: ObservableObject {
         let coinsBefore = ppo_session_coins(office)
         ppo_settle(office, now)
         if wasFocusing && ppo_focusing(office) == 0 {
+            if tutorial == .done { shiftEndedSinceLaunch = true }
             lastSession = max(coinsBefore, ppo_session_coins(office))
             save()
             hooks?.focusChanged(self)
@@ -252,6 +260,34 @@ final class OfficeStore: ObservableObject {
         if tutorial < .payslipHint && tutorial != .welcome && ppo_tutorial_pending(office) == 0 {
             setTutorial(.payslipHint)
         }
+    }
+
+    /// For people who've played before: straight to the free first hire, no trial shift.
+    func skipTrial() {
+        guard tutorial == .welcome else { return }
+        setTutorial(.meetCat)
+        changed()
+    }
+
+    // MARK: - Coach tips
+
+    var currentTip: CoachTip? {
+        _ = revision
+        let context = CoachTip.Context(tutorialDone: tutorial == .done, focusing: ppo_focusing(office) != 0,
+                                       hopReady: HopStatus(ppo_can_hop(office)) == .ready,
+                                       shiftEnded: shiftEndedSinceLaunch)
+        return CoachTip.next(context, seen: tipsSeen)
+    }
+
+    func dismissTip(_ tip: CoachTip) {
+        tipsSeen.insert(tip)
+        defaults.set(tipsSeen.map(\.rawValue).sorted(), forKey: Self.tipsKey)
+    }
+
+    /// Settings → Show tips again.
+    func resetTips() {
+        tipsSeen = []
+        defaults.removeObject(forKey: Self.tipsKey)
     }
 
     /// The trial shift: one minute, first launch only.
@@ -412,6 +448,7 @@ final class OfficeStore: ObservableObject {
     func endFocus() -> Double {
         let earned = ppo_end_focus(office, now)
         lastSession = earned
+        if tutorial == .done { shiftEndedSinceLaunch = true }
         save()
         syncTutorial()
         changed()

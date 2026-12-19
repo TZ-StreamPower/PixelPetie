@@ -20,7 +20,7 @@ struct CubiclingsApp: App {
             try? FileManager.default.removeItem(at: OfficeStore.defaultSaveURL)
             try? FileManager.default.removeItem(at: OfficeStore.defaultSaveURL.deletingLastPathComponent()
                 .appendingPathComponent("orders.json"))
-            for key in ["tutorialStep", "focusMinutes", "remindersOn"] { UserDefaults.standard.removeObject(forKey: key) }
+            for key in ["tutorialStep", "focusMinutes", "remindersOn", OfficeStore.tipsKey] { UserDefaults.standard.removeObject(forKey: key) }
         }
         var shift: TimeInterval = 0
         if let i = args.firstIndex(of: "-timeShift"), i + 1 < args.count, let s = TimeInterval(args[i + 1]) { shift = s }
