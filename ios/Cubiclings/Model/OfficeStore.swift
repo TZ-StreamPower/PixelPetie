@@ -422,6 +422,8 @@ final class OfficeStore: ObservableObject {
             Sound.play(.coins)
             save()
             hooks?.officeChanged(self)
+        } else {
+            Haptics.play(.orderClosed)
         }
         changed()
         return bonus

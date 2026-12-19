@@ -156,6 +156,18 @@ final class OfficeStoreTests: XCTestCase {
         XCTAssertGreaterThan(wav.count, 44)
     }
 
+    func testEveryKeyMomentHasAHaptic() {
+        for effect in Sound.Effect.allCases {
+            let pattern = Haptics.pattern(effect)
+            XCTAssertFalse(pattern.isEmpty, "\(effect)")
+            XCTAssertEqual(pattern.first?.1, 0, "\(effect) should start on the tap")
+            XCTAssertEqual(pattern.map { $0.1 }, pattern.map { $0.1 }.sorted(), "\(effect)")
+            XCTAssertLessThan(pattern.last!.1, 1, "\(effect) should finish within a second")
+        }
+        XCTAssertEqual(Haptics.pattern(.coins).map { $0.0 }, [.success])
+        XCTAssertEqual(Haptics.pattern(.denied).map { $0.0 }, [.warning])
+    }
+
     func testWorkOrdersPayACappedDailyBonusAndPersist() {
         let store = makeStore()
         XCTAssertFalse(store.addOrder("   "))

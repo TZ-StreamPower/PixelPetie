@@ -69,7 +69,13 @@ struct CandidateCard: View {
     @ViewBuilder
     private func hireButton(_ c: CandidateInfo) -> some View {
         Button {
-            if c.locked { purchases.showingUnlock = true } else if store.hire().succeeded { Sound.play(.hire) }
+            if c.locked {
+                purchases.showingUnlock = true
+            } else if store.hire().succeeded {
+                Sound.play(.hire)
+            } else {
+                Haptics.play(.denied)
+            }
         } label: {
             HStack {
                 if c.locked && c.coworker?.pack == 2 {
