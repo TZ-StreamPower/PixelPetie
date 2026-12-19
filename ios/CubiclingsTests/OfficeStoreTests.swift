@@ -271,6 +271,20 @@ final class OfficeStoreTests: XCTestCase {
         }
     }
 
+    func testEveryCompanyTierHasItsOwnOffice() {
+        XCTAssertEqual(OfficeTier.allCases.count, Int(PPO_COMPANIES))
+        XCTAssertEqual(OfficeTier(company: 0), .workshop)
+        XCTAssertEqual(OfficeTier(company: 4), .penthouse)
+        XCTAssertEqual(OfficeTier(company: -1), .workshop)
+        XCTAssertEqual(OfficeTier(company: 9), .penthouse)
+        for tier in 0..<Int(PPO_COMPANIES) {
+            let store = OfficeStore.demo(company: tier)
+            XCTAssertEqual(store.company.index, tier)
+            XCTAssertEqual(OfficeBackdrop(company: store.company.index).tier.rawValue, tier)
+            XCTAssertEqual(store.widgetSnapshot().company, tier)
+        }
+    }
+
     func testJobHopStartsMovingDayWithTheOldTeam() throws {
         // A full-game workshop with enough coins and an R (cat) at a desk: ready to hop.
         let none = Int(PPO_NONE)

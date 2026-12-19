@@ -15,6 +15,8 @@ struct WidgetSnapshot: Codable, Equatable {
     var focusStart: Date?
     var focusEnd: Date?
     var pausedRemaining: Int?
+    /// Company tier index (0…4) for the office backdrop; nil in snapshots written before tiers had rooms.
+    var company: Int?
 
     static let offlineCapSeconds: TimeInterval = 8 * 3600
 
@@ -70,5 +72,5 @@ struct WidgetSnapshot: Codable, Equatable {
     static let preview = WidgetSnapshot(
         savedAt: Date(), wallet: 1846.5, today: 312, idlePerMin: 1.9, focusPerMin: 20.8,
         companyEn: "Startup", companyZh: "新創公司", desks: [0, 11, 12, 3, 4],
-        focusStart: nil, focusEnd: nil, pausedRemaining: nil)
+        focusStart: nil, focusEnd: nil, pausedRemaining: nil, company: 1)
 }
