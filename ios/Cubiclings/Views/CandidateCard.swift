@@ -50,7 +50,7 @@ struct CandidateCard: View {
             }
         }
         .skinPanel(title: skin.theme.words.jobMarket ?? L.t("Job market"), trailing: L.t("next in \(c.secondsLeft)s"),
-                   icon: "📇", fill: skin.theme.button == .chunky ? .white : nil)
+                   icon: "📇", fill: skin.theme.panel.isChunky ? .white : nil)
     }
 
     private func walkOffset(_ secondsLeft: Int) -> CGFloat {

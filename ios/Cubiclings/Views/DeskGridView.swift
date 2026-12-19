@@ -59,6 +59,8 @@ struct DeskGridView: View {
                             .padding(10)
                             .accessibilityHidden(true)
                     }
+            default:
+                SkinDesks { selectedDesk = $0 }
             }
         }
         .sheet(item: Binding(get: { selectedDesk.map { DeskSelection(desk: $0) } },
@@ -117,9 +119,14 @@ struct DeskView: View {
 
     private var frame: SpriteFrame {
         guard let c = coworker else { return .idle }
+        return Self.frame(for: c, desk: desk, store: store)
+    }
+
+    /// What a coworker at a desk is doing this tick: working, slacking, celebrating or their signature move.
+    static func frame(for c: Coworker, desk: Int, store: OfficeStore) -> SpriteFrame {
         let beat = store.revision + desk
         if store.celebrating { return beat % 2 == 0 ? .celebrate : .happy }
-        return DeskView.signatureFrame(for: c, beat: store.revision + desk * 4, focusing: store.focusing)
+        return signatureFrame(for: c, beat: store.revision + desk * 4, focusing: store.focusing)
             ?? (store.focusing ? (c.style == .slacker && beat % 7 == 0 ? .yawn : (beat % 2 == 0 ? .workLeft : .workRight))
                 : (c.style == .slacker ? .sleep : (beat % 5 == 0 ? .blink : .idle)))
     }
@@ -209,6 +216,8 @@ struct DeskView: View {
             EmptyView()
         case .glow:
             Text(verbatim: "LV\(level)").skinNumber(8).neonText(p.gold).padding(4)
+        default:
+            EmptyView()
         }
     }
 
@@ -228,10 +237,14 @@ struct DeskView: View {
         case .glow:
             Text(name).skinFont(12, relativeTo: .caption2).lineLimit(1).minimumScaleFactor(0.7)
                 .foregroundStyle(Color(hex: 0xCFC7EF)).padding(.bottom, 4)
+        default:
+            Text(name).skinFont(12, relativeTo: .caption2).lineLimit(1)
         }
     }
 
-    private var accessibilityText: String {
+    private var accessibilityText: String { Self.accessibilityText(coworker, store: store) }
+
+    static func accessibilityText(_ coworker: Coworker?, store: OfficeStore) -> String {
         guard let c = coworker else { return L.t("Empty desk") }
         return L.t("\(c.name), \(c.job), level \(store.level(of: c))")
     }

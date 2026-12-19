@@ -1,6 +1,26 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ Corner Shop" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 便利店"
+          }
+        }
+      }
+    },
+    "%@ Vending" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 販賣機"
+          }
+        }
+      }
+    },
     "%@ coins" : {
       "localizations" : {
         "zh-Hant" : {
@@ -111,6 +131,16 @@
         }
       }
     },
+    "* Thank you. Clock in again soon *" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "* 謝謝惠顧，下次還來上班 *"
+          }
+        }
+      }
+    },
     "/min" : {
       "localizations" : {
         "zh-Hant" : {
@@ -167,6 +197,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "人才市場每 90 秒走過一位求職者，用薪水雇下他們。再次雇用已有的同事，就是幫他升級。"
+          }
+        }
+      }
+    },
+    "A punch clock with a green LCD. Press the fingerprint to start your shift." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一台打卡機加綠色液晶屏，按指紋開始上班。"
           }
         }
       }
@@ -301,6 +341,16 @@
         }
       }
     },
+    "Balance" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "餘額"
+          }
+        }
+      }
+    },
     "Balanced" : {
       "localizations" : {
         "zh-Hant" : {
@@ -347,6 +397,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這鍋我背"
+          }
+        }
+      }
+    },
+    "Blow a bubble · Clock in" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "吐個泡泡 · 上班"
           }
         }
       }
@@ -481,6 +541,16 @@
         }
       }
     },
+    "Buy (clock in)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "買入（上班）"
+          }
+        }
+      }
+    },
     "Buy now!" : {
       "localizations" : {
         "zh-Hant" : {
@@ -571,12 +641,32 @@
         }
       }
     },
+    "Cashier: %@ · Till 007" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收銀員：%@ · 機號 007"
+          }
+        }
+      }
+    },
     "Certified Cubicling of the Day. {name} is mildly threatened." : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "本日卷王認證。{name}感到些許威脅。"
+          }
+        }
+      }
+    },
+    "Check out · Clock in" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結帳 · 上班"
           }
         }
       }
@@ -718,6 +808,16 @@
         }
       }
     },
+    "Closed up" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收攤了"
+          }
+        }
+      }
+    },
     "Closes the order" : {
       "localizations" : {
         "zh-Hant" : {
@@ -828,12 +928,32 @@
         }
       }
     },
+    "Coworkers sit on vending machine coils. Insert coin to clock in." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同事都在販賣機貨架上，投幣就是上班。"
+          }
+        }
+      }
+    },
     "Cubiclings" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "卷王小崽"
+          }
+        }
+      }
+    },
+    "Daily" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日K"
           }
         }
       }
@@ -1058,6 +1178,16 @@
         }
       }
     },
+    "Empty tank spot" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空位待放魚"
+          }
+        }
+      }
+    },
     "End trial" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1164,6 +1294,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "第一天的閃亮眼神"
+          }
+        }
+      }
+    },
+    "Fish food" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "魚糧"
           }
         }
       }
@@ -1428,6 +1568,16 @@
         }
       }
     },
+    "Grinding" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "搬磚"
+          }
+        }
+      }
+    },
     "Grinding!" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1658,12 +1808,32 @@
         }
       }
     },
+    "Hustle Stocks" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打工人 K 線"
+          }
+        }
+      }
+    },
     "Hustle hustle" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "打工人，打工魂"
+          }
+        }
+      }
+    },
+    "Hustle index" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "牛馬指數"
           }
         }
       }
@@ -1718,12 +1888,32 @@
         }
       }
     },
+    "Insert coin · Clock in" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "投幣 · 上班"
+          }
+        }
+      }
+    },
     "Intern. I'll do anything, as long as it's explained twice." : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "實習生。什麼都願意做，只要講兩遍。"
+          }
+        }
+      }
+    },
+    "Intraday" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分時"
           }
         }
       }
@@ -1938,6 +2128,16 @@
         }
       }
     },
+    "Lantern lights, a lucky jar, and a market stall for every coworker." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "燈串、招財罐，每位同事一個小攤。"
+          }
+        }
+      }
+    },
     "Late again. {name} has started leaving you snacks." : {
       "localizations" : {
         "zh-Hant" : {
@@ -2018,6 +2218,16 @@
         }
       }
     },
+    "Limit up" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "漲停"
+          }
+        }
+      }
+    },
     "Live Activity, Dynamic Island and widgets" : {
       "localizations" : {
         "zh-Hant" : {
@@ -2044,6 +2254,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "鎖定畫面即時動態"
+          }
+        }
+      }
+    },
+    "Lucky Night Market" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "招財夜市"
+          }
+        }
+      }
+    },
+    "Lucky jar" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "招財罐"
+          }
+        }
+      }
+    },
+    "MA5 limit-up alert 🚀" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MA5 漲停預警 🚀"
           }
         }
       }
@@ -2208,6 +2448,16 @@
         }
       }
     },
+    "My holdings (desks)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我的持倉（工位）"
+          }
+        }
+      }
+    },
     "My stapler!" : {
       "localizations" : {
         "zh-Hant" : {
@@ -2248,12 +2498,42 @@
         }
       }
     },
+    "New arrival" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新品上架"
+          }
+        }
+      }
+    },
+    "New fish arrived" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新魚到貨"
+          }
+        }
+      }
+    },
     "New hire!" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "牛馬 +1"
+          }
+        }
+      }
+    },
+    "New listing" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "新股申購"
           }
         }
       }
@@ -2588,6 +2868,26 @@
         }
       }
     },
+    "Open %@ · High %@ · Rate %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今開 %1$@ · 最高 %2$@ · 速率 %3$@"
+          }
+        }
+      }
+    },
+    "Open the stall · Clock in" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開張擺攤 · 上班"
+          }
+        }
+      }
+    },
     "Optional. It just helps a tiny studio keep going." : {
       "localizations" : {
         "zh-Hant" : {
@@ -2644,6 +2944,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "加班已記錄。{name}三小時前就下線了。"
+          }
+        }
+      }
+    },
+    "Overtime surcharge" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "班味附加費"
           }
         }
       }
@@ -2908,6 +3218,16 @@
         }
       }
     },
+    "Press fingerprint to clock in" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "按指紋上班"
+          }
+        }
+      }
+    },
     "Privacy policy" : {
       "localizations" : {
         "zh-Hant" : {
@@ -3078,6 +3398,16 @@
         }
       }
     },
+    "Received today" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日到手"
+          }
+        }
+      }
+    },
     "Remind me at 18:30" : {
       "localizations" : {
         "zh-Hant" : {
@@ -3144,6 +3474,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "零食補好了"
+          }
+        }
+      }
+    },
+    "Restocking" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "補貨中"
           }
         }
       }
@@ -3314,6 +3654,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已讀不回"
+          }
+        }
+      }
+    },
+    "Sell (clock out)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "賣出（下班）"
           }
         }
       }
@@ -3525,12 +3875,42 @@
         }
       }
     },
+    "Slack index" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摸魚指標"
+          }
+        }
+      }
+    },
     "Slacker" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "摸魚型"
+          }
+        }
+      }
+    },
+    "Slacker Aquarium" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摸魚魚缸"
+          }
+        }
+      }
+    },
+    "Slacking" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "摸魚"
           }
         }
       }
@@ -3551,6 +3931,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "小小一步也算數，{name}幫你數了。"
+          }
+        }
+      }
+    },
+    "Snack Vending" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "零食販賣機"
           }
         }
       }
@@ -3631,6 +4021,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "特別的日子，特別的工資條。金幣倒是一樣。"
+          }
+        }
+      }
+    },
+    "Staff %lld/%lld · Late 0 · Left early %lld" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "員工 %1$lld/%2$lld · 遲到 0 · 早退 %3$lld"
+          }
+        }
+      }
+    },
+    "Stall for rent" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "攤位招租"
           }
         }
       }
@@ -3785,6 +4195,16 @@
         }
       }
     },
+    "Talent counter" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "人才櫃檯"
+          }
+        }
+      }
+    },
     "Tap to skip" : {
       "localizations" : {
         "zh-Hant" : {
@@ -3885,6 +4305,16 @@
         }
       }
     },
+    "The boss's pie" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "老闆畫的餅"
+          }
+        }
+      }
+    },
     "The first %lld orders you close each day pay 🪙 %@ each: %lld left today. The bonus grows with your team." : {
       "localizations" : {
         "zh-Hant" : {
@@ -3931,6 +4361,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這週開始了，{name}還沒開始。"
+          }
+        }
+      }
+    },
+    "The whole office prints out as one long till receipt." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "整間辦公室印成一張長長的收銀小票。"
           }
         }
       }
@@ -3985,6 +4425,36 @@
         }
       }
     },
+    "Till Receipt" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "收銀小票"
+          }
+        }
+      }
+    },
+    "Time Clock" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "考勤機"
+          }
+        }
+      }
+    },
+    "Time clock" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "考勤機"
+          }
+        }
+      }
+    },
     "Time-zone Ghost" : {
       "localizations" : {
         "zh-Hant" : {
@@ -4015,6 +4485,16 @@
         }
       }
     },
+    "Today +%@ · Trading %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日進帳 +%1$@ · 擺攤中 %2$@"
+          }
+        }
+      }
+    },
     "Today's KPI: existing. Achieved." : {
       "localizations" : {
         "zh-Hant" : {
@@ -4031,6 +4511,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今天的獎金領完了"
+          }
+        }
+      }
+    },
+    "Today's fortune draw" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日簽運"
           }
         }
       }
@@ -4235,6 +4725,16 @@
         }
       }
     },
+    "Visitor log" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訪客登記"
+          }
+        }
+      }
+    },
     "Wages ×%lld · %lld desks" : {
       "localizations" : {
         "zh-Hant" : {
@@ -4361,6 +4861,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "週末見！"
+          }
+        }
+      }
+    },
+    "Weekly" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週K"
           }
         }
       }
@@ -4575,6 +5085,16 @@
         }
       }
     },
+    "Your coworkers swim in a fish tank. The wallet is a chest of fish food." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同事變成缸裡的魚，錢包是一箱魚糧。"
+          }
+        }
+      }
+    },
     "Your crew earned about 🪙 %@ this session." : {
       "localizations" : {
         "zh-Hant" : {
@@ -4591,6 +5111,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "辦公室變成一台老電腦，每次招人都是只能按「是」的對話框。"
+          }
+        }
+      }
+    },
+    "Your pay is a stock quote. Clock in to buy, clock out to sell." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "薪水變成股票行情，上班是買入，下班是賣出。"
           }
         }
       }
@@ -5061,6 +5591,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "▶ 投幣 · 上班"
+          }
+        }
+      }
+    },
+    "🏮 %@ Night Market · Open for business 🏮" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "🏮 %@ 夜市 · 開張大吉 🏮"
           }
         }
       }

@@ -75,6 +75,27 @@ private struct SkinPanelModifier: ViewModifier {
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .neonFrame(color: color, fill: fill ?? p.card.opacity(0.75))
+        case .flat(let border, let flatFill, let radius, let line):
+            let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
+            VStack(alignment: .leading, spacing: 8) {
+                header(font: 16, color: p.panelText ?? p.body)
+                content
+            }
+            .padding(padding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(p.panelText ?? p.body)
+            .background(shape.fill(fill ?? flatFill))
+            .overlay(shape.strokeBorder(border, lineWidth: line))
+        case .paper:
+            VStack(alignment: .leading, spacing: 8) {
+                header(font: 15, color: p.panelText ?? p.body)
+                content
+            }
+            .padding(padding)
+            .padding(.bottom, 6)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .foregroundStyle(p.panelText ?? p.body)
+            .paperSlip()
         }
     }
 
@@ -151,6 +172,11 @@ extension View {
             .shadow(color: color.opacity(0.8), radius: 6)
     }
 
+    /// White till paper with a torn zigzag bottom edge and a soft shadow.
+    func paperSlip(fill: Color = .white) -> some View {
+        background(ZigzagBottom().fill(fill).shadow(color: .black.opacity(0.25), radius: 3, y: 2))
+    }
+
     /// A soft neon glow on text.
     func neonText(_ color: Color) -> some View {
         foregroundStyle(color).shadow(color: color.opacity(0.9), radius: 4)
@@ -225,6 +251,24 @@ struct SkinButtonStyle: ButtonStyle {
             .skinFont(fontSize, relativeTo: .headline)
             .shadow(color: glow.opacity(isEnabled ? 0.9 : 0), radius: pressed ? 4 : 10)
             .opacity(isEnabled ? 1 : 0.45)
+        case .flat:
+            let shape = RoundedRectangle(cornerRadius: 6, style: .continuous)
+            configuration.label
+                .skinFont(fontSize, relativeTo: .headline)
+                .foregroundStyle(text)
+                .frame(maxWidth: .infinity, minHeight: height)
+                .background(shape.fill(isEnabled ? fill : p.muted))
+                .overlay { if role == .secondary { shape.strokeBorder(p.muted.opacity(0.5), lineWidth: 1) } }
+                .opacity(pressed ? 0.8 : 1)
+        case .pill:
+            configuration.label
+                .skinFont(fontSize, relativeTo: .headline)
+                .foregroundStyle(role == .secondary ? p.gold : text)
+                .frame(maxWidth: .infinity, minHeight: height)
+                .background(Capsule().fill(role == .secondary ? Color.clear : (isEnabled ? fill : p.muted)))
+                .overlay(Capsule().strokeBorder(p.gold, lineWidth: height >= 44 ? 3 : 2))
+                .shadow(color: role == .primary ? fill.opacity(0.6) : .clear, radius: 10)
+                .scaleEffect(pressed ? 0.97 : 1)
         }
     }
 
@@ -305,6 +349,37 @@ struct SpeechBubble: View {
                 .background(RoundedRectangle(cornerRadius: 3).fill(p.card.opacity(0.85)))
                 .overlay(RoundedRectangle(cornerRadius: 3).strokeBorder(p.good, lineWidth: 1))
                 .neonText(p.good)
+        default:
+            Text(verbatim: text)
+                .skinFont(size, relativeTo: .caption2)
+                .foregroundStyle(p.bubbleText ?? p.ink)
+                .lineLimit(1)
+                .fixedSize()
+                .padding(.horizontal, 7)
+                .padding(.vertical, 2)
+                .background(Capsule().fill(p.bubble ?? .white))
+                .overlay(Capsule().strokeBorder((p.bubbleText ?? p.ink).opacity(0.6), lineWidth: 1.5))
+        }
+    }
+}
+
+/// A rectangle whose bottom edge is a row of small teeth, like torn receipt paper.
+struct ZigzagBottom: Shape {
+    var tooth: CGFloat = 8
+
+    func path(in r: CGRect) -> Path {
+        Path { p in
+            p.move(to: CGPoint(x: r.minX, y: r.minY))
+            p.addLine(to: CGPoint(x: r.maxX, y: r.minY))
+            p.addLine(to: CGPoint(x: r.maxX, y: r.maxY - tooth / 2))
+            var x = r.maxX
+            var down = true
+            while x > r.minX {
+                x = max(r.minX, x - tooth / 2)
+                p.addLine(to: CGPoint(x: x, y: down ? r.maxY : r.maxY - tooth / 2))
+                down.toggle()
+            }
+            p.closeSubpath()
         }
     }
 }

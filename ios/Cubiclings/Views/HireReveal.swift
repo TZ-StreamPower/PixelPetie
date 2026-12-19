@@ -56,7 +56,7 @@ struct HireReveal: View {
                     .multilineTextAlignment(.center)
                     .padding(10)
                     .frame(maxWidth: .infinity)
-                    .background(RoundedRectangle(cornerRadius: 8).fill(skin.theme.panel.isWindow || skin.theme.button == .chunky ? Color.white : p.card))
+                    .background(RoundedRectangle(cornerRadius: 8).fill(skin.theme.panel.isWindow || skin.theme.panel.isChunky ? Color.white : p.card))
                     .overlay(RoundedRectangle(cornerRadius: 8)
                         .strokeBorder(p.ink, style: StrokeStyle(lineWidth: 2.5, dash: [6, 4])))
             }

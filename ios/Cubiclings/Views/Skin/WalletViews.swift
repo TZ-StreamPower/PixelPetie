@@ -15,6 +15,11 @@ struct HeaderView: View {
             case .gold: GoldWallet(actions: actions)
             case .spreadsheet: SpreadsheetWallet(actions: actions)
             case .scoreboard: ScoreboardWallet(actions: actions)
+            case .stock: StockWallet(actions: actions)
+            case .lcd: TimeClockWallet(actions: actions)
+            case .receipt: ReceiptWallet(actions: actions)
+            case .jar: JarWallet(actions: actions)
+            case .vending: VendingWallet(actions: actions)
             }
         }
         .sheet(isPresented: $showingSettings) { SettingsView() }
@@ -75,6 +80,12 @@ struct HeaderButtons: View {
                     Image(systemName: symbol)
                         .font(.system(size: 16, weight: .bold))
                         .neonText(p.ink)
+                        .frame(width: 30, height: 30)
+                case .flat, .pill:
+                    Image(systemName: symbol)
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(p.walletText ?? p.body)
+                        .opacity(0.8)
                         .frame(width: 30, height: 30)
                 }
             }
@@ -146,6 +157,7 @@ struct GoldWallet: View {
         .padding(.horizontal, 14)
         .padding(.top, 14)
         .padding(.bottom, 12)
+        .foregroundStyle(p.walletText ?? p.body)
         .background(GoldStripes())
         .chunky(fill: p.gold)
         .overlay(alignment: .topTrailing) {

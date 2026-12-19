@@ -16,11 +16,11 @@ struct FocusBar: View {
                 HStack(spacing: 10) {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(L.clock(store.focusRemaining)).skinNumber(28)
-                            .foregroundStyle(kind == .neon ? p.gold : (kind == .taskbar ? .black : p.body))
+                            .foregroundStyle(kind == .neon ? p.gold : barText(kind, p))
                             .accessibilityIdentifier("focusTimer")
                         Text(L.t("This session 🪙 \(L.coins(store.sessionCoins))"))
                             .skinFont(12, relativeTo: .caption)
-                            .foregroundStyle(kind == .taskbar ? .black : p.body)
+                            .foregroundStyle(barText(kind, p))
                     }
                     Spacer()
                     Button(store.paused ? L.t("Resume") : L.t("Pause")) { store.togglePause() }
@@ -32,10 +32,12 @@ struct FocusBar: View {
                         Sound.play(.coins)
                         if store.tutorial == .done { store.showingPayslip = true }
                     } label: {
-                        Text(L.t("Clock out"))
+                        Text(skin.theme.words.clockOut ?? L.t("Clock out"))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
                     }
                     .accessibilityIdentifier("clockOut")
-                    .buttonStyle(SkinButtonStyle(role: .dark, height: 42, fontSize: 15))
+                    .buttonStyle(SkinButtonStyle(role: kind == .trading ? .accent : .dark, height: 42, fontSize: 15))
                     .frame(width: 96)
                 }
             } else {
@@ -47,11 +49,19 @@ struct FocusBar: View {
                 if let earned = store.lastSession {
                     Text(L.t("Session done: +🪙 \(L.coins(earned))"))
                         .skinFont(14, relativeTo: .callout)
-                        .foregroundStyle(kind == .taskbar ? .black : p.body)
+                        .foregroundStyle(barText(kind, p))
                 }
-                if kind == .taskbar {
+                switch kind {
+                case .taskbar:
                     taskbar
-                } else {
+                case .fingerprint:
+                    if store.tutorial != .welcome { MinutePicker(choices: Self.choices, minutes: $minutes) }
+                    Button(action: clockIn) {
+                        Text(store.tutorial == .welcome ? L.t("Clock in · 1 min") : (skin.theme.words.clockIn ?? L.t("Clock in")))
+                    }
+                    .buttonStyle(FingerprintStyle())
+                    .accessibilityIdentifier("clockIn")
+                default:
                     if store.tutorial != .welcome { MinutePicker(choices: Self.choices, minutes: $minutes) }
                     clockInButton
                         .buttonStyle(SkinButtonStyle(role: .primary, height: 58, fontSize: 22))
@@ -64,11 +74,23 @@ struct FocusBar: View {
         .background { background(kind, p) }
     }
 
+    private func clockIn() {
+        if store.tutorial == .welcome { store.startTrialShift() } else { store.startFocus(minutes: minutes) }
+        Sound.play(.clockIn)
+    }
+
+    /// Text on the bar itself (not on a button).
+    private func barText(_ kind: FocusBarKind, _ p: SkinPalette) -> Color {
+        switch kind {
+        case .taskbar: return .black
+        case .round: return Color(hex: 0x7A4A17)
+        case .keys: return .white
+        default: return p.body
+        }
+    }
+
     private var clockInButton: some View {
-        Button {
-            if store.tutorial == .welcome { store.startTrialShift() } else { store.startFocus(minutes: minutes) }
-            Sound.play(.clockIn)
-        } label: {
+        Button(action: clockIn) {
             Text(store.tutorial == .welcome ? L.t("Clock in · 1 min") : (skin.theme.words.clockIn ?? L.t("Clock in")))
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
@@ -117,9 +139,19 @@ struct FocusBar: View {
             Color(hex: 0xC3C3C3)
                 .overlay(alignment: .top) { Rectangle().fill(.white).frame(height: 2) }
                 .ignoresSafeArea(edges: .bottom)
-        case .neon:
+        case .neon, .pills:
             LinearGradient(colors: [p.paper.opacity(0), p.paper, p.paper], startPoint: .top, endPoint: .bottom)
                 .ignoresSafeArea(edges: .bottom)
+        case .round:
+            Color(hex: 0xE9C98B)
+                .overlay(alignment: .top) { Rectangle().fill(Color(hex: 0xC9A464)).frame(height: 4) }
+                .ignoresSafeArea(edges: .bottom)
+        case .trading:
+            p.paper
+                .overlay(alignment: .top) { Rectangle().fill(p.muted.opacity(0.25)).frame(height: 1) }
+                .ignoresSafeArea(edges: .bottom)
+        case .fingerprint, .keys:
+            p.paper.ignoresSafeArea(edges: .bottom)
         }
     }
 }
@@ -134,6 +166,29 @@ private struct TaskbarStartStyle: ButtonStyle {
         .padding(.horizontal, 10)
         .frame(height: 42)
         .bevel(raised: !configuration.isPressed)
+    }
+}
+
+/// The time clock's big round fingerprint button.
+private struct FingerprintStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        VStack(spacing: 2) {
+            Image(systemName: "touchid").font(.system(size: 26, weight: .regular))
+            configuration.label
+                .skinFont(15, relativeTo: .headline)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.6)
+        }
+        .foregroundStyle(.white)
+        .padding(14)
+        .frame(width: 118, height: 118)
+        .background(Circle().fill(RadialGradient(colors: [Color(hex: 0x4BA3FF), Color(hex: 0x1458B8)], center: .center,
+                                                 startRadius: 0, endRadius: 60)))
+        .overlay(Circle().strokeBorder(Color(hex: 0x8F8875), lineWidth: 6))
+        .shadow(color: Color(hex: 0x4BA3FF).opacity(configuration.isPressed ? 0.9 : 0.5), radius: configuration.isPressed ? 18 : 10)
+        .scaleEffect(configuration.isPressed ? 0.96 : 1)
+        .frame(maxWidth: .infinity)
     }
 }
 
@@ -163,6 +218,30 @@ struct MinutePicker: View {
                         .accessibilityAddTraits(m == minutes ? .isSelected : [])
                     }
                 }
+            case .round:
+                HStack {
+                    ForEach(choices, id: \.self) { m in
+                        Button { minutes = m } label: {
+                            Text(verbatim: "\(m)").skinFont(17)
+                                .foregroundStyle(m == minutes ? Color(hex: 0x0E5A86) : Color(hex: 0x7A4A17))
+                                .frame(width: 50, height: 50)
+                                .background(Circle().fill(.white.opacity(m == minutes ? 1 : 0.35)))
+                                .overlay(Circle().strokeBorder(.white, lineWidth: 3))
+                        }
+                        .frame(maxWidth: .infinity)
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(L.t("\(m) min"))
+                        .accessibilityAddTraits(m == minutes ? .isSelected : [])
+                    }
+                }
+            case .trading, .keys, .fingerprint, .pills:
+                HStack(spacing: 8) {
+                    ForEach(choices, id: \.self) { m in
+                        Button { minutes = m } label: { key(m, kind: skin.theme.focusBar, p) }
+                            .buttonStyle(.plain)
+                            .accessibilityAddTraits(m == minutes ? .isSelected : [])
+                    }
+                }
             default:
                 HStack(spacing: 0) {
                     ForEach(Array(choices.enumerated()), id: \.element) { i, m in
@@ -185,5 +264,29 @@ struct MinutePicker: View {
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .contain)
         .accessibilityLabel(L.t("Minutes"))
+    }
+
+    /// One minute key: flat (trading), plastic (keys, time clock) or a capsule (night market).
+    @ViewBuilder
+    private func key(_ m: Int, kind: FocusBarKind, _ p: SkinPalette) -> some View {
+        let on = m == minutes
+        let label = Text(L.t("\(m) min")).skinFont(14, relativeTo: .subheadline).frame(maxWidth: .infinity, minHeight: 36)
+        switch kind {
+        case .trading:
+            label
+                .foregroundStyle(on ? .white : p.ink)
+                .background(RoundedRectangle(cornerRadius: 4).fill(on ? p.cta : p.muted.opacity(0.12)))
+        case .pills:
+            label
+                .foregroundStyle(on ? p.ink : p.gold)
+                .background(Capsule().fill(on ? p.gold : .clear))
+                .overlay(Capsule().strokeBorder(p.gold, lineWidth: 2))
+        default:
+            label
+                .foregroundStyle(on ? (kind == .keys ? p.tickerText : p.ink) : Color(hex: 0x333333))
+                .background(RoundedRectangle(cornerRadius: 6).fill(on ? (kind == .keys ? p.ink : p.gold) : Color(hex: 0xF2F2F2)))
+                .background(RoundedRectangle(cornerRadius: 6).fill(Color(hex: 0x888888)).offset(y: 3))
+                .padding(.bottom, 3)
+        }
     }
 }

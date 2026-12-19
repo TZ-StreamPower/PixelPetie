@@ -112,7 +112,7 @@ struct SkinPreview: View {
                 }
                 .padding(6)
                 .background(walletFill(p))
-                .foregroundStyle(t.wallet == .scoreboard ? p.gold : p.ink)
+                .foregroundStyle(previewWalletText(p))
                 HStack(spacing: 4) {
                     ForEach(0..<3) { i in
                         RoundedRectangle(cornerRadius: t.desks == .icons ? 0 : 4)
@@ -135,6 +135,17 @@ struct SkinPreview: View {
         }
     }
 
+    private func previewWalletText(_ p: SkinPalette) -> Color {
+        switch skin.theme.wallet {
+        case .scoreboard: return p.gold
+        case .lcd: return Color(hex: 0x1F2A10)
+        case .vending: return Color(hex: 0x7DFF6B)
+        case .jar: return Color(hex: 0x6B3A0F)
+        case .stock: return p.cta
+        default: return p.walletText ?? p.ink
+        }
+    }
+
     @ViewBuilder private func walletFill(_ p: SkinPalette) -> some View {
         switch skin.theme.wallet {
         case .gold:
@@ -143,6 +154,14 @@ struct SkinPreview: View {
             Rectangle().fill(Color.white).overlay(Rectangle().stroke(Color(hex: 0x808080), lineWidth: 1))
         case .scoreboard:
             RoundedRectangle(cornerRadius: 4).fill(Color.black).overlay(RoundedRectangle(cornerRadius: 4).stroke(p.gold, lineWidth: 1.5))
+        case .stock, .receipt:
+            Rectangle().fill(Color.white)
+        case .lcd:
+            RoundedRectangle(cornerRadius: 4).fill(Color(hex: 0x9DB26A)).overlay(RoundedRectangle(cornerRadius: 4).stroke(Color(hex: 0x55603A), lineWidth: 2))
+        case .jar:
+            RoundedRectangle(cornerRadius: 8).fill(p.gold).overlay(RoundedRectangle(cornerRadius: 8).stroke(Color(hex: 0x6B3A0F), lineWidth: 2))
+        case .vending:
+            RoundedRectangle(cornerRadius: 3).fill(Color(hex: 0x0E1A12)).overlay(RoundedRectangle(cornerRadius: 3).stroke(Color(hex: 0x444444), lineWidth: 2))
         }
     }
 
@@ -151,6 +170,8 @@ struct SkinPreview: View {
         case .chunky: RoundedRectangle(cornerRadius: 5).fill(p.cta).overlay(RoundedRectangle(cornerRadius: 5).stroke(p.ink, lineWidth: 2))
         case .bevel: Rectangle().fill(Color(hex: 0xC3C3C3)).overlay(Rectangle().stroke(Color.black, lineWidth: 1))
         case .neon: Capsule().fill(LinearGradient(colors: [p.cta, Color(hex: 0xA93BFF)], startPoint: .leading, endPoint: .trailing))
+        case .flat: RoundedRectangle(cornerRadius: 4).fill(p.cta)
+        case .pill: Capsule().fill(p.cta).overlay(Capsule().stroke(p.gold, lineWidth: 2))
         }
     }
 }

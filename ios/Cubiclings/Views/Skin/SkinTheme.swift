@@ -43,8 +43,12 @@ enum SkinFont {
 /// What sits behind the whole home screen.
 enum SkinBackground {
     case solid
-    /// A desktop: solid colour with a faint dot grid.
-    case dots
+    /// Solid colour with a faint dot grid (a desktop, a plastic case).
+    case dots(Color)
+    /// A fish tank: water gradient, light rays, bubbles, weeds and sand at the bottom.
+    case aquarium
+    /// A night market: dark sky with a string of coloured bulbs across the top.
+    case lanterns
     /// A dark radial glow from the top.
     case glow(Color)
 }
@@ -57,8 +61,13 @@ enum PanelStyle {
     case window
     /// A dark card with a glowing neon border.
     case neon(Color)
+    /// A plain rounded frame (any colours): bubbles, trading app cards, market signs.
+    case flat(border: Color, fill: Color, radius: CGFloat = 12, line: CGFloat = 2)
+    /// White thermal paper with a torn zigzag edge at the bottom.
+    case paper
 
     var isWindow: Bool { if case .window = self { return true } else { return false } }
+    var isChunky: Bool { if case .chunky = self { return true } else { return false } }
 }
 
 enum ButtonKind {
@@ -68,6 +77,10 @@ enum ButtonKind {
     case bevel
     /// An outlined, glowing pill.
     case neon
+    /// A flat rounded rectangle, like a trading app.
+    case flat
+    /// A capsule with a gold rim.
+    case pill
 }
 
 enum WalletKind {
@@ -77,6 +90,16 @@ enum WalletKind {
     case spreadsheet
     /// An arcade scoreboard with a combo counter.
     case scoreboard
+    /// A stock quote with a candlestick chart.
+    case stock
+    /// A time clock: a green LCD with the balance and the time.
+    case lcd
+    /// The top of a till receipt: shop name, totals and a barcode.
+    case receipt
+    /// A lantern sign and a gold lucky jar.
+    case jar
+    /// A vending machine's logo and green LED balance.
+    case vending
 }
 
 enum DeskKind {
@@ -86,6 +109,18 @@ enum DeskKind {
     case icons
     /// Coworkers glowing on a dark floor grid.
     case glow
+    /// Coworkers swimming loose in the tank.
+    case floating
+    /// A stock portfolio: one row per coworker with their move today.
+    case holdings
+    /// Green-tinted figures on the time clock's LCD, with an attendance line.
+    case lcd
+    /// Receipt line items: coworker, job, rate.
+    case lineItems
+    /// Night-market stalls with striped awnings.
+    case stalls
+    /// Vending machine slots with price tags.
+    case shelf
 }
 
 enum FocusBarKind {
@@ -95,6 +130,16 @@ enum FocusBarKind {
     case taskbar
     /// Neon minute pills and a gradient "insert coin" button.
     case neon
+    /// Round bubble minute buttons on sand.
+    case round
+    /// Flat segmented minutes and a red "buy" button; clocking out is "sell".
+    case trading
+    /// Plastic minute keys over a big round fingerprint button.
+    case fingerprint
+    /// Square keys and a big flat button (till, vending machine).
+    case keys
+    /// Outlined capsule minutes and a capsule button.
+    case pills
 }
 
 /// The words a skin swaps in. Nil means the default text.
@@ -107,13 +152,15 @@ struct SkinWords {
     var desks: String?
     /// The wallet's label.
     var wallet: String?
+    /// Clock-out button.
+    var clockOut: String?
 }
 
 extension SkinTheme {
     static let arcade = SkinTheme(palette: .arcade, ticker: true)
 
     static var intranet: SkinTheme {
-        SkinTheme(palette: .intranet, text: .pixel, numbers: .pixelDigits, background: .dots, panel: .window,
+        SkinTheme(palette: .intranet, text: .pixel, numbers: .pixelDigits, background: .dots(.white.opacity(0.12)), panel: .window,
                   button: .bevel, wallet: .spreadsheet, desks: .icons, focusBar: .taskbar,
                   words: SkinWords(clockIn: L.t("Start grinding"), jobMarket: L.t("JobMarket.exe"),
                                    desks: L.t("Desks.exe"), wallet: L.t("Payroll.xls")))
@@ -123,6 +170,49 @@ extension SkinTheme {
         SkinTheme(palette: .neon, background: .glow(Color(hex: 0x3B1F6E)), panel: .neon(Color(hex: 0xFFE14D)),
                   button: .neon, wallet: .scoreboard, desks: .glow, focusBar: .neon, scanlines: true,
                   words: SkinWords(clockIn: L.t("▶ INSERT COIN · Clock in"), wallet: L.t("CREDITS")))
+    }
+
+    static var aquarium: SkinTheme {
+        SkinTheme(palette: .aquarium, background: .aquarium,
+                  panel: .flat(border: .white, fill: Color.white.opacity(0.22), radius: 20, line: 3),
+                  button: .chunky, wallet: .gold, desks: .floating, focusBar: .round,
+                  words: SkinWords(clockIn: L.t("Blow a bubble · Clock in"), jobMarket: L.t("New fish arrived"),
+                                   wallet: L.t("Fish food")))
+    }
+
+    static var stocks: SkinTheme {
+        SkinTheme(palette: .stocks, text: .system(.medium, .default), numbers: .system(.semibold, .monospaced),
+                  panel: .flat(border: Color(hex: 0xF3B7B4), fill: Color(hex: 0xFFF4F4), radius: 8, line: 1.5),
+                  button: .flat, wallet: .stock, desks: .holdings, focusBar: .trading,
+                  words: SkinWords(clockIn: L.t("Buy (clock in)"), jobMarket: L.t("New listing"),
+                                   wallet: L.t("Hustle index"), clockOut: L.t("Sell (clock out)")))
+    }
+
+    static var timeClock: SkinTheme {
+        SkinTheme(palette: .timeClock, background: .dots(Color.black.opacity(0.08)), panel: .paper,
+                  button: .chunky, wallet: .lcd, desks: .lcd, focusBar: .fingerprint,
+                  words: SkinWords(clockIn: L.t("Press fingerprint to clock in"), jobMarket: L.t("Visitor log")))
+    }
+
+    static var receipt: SkinTheme {
+        SkinTheme(palette: .receipt, text: .system(.regular, .monospaced), numbers: .system(.bold, .monospaced),
+                  panel: .paper, button: .chunky, wallet: .receipt, desks: .lineItems, focusBar: .keys,
+                  words: SkinWords(clockIn: L.t("Check out · Clock in"), jobMarket: L.t("Talent counter")))
+    }
+
+    static var nightMarket: SkinTheme {
+        SkinTheme(palette: .nightMarket, background: .lanterns,
+                  panel: .flat(border: Color(hex: 0xC8312B), fill: Color(hex: 0xFFF1D6), radius: 10, line: 3),
+                  button: .pill, wallet: .jar, desks: .stalls, focusBar: .pills,
+                  words: SkinWords(clockIn: L.t("Open the stall · Clock in"), jobMarket: L.t("Today's fortune draw"),
+                                   wallet: L.t("Lucky jar")))
+    }
+
+    static var vending: SkinTheme {
+        SkinTheme(palette: .vending, text: .system(.bold, .rounded), numbers: .system(.heavy, .monospaced),
+                  panel: .flat(border: Color(hex: 0x8F1814), fill: Color(hex: 0xFFF8D6), radius: 8, line: 3),
+                  button: .chunky, wallet: .vending, desks: .shelf, focusBar: .keys,
+                  words: SkinWords(clockIn: L.t("Insert coin · Clock in"), jobMarket: L.t("New arrival")))
     }
 }
 
@@ -158,14 +248,14 @@ struct SkinBackdrop: View {
         switch skin.theme.background {
         case .solid:
             p.paper
-        case .dots:
+        case .dots(let dot):
             p.paper.overlay(
                 Canvas { ctx, size in
                     var y: CGFloat = 0
                     while y < size.height {
                         var x: CGFloat = 0
                         while x < size.width {
-                            ctx.fill(Path(CGRect(x: x, y: y, width: 1, height: 1)), with: .color(.white.opacity(0.12)))
+                            ctx.fill(Path(CGRect(x: x, y: y, width: 1, height: 1)), with: .color(dot))
                             x += 6
                         }
                         y += 6
@@ -176,6 +266,10 @@ struct SkinBackdrop: View {
             p.paper.overlay(
                 RadialGradient(colors: [color, .clear], center: .top, startRadius: 0, endRadius: 520)
             )
+        case .aquarium:
+            AquariumBackdrop()
+        case .lanterns:
+            LanternBackdrop()
         }
     }
 }
@@ -190,6 +284,96 @@ struct Scanlines: View {
                 y += 3
             }
         }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Water from light to deep blue, two light rays, a few bubbles, weeds and sand at the bottom. Drawn once.
+struct AquariumBackdrop: View {
+    var body: some View {
+        LinearGradient(stops: [.init(color: Color(hex: 0x5FD3E6), location: 0),
+                               .init(color: Color(hex: 0x1F8FB8), location: 0.45),
+                               .init(color: Color(hex: 0x0E5A86), location: 1)],
+                       startPoint: .top, endPoint: .bottom)
+            .overlay {
+                Canvas { ctx, size in
+                    for (x, alpha) in [(0.15, 0.3), (0.58, 0.18)] {
+                        var ray = Path()
+                        let left = size.width * x
+                        ray.move(to: CGPoint(x: left, y: 0))
+                        ray.addLine(to: CGPoint(x: left + 60, y: 0))
+                        ray.addLine(to: CGPoint(x: left - 140, y: size.height * 0.8))
+                        ray.addLine(to: CGPoint(x: left - 200, y: size.height * 0.8))
+                        ray.closeSubpath()
+                        ctx.fill(ray, with: .linearGradient(Gradient(colors: [.white.opacity(alpha), .clear]),
+                                                            startPoint: .zero, endPoint: CGPoint(x: 0, y: size.height * 0.8)))
+                    }
+                    let bubbles: [(CGFloat, CGFloat, CGFloat)] = [(0.1, 0.32, 10), (0.24, 0.27, 14), (0.8, 0.22, 8), (0.88, 0.3, 12),
+                                                                   (0.52, 0.17, 6), (0.16, 0.5, 9), (0.7, 0.5, 7), (0.93, 0.62, 10)]
+                    for (x, y, d) in bubbles {
+                        let r = CGRect(x: size.width * x, y: size.height * y, width: d, height: d)
+                        ctx.stroke(Path(ellipseIn: r), with: .color(.white.opacity(0.7)), lineWidth: 2)
+                    }
+                    let floor = size.height - 110
+                    for (x, h) in [(14.0, 110.0), (30.0, 70.0), (size.width - 36, 90.0), (size.width - 22, 56.0)] {
+                        let weed = Path(roundedRect: CGRect(x: x, y: floor - h, width: 12, height: h + 20), cornerRadius: 6)
+                        ctx.fill(weed, with: .color(Color(hex: 0x2FAE5B)))
+                    }
+                    ctx.fill(Path(CGRect(x: 0, y: floor, width: size.width, height: size.height - floor)),
+                             with: .color(Color(hex: 0xE9C98B)))
+                    ctx.fill(Path(CGRect(x: 0, y: floor, width: size.width, height: 4)), with: .color(Color(hex: 0xC9A464)))
+                }
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+}
+
+/// A dark purple night sky with a few faint stars. Drawn once. (The bulbs hang on the jar wallet.)
+struct LanternBackdrop: View {
+    var body: some View {
+        Color(hex: 0x2A1238)
+            .overlay {
+                Canvas { ctx, size in
+                    let stars: [(CGFloat, CGFloat)] = [(0.08, 0.04), (0.3, 0.09), (0.62, 0.03), (0.86, 0.1), (0.5, 0.6),
+                                                       (0.12, 0.7), (0.9, 0.55), (0.72, 0.8)]
+                    for (x, y) in stars {
+                        ctx.fill(Path(CGRect(x: size.width * x, y: size.height * y, width: 2, height: 2)),
+                                 with: .color(Color(hex: 0xFFE6A8).opacity(0.35)))
+                    }
+                }
+            }
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+}
+
+/// A sagging string of coloured bulbs.
+struct BulbString: View {
+    static let bulbs: [Color] = [Color(hex: 0xFF5D5D), Color(hex: 0xFFD23F), Color(hex: 0x7DFF6B),
+                                 Color(hex: 0x5EC8FF), Color(hex: 0xFF8AD8)]
+
+    var body: some View {
+        Canvas { ctx, size in
+            let count = 14
+            var wire = Path()
+            for i in 0...count {
+                let x = size.width * CGFloat(i) / CGFloat(count)
+                let y = 4 + sin(CGFloat(i) / CGFloat(count) * .pi) * 14
+                if i == 0 { wire.move(to: CGPoint(x: x, y: y)) } else { wire.addLine(to: CGPoint(x: x, y: y)) }
+            }
+            ctx.stroke(wire, with: .color(Color(hex: 0x6B4A2A)), lineWidth: 2)
+            for i in 0..<count {
+                let x = size.width * (CGFloat(i) + 0.5) / CGFloat(count)
+                let y = 4 + sin((CGFloat(i) + 0.5) / CGFloat(count) * .pi) * 14
+                let color = Self.bulbs[i % Self.bulbs.count]
+                let bulb = CGRect(x: x - 5, y: y, width: 10, height: 13)
+                ctx.fill(Path(ellipseIn: bulb.insetBy(dx: -5, dy: -5)), with: .color(color.opacity(0.25)))
+                ctx.fill(Path(ellipseIn: bulb), with: .color(color))
+            }
+        }
+        .frame(height: 36)
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }

@@ -91,6 +91,96 @@
       "productID": "com.pixelpetie.cubiclings.skin.neon",
       "referenceName": "Skin: Overtime Neon",
       "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000007",
+      "localizations": [
+        {
+          "description": "Home screen skin: coworkers swim in a fish tank.",
+          "displayName": "Skin: Slacker Aquarium",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.aquarium",
+      "referenceName": "Skin: Slacker Aquarium",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000008",
+      "localizations": [
+        {
+          "description": "Home screen skin: your pay as a stock quote.",
+          "displayName": "Skin: Hustle Stocks",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.stocks",
+      "referenceName": "Skin: Hustle Stocks",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000009",
+      "localizations": [
+        {
+          "description": "Home screen skin: a punch clock with a green LCD.",
+          "displayName": "Skin: Time Clock",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.timeclock",
+      "referenceName": "Skin: Time Clock",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000010",
+      "localizations": [
+        {
+          "description": "Home screen skin: the office as a till receipt.",
+          "displayName": "Skin: Till Receipt",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.receipt",
+      "referenceName": "Skin: Till Receipt",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000011",
+      "localizations": [
+        {
+          "description": "Home screen skin: lantern lights and market stalls.",
+          "displayName": "Skin: Lucky Night Market",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.nightmarket",
+      "referenceName": "Skin: Lucky Night Market",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000012",
+      "localizations": [
+        {
+          "description": "Home screen skin: coworkers on vending machine coils.",
+          "displayName": "Skin: Snack Vending",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.vending",
+      "referenceName": "Skin: Snack Vending",
+      "type": "NonConsumable"
     }
   ],
   "settings": {
