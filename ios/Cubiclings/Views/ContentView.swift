@@ -202,7 +202,7 @@ private struct RateFloater: View {
             .onChange(of: tick / 3) { _, _ in
                 guard !reduceMotion else { return }
                 rise = false
-                withAnimation(.easeOut(duration: 1.6)) { rise = true }
+                withAnimation(.easeOut(duration: 0.9)) { rise = true }
             }
             .accessibilityHidden(true)
     }

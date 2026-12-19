@@ -131,59 +131,40 @@ struct RubberStamp: View {
     }
 }
 
-/// The company notice board: announcements scroll right to left on an ink band.
+/// The company notice board: one announcement at a time on an ink band, flipping up to the next every few
+/// seconds. (Stepped rather than a continuous scroll, so the app goes idle between flips.)
 struct NoticeTicker: View {
     @Environment(\.skin) private var skin
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let lines: [String]
-    /// Points per second.
-    var speed: Double = 38
-
-    @State private var textWidth: CGFloat = 1
-
-    init(lines: [String], speed: Double = 38) {
-        self.lines = lines
-        self.speed = speed
-    }
+    /// Seconds each notice stays up.
+    var every: TimeInterval = 4
 
     var body: some View {
         let p = skin.palette
-        HStack(spacing: 0) {
+        HStack(spacing: 8) {
             PixelTag(text: "📢", fill: p.cta, size: 11)
-                .padding(.horizontal, 8)
-            GeometryReader { geo in
-                if reduceMotion {
-                    Text(verbatim: lines.first ?? "").font(Pixel.text(13, relativeTo: .caption))
-                        .foregroundStyle(p.tickerText).lineLimit(1)
-                        .frame(maxHeight: .infinity)
-                } else {
-                    TimelineView(.animation) { context in
-                        let travel = textWidth + geo.size.width
-                        let t = context.date.timeIntervalSinceReferenceDate * speed
-                        let x = geo.size.width - CGFloat(t.truncatingRemainder(dividingBy: Double(travel)))
-                        strip(p)
-                            .offset(x: x)
-                    }
+            TimelineView(.periodic(from: .now, by: every)) { context in
+                let index = lines.isEmpty ? 0 : Int(context.date.timeIntervalSinceReferenceDate / every) % lines.count
+                ZStack(alignment: .leading) {
+                    Text(verbatim: lines.isEmpty ? "" : lines[index])
+                        .font(Pixel.text(13, relativeTo: .caption))
+                        .foregroundStyle(p.tickerText)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .id(index)
+                        .transition(reduceMotion ? .opacity : .push(from: .bottom))
                 }
+                .animation(.easeOut(duration: 0.35), value: index)
             }
+            .frame(maxHeight: .infinity)
             .clipped()
         }
+        .padding(.horizontal, 8)
         .frame(height: 28)
         .background(p.ink)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(lines.joined(separator: ". "))
-    }
-
-    private func strip(_ p: SkinPalette) -> some View {
-        Text(verbatim: lines.joined(separator: "      ✦      "))
-            .font(Pixel.text(13, relativeTo: .caption))
-            .foregroundStyle(p.tickerText)
-            .lineLimit(1)
-            .fixedSize()
-            .frame(maxHeight: .infinity)
-            .background(GeometryReader { g in
-                Color.clear.onAppear { textWidth = g.size.width }
-                    .onChange(of: g.size.width) { _, w in textWidth = w }
-            })
     }
 }
