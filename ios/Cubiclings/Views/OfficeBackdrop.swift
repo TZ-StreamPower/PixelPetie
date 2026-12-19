@@ -5,6 +5,8 @@ import SwiftUI
 struct OfficeBackdrop: View {
     /// Height of the wall band, in points.
     static let wallHeight: CGFloat = 64
+    /// Company tier, 0–4 (`store.company.index`). The moving-day animation draws the old and the new office.
+    var company: Int = 0
     var hour: Int = OfficeBackdrop.currentHour()
 
     /// `-hour N` on launch pins the sky for screenshots.

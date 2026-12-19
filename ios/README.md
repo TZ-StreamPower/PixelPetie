@@ -27,8 +27,10 @@ every push (`ios` job in `.github/workflows/ci.yml`).
 | `Cubiclings/Model/Coworker.swift` | Coworker names, intros and lines (English; translations in the catalog) and sprite rendering from the core |
 | `Shared/Localizable.xcstrings` | String Catalog: every string the app and widgets show, English source + Traditional Chinese |
 | `Cubiclings/InfoPlist.xcstrings` | Localized home-screen name and the Photos permission prompt |
-| `Cubiclings/Views/` | Header, desks, job market (conveyor), job hop, focus bar |
+| `Cubiclings/Views/` | Header, desks, job market (conveyor), job hop and its moving-day animation, focus bar |
 | `CubiclingsTests/` | XCTest on the simulator |
+
+`-demo -moving T` shows the job-hop moving-day animation held at T seconds (0–3), for screenshots.
 
 Debug builds show a `DEV` button in the header that toggles the full-game unlock
 until StoreKit arrives in M4.

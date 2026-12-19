@@ -29,6 +29,12 @@ struct ContentView: View {
             .onAppear { if storeShowsHop { proxy.scrollTo("hop", anchor: .center) } }
             }
         }
+        .overlay {
+            if let move = store.moving {
+                MovingDayView(move: move) { withAnimation(.easeOut(duration: 0.3)) { store.moving = nil } }
+                    .transition(.opacity)
+            }
+        }
         .foregroundStyle(Theme.ink)
         .sheet(isPresented: $purchases.showingUnlock) { UnlockView() }
         .sheet(isPresented: $store.showingPayslip) { PayslipSheet() }
