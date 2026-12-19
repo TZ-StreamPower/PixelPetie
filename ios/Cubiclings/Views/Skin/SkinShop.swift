@@ -147,6 +147,8 @@ struct SkinPreview: View {
         case .merit: return p.gold
         case .sticky: return Color(hex: 0xC62828)
         case .checkup: return p.cta
+        case .answerSheet, .badge: return Color(hex: 0xD32F2F)
+        case .weather: return .white
         default: return p.walletText ?? p.ink
         }
     }
@@ -175,8 +177,14 @@ struct SkinPreview: View {
             Rectangle().fill(p.card).overlay(Rectangle().stroke(p.ink, lineWidth: 1))
         case .merit:
             Color.clear
-        case .checkup:
+        case .checkup, .badge:
             RoundedRectangle(cornerRadius: 6).fill(Color.white)
+        case .answerSheet:
+            Rectangle().fill(Color.white).overlay(Rectangle().stroke(Color(hex: 0xD32F2F), lineWidth: 2))
+        case .newspaper:
+            Rectangle().fill(p.paper).overlay(Rectangle().stroke(p.ink, lineWidth: 2))
+        case .weather:
+            RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.2))
         }
     }
 

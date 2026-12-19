@@ -378,8 +378,8 @@ struct MinutePicker: View {
         switch kind {
         case .trading:
             label
-                .foregroundStyle(on ? .white : p.ink)
-                .background(RoundedRectangle(cornerRadius: 4).fill(on ? p.cta : p.muted.opacity(0.12)))
+                .foregroundStyle(on ? p.ctaText : p.body)
+                .background(RoundedRectangle(cornerRadius: 4).fill(on ? p.cta : p.muted.opacity(0.18)))
         case .pills:
             label
                 .foregroundStyle(on ? p.ink : p.gold)

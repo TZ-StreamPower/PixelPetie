@@ -18,7 +18,7 @@ struct SkinDesks3: View {
         case .woodenFish: WoodenFishDesks(select: select)
         case .ward: WardDesks(select: select)
         case .cctv: CCTVDesks(select: select)
-        default: EmptyView()
+        default: SkinDesks4(select: select)
         }
     }
 }

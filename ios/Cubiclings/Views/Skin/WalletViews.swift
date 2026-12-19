@@ -26,6 +26,10 @@ struct HeaderView: View {
             case .merit: MeritWallet(actions: actions)
             case .checkup: CheckupWallet(actions: actions)
             case .cctv: CCTVWallet(actions: actions)
+            case .answerSheet: AnswerSheetWallet(actions: actions)
+            case .newspaper: NewspaperWallet(actions: actions)
+            case .weather: WeatherWallet(actions: actions)
+            case .badge: BadgeWallet(actions: actions)
             }
         }
         .sheet(isPresented: $showingSettings) { SettingsView() }

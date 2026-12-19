@@ -271,6 +271,66 @@
       "productID": "com.pixelpetie.cubiclings.skin.cctv",
       "referenceName": "Skin: Meow CCTV",
       "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000019",
+      "localizations": [
+        {
+          "description": "Home screen skin: a red exam answer sheet.",
+          "displayName": "Skin: Exam Answer Sheet",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.exam",
+      "referenceName": "Skin: Exam Answer Sheet",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000020",
+      "localizations": [
+        {
+          "description": "Home screen skin: the company's own newspaper.",
+          "displayName": "Skin: Extra! Extra!",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.newspaper",
+      "referenceName": "Skin: Extra! Extra!",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000021",
+      "localizations": [
+        {
+          "description": "Home screen skin: a burnout weather app.",
+          "displayName": "Skin: Burnout Forecast",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.weather",
+      "referenceName": "Skin: Burnout Forecast",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "0.99",
+      "familyShareable": false,
+      "internalID": "6740000022",
+      "localizations": [
+        {
+          "description": "Home screen skin: a staff badge on a lanyard.",
+          "displayName": "Skin: Staff Badge",
+          "locale": "en_US"
+        }
+      ],
+      "productID": "com.pixelpetie.cubiclings.skin.badge",
+      "referenceName": "Skin: Staff Badge",
+      "type": "NonConsumable"
     }
   ],
   "settings": {

@@ -34,6 +34,14 @@ enum Skin: String, CaseIterable, Identifiable {
     case checkup
     /// 12 · "Meow CCTV": a night-vision monitoring room.
     case cctv
+    /// 13 · "Exam answer sheet": the balance as bubbles filled in with a 2B pencil.
+    case exam
+    /// 14 · "Extra! Extra!": the company's own newspaper.
+    case newspaper
+    /// 15 · "Burnout forecast": a weather app.
+    case weather
+    /// 16 · "Staff badge": the home screen is a badge on a lanyard.
+    case badge
 
     var id: String { rawValue }
 
@@ -54,6 +62,10 @@ enum Skin: String, CaseIterable, Identifiable {
         case .woodenFish: return .woodenFish
         case .checkup: return .checkup
         case .cctv: return .cctv
+        case .exam: return .exam
+        case .newspaper: return .newspaper
+        case .weather: return .weather
+        case .badge: return .badge
         }
     }
 
@@ -77,6 +89,10 @@ enum Skin: String, CaseIterable, Identifiable {
         case .woodenFish: return L.t("Cyber Wooden Fish")
         case .checkup: return L.t("Burnout Checkup")
         case .cctv: return L.t("Meow CCTV")
+        case .exam: return L.t("Exam Answer Sheet")
+        case .newspaper: return L.t("Extra! Extra!")
+        case .weather: return L.t("Burnout Forecast")
+        case .badge: return L.t("Staff Badge")
         }
     }
 
@@ -98,6 +114,10 @@ enum Skin: String, CaseIterable, Identifiable {
         case .woodenFish: return L.t("A wooden fish that knocks itself. Every coin is merit.")
         case .checkup: return L.t("Your pay as a medical report. Burnout index: off the charts.")
         case .cctv: return L.t("Night-vision cameras. The AI marks who's working and who's reasonably slacking.")
+        case .exam: return L.t("A red answer sheet: your balance is the candidate number, coworkers are questions.")
+        case .newspaper: return L.t("Your balance makes the front page. Coworkers are in the society pages.")
+        case .weather: return L.t("A weather app where the temperature is burnout and Friday is always 15°.")
+        case .badge: return L.t("A staff badge on a lanyard. Swipe it to clock in.")
         }
     }
 
@@ -244,6 +264,34 @@ struct SkinPalette {
         good: Color(hex: 0x7DFF8A), muted: Color(hex: 0x4F8A55), tickerText: Color(hex: 0x050A05),
         ctaText: Color(hex: 0x050A05), text: Color(hex: 0x7DFF8A),
         bubble: Color(hex: 0x0A140A), bubbleText: Color(hex: 0x7DFF8A)
+    )
+
+    static let exam = SkinPalette(
+        paper: Color(hex: 0xFBF6EC), ink: Color(hex: 0x2B2B2B), card: .white,
+        gold: Color(hex: 0xFFD23F), cta: Color(hex: 0x2B2B2B), blue: Color(hex: 0x3A7BFF),
+        good: Color(hex: 0x2E7D32), muted: Color(hex: 0x9A8F80), tickerText: .white,
+        text: Color(hex: 0x2B2B2B), bubble: .white, bubbleText: Color(hex: 0xD32F2F)
+    )
+
+    static let newspaper = SkinPalette(
+        paper: Color(hex: 0xEFE8D8), ink: Color(hex: 0x1D1D1D), card: Color(hex: 0xEFE8D8),
+        gold: Color(hex: 0xC8102E), cta: .white, blue: Color(hex: 0x1D1D1D),
+        good: Color(hex: 0x1D1D1D), muted: Color(hex: 0x6B6355), tickerText: Color(hex: 0xEFE8D8),
+        ctaText: Color(hex: 0x1D1D1D), text: Color(hex: 0x1D1D1D)
+    )
+
+    static let weather = SkinPalette(
+        paper: Color(hex: 0x7FA6E3), ink: Color(hex: 0x1F3F7A), card: Color.white.opacity(0.18),
+        gold: Color(hex: 0xFFD23F), cta: .white, blue: Color(hex: 0x2F6FD0),
+        good: Color(hex: 0xB9F6CA), muted: Color(hex: 0xDCE8FA), tickerText: .white,
+        ctaText: Color(hex: 0x2F6FD0), text: .white, bubble: .white, bubbleText: Color(hex: 0x2F6FD0)
+    )
+
+    static let badge = SkinPalette(
+        paper: Color(hex: 0x2B3440), ink: Color(hex: 0x1B222B), card: Color(hex: 0x36414E),
+        gold: Color(hex: 0xFFD23F), cta: Color(hex: 0x2FB65A), blue: Color(hex: 0x3A7BFF),
+        good: Color(hex: 0x2FB65A), muted: Color(hex: 0xA9B4C2), tickerText: .white,
+        text: .white
     )
 
     static let neon = SkinPalette(

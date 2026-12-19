@@ -55,6 +55,8 @@ enum SkinBackground {
     case inkwash
     /// A light page under a coloured band at the top (a medical report).
     case header(Color)
+    /// A top-to-bottom gradient (a weather app's sky).
+    case gradient([Color])
     /// A dark radial glow from the top.
     case glow(Color)
 }
@@ -126,6 +128,14 @@ enum WalletKind {
     case checkup
     /// A CCTV console line: camera, time and the balance.
     case cctv
+    /// An exam answer sheet: the balance filled in as bubbles.
+    case answerSheet
+    /// A newspaper masthead and an "extra" headline about the balance.
+    case newspaper
+    /// A weather app: the burnout "temperature" in huge type.
+    case weather
+    /// A staff badge on a lanyard, with the balance on the card.
+    case badge
 }
 
 enum DeskKind {
@@ -159,6 +169,14 @@ enum DeskKind {
     case ward
     /// A night-vision camera with AI boxes around who's working and who's slacking.
     case cctv
+    /// Multiple-choice questions, one coworker per question, graded in red.
+    case multipleChoice
+    /// A news photo and article columns.
+    case columns
+    /// Weather cards: hourly burnout, each desk's "feels like" and the week ahead.
+    case forecast
+    /// A row of small coworkers under the badge.
+    case badgeRow
 }
 
 enum FocusBarKind {
@@ -302,6 +320,36 @@ extension SkinTheme {
                   button: .flat, wallet: .cctv, desks: .cctv, focusBar: .trading, scanlines: true,
                   words: SkinWords(clockIn: L.t("● Start supervising"), jobMarket: L.t("Door camera: visitor")))
     }
+
+    static var exam: SkinTheme {
+        SkinTheme(palette: .exam, text: .system(.medium, .default), numbers: .system(.bold, .monospaced),
+                  panel: .flat(border: Color(hex: 0xD32F2F), fill: .white, radius: 0, line: 2),
+                  button: .flat, wallet: .answerSheet, desks: .multipleChoice, focusBar: .trading,
+                  words: SkinWords(clockIn: L.t("✏ Start the exam (clock in)"), jobMarket: L.t("Make-up exam: new candidate"),
+                                   clockOut: L.t("Hand in (clock out)")))
+    }
+
+    static var newspaper: SkinTheme {
+        SkinTheme(palette: .newspaper, text: .system(.regular, .serif), numbers: .system(.black, .serif),
+                  panel: .flat(border: Color(hex: 0x1D1D1D), fill: Color(hex: 0xEFE8D8), radius: 0, line: 2),
+                  button: .ink, wallet: .newspaper, desks: .columns, focusBar: .chunky,
+                  words: SkinWords(clockIn: L.t("📰 Today's edition (clock in)"), jobMarket: L.t("Classifieds: help wanted")))
+    }
+
+    static var weather: SkinTheme {
+        SkinTheme(palette: .weather, text: .system(.medium, .rounded), numbers: .system(.semibold, .rounded),
+                  background: .gradient([Color(hex: 0x3C6FC9), Color(hex: 0x6E9BE0), Color(hex: 0x9DBDEB)]),
+                  panel: .flat(border: Color.white.opacity(0.25), fill: Color.white.opacity(0.18), radius: 16, line: 1),
+                  button: .flat, wallet: .weather, desks: .forecast, focusBar: .trading,
+                  words: SkinWords(clockIn: L.t("☂ Take an umbrella (clock in)"), jobMarket: L.t("⚠ Weather alert: visitor")))
+    }
+
+    static var badge: SkinTheme {
+        SkinTheme(palette: .badge, text: .system(.medium, .default), numbers: .system(.bold, .monospaced),
+                  panel: .flat(border: .clear, fill: Color(hex: 0x36414E), radius: 10, line: 0),
+                  button: .flat, wallet: .badge, desks: .badgeRow, focusBar: .trading,
+                  words: SkinWords(clockIn: L.t("“Beep” · Swipe to clock in"), jobMarket: L.t("Visitor badge request")))
+    }
 }
 
 extension View {
@@ -391,6 +439,8 @@ struct SkinBackdrop: View {
             p.paper.overlay(alignment: .top) {
                 band.frame(height: 210)
             }
+        case .gradient(let colors):
+            LinearGradient(colors: colors, startPoint: .top, endPoint: .bottom)
         }
     }
 }

@@ -11,6 +11,16 @@
         }
       }
     },
+    "%@ Daily" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@日報"
+          }
+        }
+      }
+    },
     "%@ Sect" : {
       "localizations" : {
         "zh-Hant" : {
@@ -77,6 +87,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ · 賽博禪院"
+          }
+        }
+      }
+    },
+    "%@ · Staff badge" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · 員工卡"
           }
         }
       }
@@ -167,6 +187,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld 張待處理"
+          }
+        }
+      }
+    },
+    "(question left blank)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "（此題空白）"
           }
         }
       }
@@ -281,12 +311,32 @@
         }
       }
     },
+    "A red answer sheet: your balance is the candidate number, coworkers are questions." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "紅色答題卡：餘額塗成准考證號，同事是選擇題。"
+          }
+        }
+      }
+    },
     "A retro handheld: A to clock in, the D-pad to pick minutes." : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "復古掌機：A 鍵上班，十字鍵選分鐘。"
+          }
+        }
+      }
+    },
+    "A staff badge on a lanyard. Swipe it to clock in." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一張掛在掛繩上的員工卡，刷卡就是上班。"
           }
         }
       }
@@ -317,6 +367,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "散修欲拜入山門"
+          }
+        }
+      }
+    },
+    "A weather app where the temperature is burnout and Friday is always 15°." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "天氣 App：氣溫就是班味，週五永遠只有 15°。"
           }
         }
       }
@@ -421,6 +481,16 @@
         }
       }
     },
+    "Also: %@ has not been seen working for three days. HR: “That's normal.”" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "另訊：%@ 已連續三天未被發現在工作，HR 回應「那很正常」。"
+          }
+        }
+      }
+    },
     "An hour's retreat" : {
       "localizations" : {
         "zh-Hant" : {
@@ -487,6 +557,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "餘額"
+          }
+        }
+      }
+    },
+    "Balance breaks ¥%@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本司餘額突破 ¥%@"
           }
         }
       }
@@ -641,6 +721,16 @@
         }
       }
     },
+    "Boss: “This is only the beginning”" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "老闆：「這只是開始」"
+          }
+        }
+      }
+    },
     "Breathe" : {
       "localizations" : {
         "zh-Hant" : {
@@ -707,6 +797,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "班味體檢報告"
+          }
+        }
+      }
+    },
+    "Burnout Forecast" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "班味天氣預報"
           }
         }
       }
@@ -841,6 +941,16 @@
         }
       }
     },
+    "Card balance" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "卡內餘額"
+          }
+        }
+      }
+    },
     "Cashier: %@ · Till 007" : {
       "localizations" : {
         "zh-Hant" : {
@@ -927,6 +1037,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "經典"
+          }
+        }
+      }
+    },
+    "Classifieds: help wanted" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分類廣告：招聘"
           }
         }
       }
@@ -1054,6 +1174,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "成交！"
+          }
+        }
+      }
+    },
+    "Cloudy" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "多雲"
           }
         }
       }
@@ -1388,6 +1518,16 @@
         }
       }
     },
+    "EXTRA! EXTRA!" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "號外 號外"
+          }
+        }
+      }
+    },
     "Earns ×0.7 while you focus, %@ while you're away." : {
       "localizations" : {
         "zh-Hant" : {
@@ -1508,6 +1648,16 @@
         }
       }
     },
+    "Exam Answer Sheet" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "高考答題卡"
+          }
+        }
+      }
+    },
     "Expense report" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1524,6 +1674,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "冰美式加濃"
+          }
+        }
+      }
+    },
+    "Extra! Extra!" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "號外報紙"
           }
         }
       }
@@ -1648,6 +1808,16 @@
         }
       }
     },
+    "Fog" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "霧"
+          }
+        }
+      }
+    },
     "Follow system" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1694,6 +1864,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "這瓜保熟"
+          }
+        }
+      }
+    },
+    "Fri" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週五"
           }
         }
       }
@@ -1958,6 +2138,16 @@
         }
       }
     },
+    "Hand in (clock out)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "交卷（下班）"
+          }
+        }
+      }
+    },
     "Handheld Green" : {
       "localizations" : {
         "zh-Hant" : {
@@ -1984,6 +2174,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "請問重開機了嗎？"
+          }
+        }
+      }
+    },
+    "Heavy burnout · overtime showers likely" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "班味濃 · 有陣發性加班"
           }
         }
       }
@@ -2244,6 +2444,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "我幫你的抽屜貼好標籤了，不用謝。"
+          }
+        }
+      }
+    },
+    "I. Single choice (each colleague %@/min)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一、單選題（每位同事 %@/分鐘）"
+          }
+        }
+      }
+    },
+    "II. Bonus: may the new hire get a raise? ⬤ Yes ◯ No" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "二、附加題：新同事申請加薪，同意嗎？⬤ 是 ◯ 否"
           }
         }
       }
@@ -2728,6 +2948,16 @@
         }
       }
     },
+    "Make-up exam: new candidate" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "補考：新考生"
+          }
+        }
+      }
+    },
     "Meditate (clock in)" : {
       "localizations" : {
         "zh-Hant" : {
@@ -2834,6 +3064,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "適中"
+          }
+        }
+      }
+    },
+    "Mon" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週一"
           }
         }
       }
@@ -3248,6 +3488,16 @@
         }
       }
     },
+    "Now" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在"
+          }
+        }
+      }
+    },
     "Oat flat white, right? I remembered." : {
       "localizations" : {
         "zh-Hant" : {
@@ -3304,6 +3554,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打工修仙"
+          }
+        }
+      }
+    },
+    "Office Workers' Unified Exam · Answer Sheet" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打工人統一考試 答題卡"
           }
         }
       }
@@ -3484,6 +3744,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "工單完成。今天的獎金領完了，明天再來。"
+          }
+        }
+      }
+    },
+    "Our reporter: as of press time, %@ earns %@ a minute. Intern %@ says “I'm here to learn”." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本報訊：截至記者發稿，%1$@ 每分鐘入帳 %2$@。實習生 %3$@ 表示「我是來學習的」。"
           }
         }
       }
@@ -3824,6 +4094,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "按指紋上班"
+          }
+        }
+      }
+    },
+    "Price: ¥%@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "定價：¥%@"
           }
         }
       }
@@ -4525,6 +4805,16 @@
         }
       }
     },
+    "Showers" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "陣雨"
+          }
+        }
+      }
+    },
     "Side project energy. {name} approves." : {
       "localizations" : {
         "zh-Hant" : {
@@ -4551,6 +4841,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "憨憨豆"
+          }
+        }
+      }
+    },
+    "Site: %@ · Subject: Grinding (general) · Use a 2B pencil" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "考場：%@ · 科目：搬磚（綜合）· 請用 2B 鉛筆填塗"
           }
         }
       }
@@ -4765,6 +5065,16 @@
         }
       }
     },
+    "Staff Badge" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "工牌門禁"
+          }
+        }
+      }
+    },
     "Stall for rent" : {
       "localizations" : {
         "zh-Hant" : {
@@ -4871,6 +5181,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "起來走走"
+          }
+        }
+      }
+    },
+    "Sunny" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "晴"
           }
         }
       }
@@ -5165,6 +5485,16 @@
         }
       }
     },
+    "Thunder" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "雷暴"
+          }
+        }
+      }
+    },
     "Ticket closed" : {
       "localizations" : {
         "zh-Hant" : {
@@ -5231,6 +5561,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今日"
+          }
+        }
+      }
+    },
+    "Today +%@ · %@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日 +%1$@ · %2$@"
           }
         }
       }
@@ -5535,6 +5875,16 @@
         }
       }
     },
+    "Visitor badge request" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訪客申請工牌"
+          }
+        }
+      }
+    },
     "Visitor log" : {
       "localizations" : {
         "zh-Hant" : {
@@ -5651,6 +6001,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "使用中 ✓"
+          }
+        }
+      }
+    },
+    "Weather: heavy burnout, scattered requirement changes." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "天氣：班味濃，有零星需求變更。"
+          }
+        }
+      }
+    },
+    "Wed" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "週三"
           }
         }
       }
@@ -5901,6 +6271,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你沒開麥"
+          }
+        }
+      }
+    },
+    "Your balance makes the front page. Coworkers are in the society pages." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "餘額上頭條，同事上社會版。"
           }
         }
       }
@@ -6455,12 +6835,42 @@
         }
       }
     },
+    "“Beep” · Swipe to clock in" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「嘀」· 刷卡上班"
+          }
+        }
+      }
+    },
     "“The pie is empty; the merit is real.”" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "「餅是空的，功德是真的」"
+          }
+        }
+      }
+    },
+    "↑ Candidate number = balance · Today +%@" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "↑ 准考證號 = 工資餘額 · 今日 +%@"
+          }
+        }
+      }
+    },
+    "▲ %@ at their desk, insisting “it works on my machine”." : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "▲ %@ 在工位上，堅稱「在我電腦上是好的」。"
           }
         }
       }
@@ -6485,6 +6895,26 @@
         }
       }
     },
+    "☁︎ Hourly burnout forecast" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "☁︎ 每小時班味預報"
+          }
+        }
+      }
+    },
+    "☂ Take an umbrella (clock in)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "☂ 帶傘出門（上班）"
+          }
+        }
+      }
+    },
     "☐ Clock in" : {
       "localizations" : {
         "zh-Hant" : {
@@ -6505,12 +6935,62 @@
         }
       }
     },
+    "⚠ Weather alert: visitor" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⚠ 天氣預警：訪客"
+          }
+        }
+      }
+    },
+    "✏ Start the exam (clock in)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "✏ 開始答題（上班）"
+          }
+        }
+      }
+    },
     "🏮 %@ Night Market · Open for business 🏮" : {
       "localizations" : {
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "🏮 %@ 夜市 · 開張大吉 🏮"
+          }
+        }
+      }
+    },
+    "👥 How each desk feels" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "👥 各工位體感"
+          }
+        }
+      }
+    },
+    "📅 This week" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "📅 本週預報"
+          }
+        }
+      }
+    },
+    "📰 Today's edition (clock in)" : {
+      "localizations" : {
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "📰 今日開工（上班）"
           }
         }
       }
