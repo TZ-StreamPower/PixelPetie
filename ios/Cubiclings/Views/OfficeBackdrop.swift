@@ -678,7 +678,7 @@ private struct OfficeRoom {
             rect(pxL + CGFloat(dx) * px, base - CGFloat(dy) * px, CGFloat(w) * px, px, frond)
         }
 
-        // Parquet.
-        parquet(rgb(0.74, 0.53, 0.34), rgb(0.66, 0.46, 0.29), joint: rgb(0.55, 0.38, 0.24))
+        // Light oak parquet, pale enough that desk labels stay readable.
+        parquet(rgb(0.91, 0.79, 0.62), rgb(0.87, 0.74, 0.57), joint: rgb(0.78, 0.64, 0.48))
     }
 }
